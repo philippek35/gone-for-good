@@ -1,0 +1,130 @@
+table,column,term,quantity,published,ours,match,convention
+T2,1,msl_pc4y2,coefficient,-0.066,-0.06584,True,
+T2,1,msl_pc4y2,standard error,0.019,0.01858,True,heteroskedasticity-robust
+T2,1,,nobs,3068,3068.0,True,
+T2,1,,r2,0.500,0.4999,True,
+T2,1,,kp_lm,323.11,323.1145,True,
+T2,1,,kp_wald_f,535.22,535.2208,True,
+T2,2,msl_pc4y2,coefficient,-0.044,-0.04446,True,
+T2,2,msl_pc4y2,standard error,0.018,0.01804,True,heteroskedasticity-robust
+T2,2,,nobs,3066,3066.0,True,
+T2,2,,r2,0.539,0.5393,True,
+T2,2,,kp_lm,318.80,318.8023,True,
+T2,2,,kp_wald_f,526.16,526.1602,True,
+T2,3,msl_pc4y2,coefficient,-0.043,-0.04327,True,
+T2,3,msl_pc4y2,standard error,0.019,0.01922,True,heteroskedasticity-robust
+T2,3,,nobs,3065,3065.0,True,
+T2,3,,r2,0.539,0.539,True,
+T2,3,,kp_lm,294.13,294.1257,True,
+T2,3,,kp_wald_f,468.62,468.618,True,
+T2,4,msl_w_pc4y2,coefficient,-0.234,-0.23364,True,
+T2,4,msl_w_pc4y2,standard error,0.033,0.03345,True,heteroskedasticity-robust
+T2,4,msl_nw_pc4y2,coefficient,0.185,0.18527,True,
+T2,4,msl_nw_pc4y2,standard error,0.034,0.03425,True,heteroskedasticity-robust
+T2,4,,nobs,2767,2767.0,True,
+T2,4,,r2,0.564,0.5636,True,
+T2,4,,kp_lm,267.80,267.7994,True,
+T2,4,,kp_wald_f,234.47,234.4649,True,
+T2,5,msl_w_pc4y2,coefficient,-0.145,-0.1451,True,
+T2,5,msl_w_pc4y2,standard error,0.035,0.035,True,heteroskedasticity-robust
+T2,5,msl_nw_pc4y2,coefficient,0.131,0.13063,True,
+T2,5,msl_nw_pc4y2,standard error,0.032,0.03213,True,heteroskedasticity-robust
+T2,5,,nobs,2766,2766.0,True,
+T2,5,,r2,0.589,0.5893,True,
+T2,5,,kp_lm,237.76,237.7586,True,
+T2,5,,kp_wald_f,205.82,205.8169,True,
+T2,6,msl_w_pc4y2,coefficient,-0.151,-0.15088,True,
+T2,6,msl_w_pc4y2,standard error,0.036,0.03605,True,heteroskedasticity-robust
+T2,6,msl_nw_pc4y2,coefficient,0.132,0.13164,True,
+T2,6,msl_nw_pc4y2,standard error,0.032,0.03205,True,heteroskedasticity-robust
+T2,6,,nobs,2765,2765.0,True,
+T2,6,,r2,0.589,0.5888,True,
+T2,6,,kp_lm,239.53,239.5264,True,
+T2,6,,kp_wald_f,195.23,195.2268,True,
+T6,4,msl_w_pc4y2,coefficient,-0.102,-0.102,True,
+T6,4,msl_w_pc4y2,standard error,0.019,0.01912,True,heteroskedasticity-robust
+T6,4,msl_nw_pc4y2,coefficient,0.103,0.1028,True,
+T6,4,msl_nw_pc4y2,standard error,0.017,0.01732,True,heteroskedasticity-robust
+T6,4,,nobs,2763,2763.0,True,
+T6,4,,r2,0.073,0.0728,True,
+T6,4,,kp_lm,363.32,363.3187,True,
+T6,4,,kp_wald_f,526.29,526.2908,True,
+T6,3,msl_w_pc4y2,coefficient,-0.018,-0.01835,True,
+T6,3,msl_w_pc4y2,standard error,0.024,0.02445,True,heteroskedasticity-robust
+T6,3,msl_nw_pc4y2,coefficient,0.092,0.0917,True,
+T6,3,msl_nw_pc4y2,standard error,0.022,0.02228,True,heteroskedasticity-robust
+T6,3,,nobs,2700,2700.0,True,
+T6,3,,r2,0.087,0.087,True,
+T6,3,,kp_lm,285.28,285.2755,True,
+T6,3,,kp_wald_f,509.26,509.2615,True,
+T3,1,white,coefficient,0.18,0.18347,True,
+T3,1,white,standard error,0.030,0.03008,True,heteroskedasticity-robust with dof correction (NOT clustered)
+T3,1,it_white,coefficient,-0.64,-0.6412,True,
+T3,1,it_white,standard error,0.213,0.21277,True,heteroskedasticity-robust with dof correction (NOT clustered)
+T3,1,,nobs,63605,63605.0,True,
+T3,1,,counties,2233,2233.0,True,
+T3,1,,kp_lm,206.04,206.04,True,clustered by county
+T3,2,white,coefficient,-0.32,-0.32093,True,
+T3,2,white,standard error,0.074,0.07389,True,heteroskedasticity-robust with dof correction (NOT clustered)
+T3,2,it_white,coefficient,-0.67,-0.66556,True,
+T3,2,it_white,standard error,0.244,0.24371,True,heteroskedasticity-robust with dof correction (NOT clustered)
+T3,2,,nobs,63591,63591.0,True,
+T3,2,,counties,2232,2232.0,True,
+T3,2,,kp_lm,139.70,139.7,True,clustered by county
+T3,3,white,coefficient,-0.33,-0.32894,True,
+T3,3,white,standard error,0.074,0.07389,True,heteroskedasticity-robust with dof correction (NOT clustered)
+T3,3,it_white,coefficient,-0.51,-0.51297,True,
+T3,3,it_white,standard error,0.257,0.25662,True,heteroskedasticity-robust with dof correction (NOT clustered)
+T3,3,,nobs,63582,63582.0,True,
+T3,3,,counties,2231,2231.0,True,
+T3,3,,kp_lm,134.69,134.69,True,clustered by county
+T3,4,white,coefficient,0.20,0.19968,True,
+T3,4,white,standard error,0.031,0.03119,True,heteroskedasticity-robust with dof correction (NOT clustered)
+T3,4,it_white,coefficient,0.71,0.70921,True,
+T3,4,it_white,standard error,0.222,0.22247,True,heteroskedasticity-robust with dof correction (NOT clustered)
+T3,4,,nobs,63605,63605.0,True,
+T3,4,,kp_lm,206.04,206.04,True,clustered by county
+T4,1,it_black,coefficient,2.48,2.48472,True,
+T4,1,it_black,standard error,0.317,0.31702,True,clustered by county
+T4,1,it_his,coefficient,0.74,0.7428,True,
+T4,1,it_his,standard error,0.382,0.38211,True,clustered by county
+T4,1,it_asian,coefficient,0.40,0.39752,True,
+T4,1,it_asian,standard error,0.587,0.5868,True,clustered by county
+T4,2,it_black,coefficient,1.80,1.80401,True,
+T4,2,it_black,standard error,0.376,0.37618,True,clustered by county
+T4,2,it_his,coefficient,0.33,0.33437,True,
+T4,2,it_his,standard error,0.410,0.40975,True,clustered by county
+T4,2,it_asian,coefficient,-0.05,-0.05348,True,
+T4,2,it_asian,standard error,0.626,0.62554,True,clustered by county
+T4,3,it_black,coefficient,1.70,1.70141,True,
+T4,3,it_black,standard error,0.399,0.3987,True,clustered by county
+T4,3,it_his,coefficient,0.24,0.24125,True,
+T4,3,it_his,standard error,0.449,0.44937,True,clustered by county
+T4,3,it_asian,coefficient,-0.31,-0.30811,True,
+T4,3,it_asian,standard error,0.658,0.65758,True,clustered by county
+T4,4,it_black,coefficient,-0.22,-0.21575,True,
+T4,4,it_black,standard error,0.443,0.44313,True,clustered by county
+T4,4,it_his,coefficient,-1.17,-1.17291,True,
+T4,4,it_his,standard error,0.442,0.4424,True,clustered by county
+T4,4,it_asian,coefficient,-1.06,-1.0552,True,
+T4,4,it_asian,standard error,0.834,0.83358,True,clustered by county
+T5,1,white_new,coefficient,0.13,0.13059,True,
+T5,1,white_new,standard error,0.088,0.08768,True,heteroskedasticity-robust
+T5,1,it5,coefficient,-3.73,-3.72881,True,
+T5,1,it5,standard error,1.435,1.43505,True,heteroskedasticity-robust
+T5,1,,nobs,1686,1686.0,True,
+T5,2,white_new,coefficient,0.07,0.07495,True,
+T5,2,white_new,standard error,0.098,0.09804,True,heteroskedasticity-robust
+T5,2,it5,coefficient,-2.83,-2.83133,True,
+T5,2,it5,standard error,1.678,1.67796,True,heteroskedasticity-robust
+T5,2,,nobs,1685,1685.0,True,
+T5,3,white_new,coefficient,0.15,0.14755,True,
+T5,3,white_new,standard error,0.103,0.10325,True,heteroskedasticity-robust
+T5,3,it5,coefficient,-3.97,-3.96895,True,
+T5,3,it5,standard error,1.693,1.69255,True,heteroskedasticity-robust
+T5,3,,nobs,1449,1449.0,True,
+T5,4,white_new,coefficient,-0.05,-0.04678,True,
+T5,4,white_new,standard error,0.084,0.08389,True,heteroskedasticity-robust
+T5,4,it5,coefficient,0.79,0.78551,True,
+T5,4,it5,standard error,1.404,1.40448,True,heteroskedasticity-robust
+T5,4,,nobs,1686,1686.0,True,

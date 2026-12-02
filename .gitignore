@@ -1,0 +1,44 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+.cloudflare
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+# Playwright
+test-results
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Never commit: the authors' replication package or any raw data
+data_raw/
+*.dta
+*.rar
+*.zip
+
+# Working files that stay local (not part of the public repository)
+PLAN.md
+STATUS.md
+review/
+submission/
+playwright-report/

@@ -1,0 +1,591 @@
+table,cell,column,row,text,value,stars,parenthesised
+T1,7,White,Employed,"9,887,194",9887194.0,,False
+T1,7,Black,Employed,"1,197,335",1197335.0,,False
+T1,7,Native American,Employed,"106,496",106496.0,,False
+T1,7,Asian,Employed,"772,880",772880.0,,False
+T1,7,Pacific Islander,Employed,"27,029",27029.0,,False
+T1,7,Two or more race groups,Employed,"161,081",161081.0,,False
+T1,7,Hispanic or Latino,Employed,"1,779,685",1779685.0,,False
+T1,7,White,Employed share,0.814,0.814,,False
+T1,7,Black,Employed share,0.099,0.099,,False
+T1,7,Native American,Employed share,0.009,0.009,,False
+T1,7,Asian,Employed share,0.064,0.064,,False
+T1,7,Pacific Islander,Employed share,0.002,0.002,,False
+T1,7,Two or more race groups,Employed share,0.013,0.013,,False
+T1,7,Hispanic or Latino,Employed share,0.146,0.146,,False
+T1,7,White,Job losses,"253,064",253064.0,,False
+T1,7,Black,Job losses,"43,544",43544.0,,False
+T1,7,Native American,Job losses,"7,098",7098.0,,False
+T1,7,Asian,Job losses,"24,842",24842.0,,False
+T1,7,Pacific Islander,Job losses,"1,784",1784.0,,False
+T1,7,Two or more race groups,Job losses,"10,173",10173.0,,False
+T1,7,Hispanic or Latino,Job losses,"68,439",68439.0,,False
+T1,7,White,Job losses share,0.743,0.743,,False
+T1,7,Black,Job losses share,0.128,0.128,,False
+T1,7,Native American,Job losses share,0.021,0.021,,False
+T1,7,Asian,Job losses share,0.073,0.073,,False
+T1,7,Pacific Islander,Job losses share,0.005,0.005,,False
+T1,7,Two or more race groups,Job losses share,0.030,0.03,,False
+T1,7,Hispanic or Latino,Job losses share,0.201,0.201,,False
+T2,8,(1),Estimator,2SLS,,,False
+T2,8,(2),Estimator,2SLS,,,False
+T2,8,(3),Estimator,2SLS,,,False
+T2,8,(4),Estimator,2SLS,,,False
+T2,8,(5),Estimator,2SLS,,,False
+T2,8,(6),Estimator,2SLS,,,False
+T2,8,(1),Outcome,Change of Democratic Vote Share,,,False
+T2,8,(2),Outcome,Change of Democratic Vote Share,,,False
+T2,8,(3),Outcome,Change of Democratic Vote Share,,,False
+T2,8,(4),Outcome,Change of Democratic Vote Share,,,False
+T2,8,(5),Outcome,Change of Democratic Vote Share,,,False
+T2,8,(6),Outcome,Change of Democratic Vote Share,,,False
+T2,8,(1),Manufacturing Layoffs,-0.066***,-0.066,***,False
+T2,8,(2),Manufacturing Layoffs,-0.044**,-0.044,**,False
+T2,8,(3),Manufacturing Layoffs,-0.043**,-0.043,**,False
+T2,8,(4),Manufacturing Layoffs,,,,False
+T2,8,(5),Manufacturing Layoffs,,,,False
+T2,8,(6),Manufacturing Layoffs,,,,False
+T2,8,(1),Manufacturing Layoffs (SE),(0.019),0.019,,True
+T2,8,(2),Manufacturing Layoffs (SE),(0.018),0.018,,True
+T2,8,(3),Manufacturing Layoffs (SE),(0.019),0.019,,True
+T2,8,(4),Manufacturing Layoffs (SE),,,,False
+T2,8,(5),Manufacturing Layoffs (SE),,,,False
+T2,8,(6),Manufacturing Layoffs (SE),,,,False
+T2,8,(1),White Manufacturing Layoffs,,,,False
+T2,8,(2),White Manufacturing Layoffs,,,,False
+T2,8,(3),White Manufacturing Layoffs,,,,False
+T2,8,(4),White Manufacturing Layoffs,-0.234***,-0.234,***,False
+T2,8,(5),White Manufacturing Layoffs,-0.145***,-0.145,***,False
+T2,8,(6),White Manufacturing Layoffs,-0.151***,-0.151,***,False
+T2,8,(1),White Manufacturing Layoffs (SE),,,,False
+T2,8,(2),White Manufacturing Layoffs (SE),,,,False
+T2,8,(3),White Manufacturing Layoffs (SE),,,,False
+T2,8,(4),White Manufacturing Layoffs (SE),(0.033),0.033,,True
+T2,8,(5),White Manufacturing Layoffs (SE),(0.035),0.035,,True
+T2,8,(6),White Manufacturing Layoffs (SE),(0.036),0.036,,True
+T2,8,(1),Non-white Manufacturing Layoffs,,,,False
+T2,8,(2),Non-white Manufacturing Layoffs,,,,False
+T2,8,(3),Non-white Manufacturing Layoffs,,,,False
+T2,8,(4),Non-white Manufacturing Layoffs,0.185***,0.185,***,False
+T2,8,(5),Non-white Manufacturing Layoffs,0.131***,0.131,***,False
+T2,8,(6),Non-white Manufacturing Layoffs,0.132***,0.132,***,False
+T2,8,(1),Non-white Manufacturing Layoffs (SE),,,,False
+T2,8,(2),Non-white Manufacturing Layoffs (SE),,,,False
+T2,8,(3),Non-white Manufacturing Layoffs (SE),,,,False
+T2,8,(4),Non-white Manufacturing Layoffs (SE),(0.034),0.034,,True
+T2,8,(5),Non-white Manufacturing Layoffs (SE),(0.032),0.032,,True
+T2,8,(6),Non-white Manufacturing Layoffs (SE),(0.032),0.032,,True
+T2,8,(1),Observations,"3,068",3068.0,,False
+T2,8,(2),Observations,"3,066",3066.0,,False
+T2,8,(3),Observations,"3,065",3065.0,,False
+T2,8,(4),Observations,"2,767",2767.0,,False
+T2,8,(5),Observations,"2,766",2766.0,,False
+T2,8,(6),Observations,"2,765",2765.0,,False
+T2,8,(1),R-squared,0.500,0.5,,False
+T2,8,(2),R-squared,0.539,0.539,,False
+T2,8,(3),R-squared,0.539,0.539,,False
+T2,8,(4),R-squared,0.564,0.564,,False
+T2,8,(5),R-squared,0.589,0.589,,False
+T2,8,(6),R-squared,0.589,0.589,,False
+T2,8,(1),Underidentification test,323.11***,323.11,***,False
+T2,8,(2),Underidentification test,318.80***,318.8,***,False
+T2,8,(3),Underidentification test,294.13***,294.13,***,False
+T2,8,(4),Underidentification test,267.80***,267.8,***,False
+T2,8,(5),Underidentification test,237.76***,237.76,***,False
+T2,8,(6),Underidentification test,239.53***,239.53,***,False
+T2,8,(1),Weak identification test,535.22,535.22,,False
+T2,8,(2),Weak identification test,526.16,526.16,,False
+T2,8,(3),Weak identification test,468.62,468.62,,False
+T2,8,(4),Weak identification test,234.46,234.46,,False
+T2,8,(5),Weak identification test,205.82,205.82,,False
+T2,8,(6),Weak identification test,195.23,195.23,,False
+T2,8,(1),Unemployment control,Yes,,,False
+T2,8,(2),Unemployment control,Yes,,,False
+T2,8,(3),Unemployment control,Yes,,,False
+T2,8,(4),Unemployment control,Yes,,,False
+T2,8,(5),Unemployment control,Yes,,,False
+T2,8,(6),Unemployment control,Yes,,,False
+T2,8,(1),Demography controls,Yes,,,False
+T2,8,(2),Demography controls,Yes,,,False
+T2,8,(3),Demography controls,Yes,,,False
+T2,8,(4),Demography controls,Yes,,,False
+T2,8,(5),Demography controls,Yes,,,False
+T2,8,(6),Demography controls,Yes,,,False
+T2,8,(1),White population share,No,,,False
+T2,8,(2),White population share,Yes,,,False
+T2,8,(3),White population share,Yes,,,False
+T2,8,(4),White population share,No,,,False
+T2,8,(5),White population share,Yes,,,False
+T2,8,(6),White population share,Yes,,,False
+T2,8,(1),Service layoffs,No,,,False
+T2,8,(2),Service layoffs,No,,,False
+T2,8,(3),Service layoffs,Yes,,,False
+T2,8,(4),Service layoffs,No,,,False
+T2,8,(5),Service layoffs,No,,,False
+T2,8,(6),Service layoffs,Yes,,,False
+T2,8,(1),State fixed effects,Yes,,,False
+T2,8,(2),State fixed effects,Yes,,,False
+T2,8,(3),State fixed effects,Yes,,,False
+T2,8,(4),State fixed effects,Yes,,,False
+T2,8,(5),State fixed effects,Yes,,,False
+T2,8,(6),State fixed effects,Yes,,,False
+T3,9,(1),Estimator,2SLS,,,False
+T3,9,(2),Estimator,2SLS,,,False
+T3,9,(3),Estimator,2SLS,,,False
+T3,9,(4),Estimator,2SLS,,,False
+T3,9,(1),Outcome,Pr(Voting for Clinton = 1),,,False
+T3,9,(2),Outcome,Pr(Voting for Clinton = 1),,,False
+T3,9,(3),Outcome,Pr(Voting for Clinton = 1),,,False
+T3,9,(4),Outcome,Pr(Voting = 1),,,False
+T3,9,(1),White,0.18***,0.18,***,False
+T3,9,(2),White,-0.32***,-0.32,***,False
+T3,9,(3),White,-0.33***,-0.33,***,False
+T3,9,(4),White,0.20***,0.2,***,False
+T3,9,(1),White (SE),(0.042),0.042,,True
+T3,9,(2),White (SE),(0.093),0.093,,True
+T3,9,(3),White (SE),(0.091),0.091,,True
+T3,9,(4),White (SE),(0.036),0.036,,True
+T3,9,(1),White × Manufacturing Layoffs,-0.64***,-0.64,***,False
+T3,9,(2),White × Manufacturing Layoffs,-0.67**,-0.67,**,False
+T3,9,(3),White × Manufacturing Layoffs,-0.51*,-0.51,*,False
+T3,9,(4),White × Manufacturing Layoffs,0.71**,0.71,**,False
+T3,9,(1),White × Manufacturing Layoffs (SE),(0.230),0.23,,True
+T3,9,(2),White × Manufacturing Layoffs (SE),(0.267),0.267,,True
+T3,9,(3),White × Manufacturing Layoffs (SE),(0.281),0.281,,True
+T3,9,(4),White × Manufacturing Layoffs (SE),(0.305),0.305,,True
+T3,9,(1),Number of counties,"2,233",2233.0,,False
+T3,9,(2),Number of counties,"2,232",2232.0,,False
+T3,9,(3),Number of counties,"2,231",2231.0,,False
+T3,9,(4),Number of counties,"2,233",2233.0,,False
+T3,9,(1),Observations,"63,605",63605.0,,False
+T3,9,(2),Observations,"63,591",63591.0,,False
+T3,9,(3),Observations,"63,582",63582.0,,False
+T3,9,(4),Observations,"63,605",63605.0,,False
+T3,9,(1),R-squared,0.165,0.165,,False
+T3,9,(2),R-squared,0.166,0.166,,False
+T3,9,(3),R-squared,0.166,0.166,,False
+T3,9,(4),R-squared,0.151,0.151,,False
+T3,9,(1),Underidentification test,206.04***,206.04,***,False
+T3,9,(2),Underidentification test,139.70***,139.7,***,False
+T3,9,(3),Underidentification test,134.69***,134.69,***,False
+T3,9,(4),Underidentification test,206.04***,206.04,***,False
+T3,9,(1),Weak identification test,1256.65,1256.65,,False
+T3,9,(2),Weak identification test,936.48,936.48,,False
+T3,9,(3),Weak identification test,834.65,834.65,,False
+T3,9,(4),Weak identification test,1256.65,1256.65,,False
+T3,9,(1),Unemployment control,Yes,,,False
+T3,9,(2),Unemployment control,Yes,,,False
+T3,9,(3),Unemployment control,Yes,,,False
+T3,9,(4),Unemployment control,Yes,,,False
+T3,9,(1),Individual controls,Yes,,,False
+T3,9,(2),Individual controls,Yes,,,False
+T3,9,(3),Individual controls,Yes,,,False
+T3,9,(4),Individual controls,Yes,,,False
+T3,9,(1),Demography controls,No,,,False
+T3,9,(2),Demography controls,Yes,,,False
+T3,9,(3),Demography controls,Yes,,,False
+T3,9,(4),Demography controls,No,,,False
+T3,9,(1),White population share,No,,,False
+T3,9,(2),White population share,Yes,,,False
+T3,9,(3),White population share,Yes,,,False
+T3,9,(4),White population share,No,,,False
+T3,9,(1),Service layoffs,No,,,False
+T3,9,(2),Service layoffs,No,,,False
+T3,9,(3),Service layoffs,Yes,,,False
+T3,9,(4),Service layoffs,No,,,False
+T3,9,(1),County fixed effects,Yes,,,False
+T3,9,(2),County fixed effects,Yes,,,False
+T3,9,(3),County fixed effects,Yes,,,False
+T3,9,(4),County fixed effects,Yes,,,False
+T4,10,(1),Estimator,2SLS,,,False
+T4,10,(2),Estimator,2SLS,,,False
+T4,10,(3),Estimator,2SLS,,,False
+T4,10,(4),Estimator,2SLS,,,False
+T4,10,(1),Outcome,Pr(Voting for Clinton = 1),,,False
+T4,10,(2),Outcome,Pr(Voting for Clinton = 1),,,False
+T4,10,(3),Outcome,Pr(Voting for Clinton = 1),,,False
+T4,10,(4),Outcome,Pr(Voting = 1),,,False
+T4,10,(1),Black,-0.62***,-0.62,***,False
+T4,10,(2),Black,-0.09,-0.09,,False
+T4,10,(3),Black,-0.08,-0.08,,False
+T4,10,(4),Black,-0.75***,-0.75,***,False
+T4,10,(1),Black (SE),(0.050),0.05,,True
+T4,10,(2),Black (SE),(0.142),0.142,,True
+T4,10,(3),Black (SE),(0.141),0.141,,True
+T4,10,(4),Black (SE),(0.047),0.047,,True
+T4,10,(1),Hispanic,-0.33***,-0.33,***,False
+T4,10,(2),Hispanic,0.06,0.06,,False
+T4,10,(3),Hispanic,0.07,0.07,,False
+T4,10,(4),Hispanic,-0.59***,-0.59,***,False
+T4,10,(1),Hispanic (SE),(0.053),0.053,,True
+T4,10,(2),Hispanic (SE),(0.130),0.13,,True
+T4,10,(3),Hispanic (SE),(0.129),0.129,,True
+T4,10,(4),Hispanic (SE),(0.048),0.048,,True
+T4,10,(1),Asian,-0.30***,-0.3,***,False
+T4,10,(2),Asian,-0.21,-0.21,,False
+T4,10,(3),Asian,-0.20,-0.2,,False
+T4,10,(4),Asian,-0.40***,-0.4,***,False
+T4,10,(1),Asian (SE),(0.080),0.08,,True
+T4,10,(2),Asian (SE),(0.204),0.204,,True
+T4,10,(3),Asian (SE),(0.201),0.201,,True
+T4,10,(4),Asian (SE),(0.079),0.079,,True
+T4,10,(1),Native,-0.22,-0.22,,False
+T4,10,(2),Native,-0.07,-0.07,,False
+T4,10,(3),Native,0.03,0.03,,False
+T4,10,(4),Native,-0.35**,-0.35,**,False
+T4,10,(1),Native (SE),(0.139),0.139,,True
+T4,10,(2),Native (SE),(0.293),0.293,,True
+T4,10,(3),Native (SE),(0.297),0.297,,True
+T4,10,(4),Native (SE),(0.153),0.153,,True
+T4,10,(1),Mixed,-0.29***,-0.29,***,False
+T4,10,(2),Mixed,0.06,0.06,,False
+T4,10,(3),Mixed,0.06,0.06,,False
+T4,10,(4),Mixed,-0.33***,-0.33,***,False
+T4,10,(1),Mixed (SE),(0.092),0.092,,True
+T4,10,(2),Mixed (SE),(0.217),0.217,,True
+T4,10,(3),Mixed (SE),(0.215),0.215,,True
+T4,10,(4),Mixed (SE),(0.090),0.09,,True
+T4,10,(1),Other,-0.24**,-0.24,**,False
+T4,10,(2),Other,-0.08,-0.08,,False
+T4,10,(3),Other,-0.09,-0.09,,False
+T4,10,(4),Other,-0.34**,-0.34,**,False
+T4,10,(1),Other (SE),(0.108),0.108,,True
+T4,10,(2),Other (SE),(0.241),0.241,,True
+T4,10,(3),Other (SE),(0.238),0.238,,True
+T4,10,(4),Other (SE),(0.133),0.133,,True
+T4,10,(1),Middle Eastern,-0.54*,-0.54,*,False
+T4,10,(2),Middle Eastern,-0.29,-0.29,,False
+T4,10,(3),Middle Eastern,-0.13,-0.13,,False
+T4,10,(4),Middle Eastern,-0.31,-0.31,,False
+T4,10,(1),Middle Eastern (SE),(0.319),0.319,,True
+T4,10,(2),Middle Eastern (SE),(0.744),0.744,,True
+T4,10,(3),Middle Eastern (SE),(0.744),0.744,,True
+T4,10,(4),Middle Eastern (SE),(0.320),0.32,,True
+T4,10,(1),Black × Manufacturing Layoffs,2.48***,2.48,***,False
+T4,10,(2),Black × Manufacturing Layoffs,1.80***,1.8,***,False
+T4,10,(3),Black × Manufacturing Layoffs,1.70***,1.7,***,False
+T4,10,(4),Black × Manufacturing Layoffs,-0.22,-0.22,,False
+T4,10,(1),Black × Manufacturing Layoffs (SE),(0.317),0.317,,True
+T4,10,(2),Black × Manufacturing Layoffs (SE),(0.376),0.376,,True
+T4,10,(3),Black × Manufacturing Layoffs (SE),(0.399),0.399,,True
+T4,10,(4),Black × Manufacturing Layoffs (SE),(0.443),0.443,,True
+T4,10,(1),Hispanic × Manufacturing Layoffs,0.74*,0.74,*,False
+T4,10,(2),Hispanic × Manufacturing Layoffs,0.33,0.33,,False
+T4,10,(3),Hispanic × Manufacturing Layoffs,0.24,0.24,,False
+T4,10,(4),Hispanic × Manufacturing Layoffs,-1.17***,-1.17,***,False
+T4,10,(1),Hispanic × Manufacturing Layoffs (SE),(0.382),0.382,,True
+T4,10,(2),Hispanic × Manufacturing Layoffs (SE),(0.410),0.41,,True
+T4,10,(3),Hispanic × Manufacturing Layoffs (SE),(0.449),0.449,,True
+T4,10,(4),Hispanic × Manufacturing Layoffs (SE),(0.442),0.442,,True
+T4,10,(1),Asian × Manufacturing Layoffs,0.40,0.4,,False
+T4,10,(2),Asian × Manufacturing Layoffs,-0.05,-0.05,,False
+T4,10,(3),Asian × Manufacturing Layoffs,-0.31,-0.31,,False
+T4,10,(4),Asian × Manufacturing Layoffs,-1.06,-1.06,,False
+T4,10,(1),Asian × Manufacturing Layoffs (SE),(0.587),0.587,,True
+T4,10,(2),Asian × Manufacturing Layoffs (SE),(0.626),0.626,,True
+T4,10,(3),Asian × Manufacturing Layoffs (SE),(0.658),0.658,,True
+T4,10,(4),Asian × Manufacturing Layoffs (SE),(0.834),0.834,,True
+T4,10,(1),Native × Manufacturing Layoffs,-0.42,-0.42,,False
+T4,10,(2),Native × Manufacturing Layoffs,-1.47*,-1.47,*,False
+T4,10,(3),Native × Manufacturing Layoffs,-1.04,-1.04,,False
+T4,10,(4),Native × Manufacturing Layoffs,0.26,0.26,,False
+T4,10,(1),Native × Manufacturing Layoffs (SE),(0.689),0.689,,True
+T4,10,(2),Native × Manufacturing Layoffs (SE),(0.787),0.787,,True
+T4,10,(3),Native × Manufacturing Layoffs (SE),(0.794),0.794,,True
+T4,10,(4),Native × Manufacturing Layoffs (SE),(1.004),1.004,,True
+T4,10,(1),Mixed × Manufacturing Layoffs,-0.32,-0.32,,False
+T4,10,(2),Mixed × Manufacturing Layoffs,-0.59,-0.59,,False
+T4,10,(3),Mixed × Manufacturing Layoffs,-0.88,-0.88,,False
+T4,10,(4),Mixed × Manufacturing Layoffs,-0.76,-0.76,,False
+T4,10,(1),Mixed × Manufacturing Layoffs (SE),(0.621),0.621,,True
+T4,10,(2),Mixed × Manufacturing Layoffs (SE),(0.710),0.71,,True
+T4,10,(3),Mixed × Manufacturing Layoffs (SE),(0.737),0.737,,True
+T4,10,(4),Mixed × Manufacturing Layoffs (SE),(0.644),0.644,,True
+T4,10,(1),Other × Manufacturing Layoffs,0.81,0.81,,False
+T4,10,(2),Other × Manufacturing Layoffs,1.04,1.04,,False
+T4,10,(3),Other × Manufacturing Layoffs,0.70,0.7,,False
+T4,10,(4),Other × Manufacturing Layoffs,0.56,0.56,,False
+T4,10,(1),Other × Manufacturing Layoffs (SE),(0.651),0.651,,True
+T4,10,(2),Other × Manufacturing Layoffs (SE),(0.745),0.745,,True
+T4,10,(3),Other × Manufacturing Layoffs (SE),(0.781),0.781,,True
+T4,10,(4),Other × Manufacturing Layoffs (SE),(0.860),0.86,,True
+T4,10,(1),Middle Eastern × Manufacturing Layoffs,-0.07,-0.07,,False
+T4,10,(2),Middle Eastern × Manufacturing Layoffs,-1.50,-1.5,,False
+T4,10,(3),Middle Eastern × Manufacturing Layoffs,-1.96,-1.96,,False
+T4,10,(4),Middle Eastern × Manufacturing Layoffs,-2.57*,-2.57,*,False
+T4,10,(1),Middle Eastern × Manufacturing Layoffs (SE),(1.218),1.218,,True
+T4,10,(2),Middle Eastern × Manufacturing Layoffs (SE),(1.470),1.47,,True
+T4,10,(3),Middle Eastern × Manufacturing Layoffs (SE),(1.395),1.395,,True
+T4,10,(4),Middle Eastern × Manufacturing Layoffs (SE),(1.408),1.408,,True
+T4,10,(1),Number of counties,"2,233",2233.0,,False
+T4,10,(2),Number of counties,"2,232",2232.0,,False
+T4,10,(3),Number of counties,"2,231",2231.0,,False
+T4,10,(4),Number of counties,"2,233",2233.0,,False
+T4,10,(1),Observations,"63,605",63605.0,,False
+T4,10,(2),Observations,"63,591",63591.0,,False
+T4,10,(3),Observations,"63,582",63582.0,,False
+T4,10,(4),Observations,"63,605",63605.0,,False
+T4,10,(1),R-squared,0.098,0.098,,False
+T4,10,(2),R-squared,0.100,0.1,,False
+T4,10,(3),R-squared,0.100,0.1,,False
+T4,10,(4),R-squared,0.094,0.094,,False
+T4,10,(1),Underidentification test,98.57***,98.57,***,False
+T4,10,(2),Underidentification test,70.21***,70.21,***,False
+T4,10,(3),Underidentification test,68.85***,68.85,***,False
+T4,10,(4),Underidentification test,98.57***,98.57,***,False
+T4,10,(1),Weak identification test,34.86,34.86,,False
+T4,10,(2),Weak identification test,23.16,23.16,,False
+T4,10,(3),Weak identification test,22.83,22.83,,False
+T4,10,(4),Weak identification test,34.86,34.86,,False
+T4,10,(1),Unemployment control,Yes,,,False
+T4,10,(2),Unemployment control,Yes,,,False
+T4,10,(3),Unemployment control,Yes,,,False
+T4,10,(4),Unemployment control,Yes,,,False
+T4,10,(1),Individual controls,Yes,,,False
+T4,10,(2),Individual controls,Yes,,,False
+T4,10,(3),Individual controls,Yes,,,False
+T4,10,(4),Individual controls,Yes,,,False
+T4,10,(1),Demography controls,No,,,False
+T4,10,(2),Demography controls,Yes,,,False
+T4,10,(3),Demography controls,Yes,,,False
+T4,10,(4),Demography controls,No,,,False
+T4,10,(1),White population share,No,,,False
+T4,10,(2),White population share,Yes,,,False
+T4,10,(3),White population share,Yes,,,False
+T4,10,(4),White population share,No,,,False
+T4,10,(1),Service layoffs,No,,,False
+T4,10,(2),Service layoffs,No,,,False
+T4,10,(3),Service layoffs,Yes,,,False
+T4,10,(4),Service layoffs,No,,,False
+T4,10,(1),County fixed effects,Yes,,,False
+T4,10,(2),County fixed effects,Yes,,,False
+T4,10,(3),County fixed effects,Yes,,,False
+T4,10,(4),County fixed effects,Yes,,,False
+T5,11,(1),Estimator,2SLS,,,False
+T5,11,(2),Estimator,2SLS,,,False
+T5,11,(3),Estimator,2SLS,,,False
+T5,11,(4),Estimator,2SLS,,,False
+T5,11,(1),Outcome,US economy better than previous years,,,False
+T5,11,(2),Outcome,Things in the US on the right track,,,False
+T5,11,(3),Outcome,Opportunity in the US to get ahead,,,False
+T5,11,(4),Outcome,You and your family better financially than pr...,,,False
+T5,11,(1),White,0.13,0.13,,False
+T5,11,(2),White,0.07,0.07,,False
+T5,11,(3),White,0.15,0.15,,False
+T5,11,(4),White,-0.05,-0.05,,False
+T5,11,(1),White (SE),(0.088),0.088,,True
+T5,11,(2),White (SE),(0.098),0.098,,True
+T5,11,(3),White (SE),(0.103),0.103,,True
+T5,11,(4),White (SE),(0.084),0.084,,True
+T5,11,(1),White × Manufacturing Layoffs,-3.73***,-3.73,***,False
+T5,11,(2),White × Manufacturing Layoffs,-2.83*,-2.83,*,False
+T5,11,(3),White × Manufacturing Layoffs,-3.97**,-3.97,**,False
+T5,11,(4),White × Manufacturing Layoffs,0.79,0.79,,False
+T5,11,(1),White × Manufacturing Layoffs (SE),(1.435),1.435,,True
+T5,11,(2),White × Manufacturing Layoffs (SE),(1.678),1.678,,True
+T5,11,(3),White × Manufacturing Layoffs (SE),(1.693),1.693,,True
+T5,11,(4),White × Manufacturing Layoffs (SE),(1.404),1.404,,True
+T5,11,(1),Observations,"1,686",1686.0,,False
+T5,11,(2),Observations,"1,685",1685.0,,False
+T5,11,(3),Observations,"1,449",1449.0,,False
+T5,11,(4),Observations,"1,686",1686.0,,False
+T5,11,(1),R-squared,0.119,0.119,,False
+T5,11,(2),R-squared,0.168,0.168,,False
+T5,11,(3),R-squared,0.044,0.044,,False
+T5,11,(4),R-squared,0.085,0.085,,False
+T5,11,(1),Underidentification test,115.60***,115.6,***,False
+T5,11,(2),Underidentification test,114.45***,114.45,***,False
+T5,11,(3),Underidentification test,96.12***,96.12,***,False
+T5,11,(4),Underidentification test,115.60***,115.6,***,False
+T5,11,(1),Weak identification test,277.10,277.1,,False
+T5,11,(2),Weak identification test,273.14,273.14,,False
+T5,11,(3),Weak identification test,186.55,186.55,,False
+T5,11,(4),Weak identification test,277.10,277.1,,False
+T5,11,(1),Individual controls,Yes,,,False
+T5,11,(2),Individual controls,Yes,,,False
+T5,11,(3),Individual controls,Yes,,,False
+T5,11,(4),Individual controls,Yes,,,False
+T5,11,(1),District fixed effects,Yes,,,False
+T5,11,(2),District fixed effects,Yes,,,False
+T5,11,(3),District fixed effects,Yes,,,False
+T5,11,(4),District fixed effects,Yes,,,False
+T6,12,(1),Estimator,2SLS,,,False
+T6,12,(2),Estimator,2SLS,,,False
+T6,12,(3),Estimator,2SLS,,,False
+T6,12,(4),Estimator,2SLS,,,False
+T6,12,(1),Outcome,Change of Democratic Vote Share,,,False
+T6,12,(2),Outcome,Change of Democratic Vote Share,,,False
+T6,12,(3),Outcome,Change of Democratic Vote Share,,,False
+T6,12,(4),Outcome,Change of Democratic Vote Share,,,False
+T6,12,(1),Election year(s),2008–2016,,,False
+T6,12,(2),Election year(s),2008–2016,,,False
+T6,12,(3),Election year(s),2008,2008.0,,False
+T6,12,(4),Election year(s),2012,2012.0,,False
+T6,12,(1),Manufacturing Layoffs,0.154***,0.154,***,False
+T6,12,(2),Manufacturing Layoffs,,,,False
+T6,12,(3),Manufacturing Layoffs,,,,False
+T6,12,(4),Manufacturing Layoffs,,,,False
+T6,12,(1),Manufacturing Layoffs (SE),(0.037),0.037,,True
+T6,12,(2),Manufacturing Layoffs (SE),,,,False
+T6,12,(3),Manufacturing Layoffs (SE),,,,False
+T6,12,(4),Manufacturing Layoffs (SE),,,,False
+T6,12,(1),White Manufacturing Layoffs,,,,False
+T6,12,(2),White Manufacturing Layoffs,0.264***,0.264,***,False
+T6,12,(3),White Manufacturing Layoffs,-0.018,-0.018,,False
+T6,12,(4),White Manufacturing Layoffs,-0.102***,-0.102,***,False
+T6,12,(1),White Manufacturing Layoffs (SE),,,,False
+T6,12,(2),White Manufacturing Layoffs (SE),(0.054),0.054,,True
+T6,12,(3),White Manufacturing Layoffs (SE),(0.024),0.024,,True
+T6,12,(4),White Manufacturing Layoffs (SE),(0.019),0.019,,True
+T6,12,(1),Non-white Manufacturing Layoffs,,,,False
+T6,12,(2),Non-white Manufacturing Layoffs,-0.144***,-0.144,***,False
+T6,12,(3),Non-white Manufacturing Layoffs,0.092***,0.092,***,False
+T6,12,(4),Non-white Manufacturing Layoffs,0.103***,0.103,***,False
+T6,12,(1),Non-white Manufacturing Layoffs (SE),,,,False
+T6,12,(2),Non-white Manufacturing Layoffs (SE),(0.035),0.035,,True
+T6,12,(3),Non-white Manufacturing Layoffs (SE),(0.022),0.022,,True
+T6,12,(4),Non-white Manufacturing Layoffs (SE),(0.017),0.017,,True
+T6,12,(1),Manufacturing Layoffs × Dem. incumbent,-0.044**,-0.044,**,False
+T6,12,(2),Manufacturing Layoffs × Dem. incumbent,,,,False
+T6,12,(3),Manufacturing Layoffs × Dem. incumbent,,,,False
+T6,12,(4),Manufacturing Layoffs × Dem. incumbent,,,,False
+T6,12,(1),Manufacturing Layoffs × Dem. incumbent (SE),(0.020),0.02,,True
+T6,12,(2),Manufacturing Layoffs × Dem. incumbent (SE),,,,False
+T6,12,(3),Manufacturing Layoffs × Dem. incumbent (SE),,,,False
+T6,12,(4),Manufacturing Layoffs × Dem. incumbent (SE),,,,False
+T6,12,(1),White Manufacturing Layoffs × Dem. incumbent,,,,False
+T6,12,(2),White Manufacturing Layoffs × Dem. incumbent,-0.072**,-0.072,**,False
+T6,12,(3),White Manufacturing Layoffs × Dem. incumbent,,,,False
+T6,12,(4),White Manufacturing Layoffs × Dem. incumbent,,,,False
+T6,12,(1),White Manufacturing Layoffs × Dem. incumbent (SE),,,,False
+T6,12,(2),White Manufacturing Layoffs × Dem. incumbent (SE),(0.036),0.036,,True
+T6,12,(3),White Manufacturing Layoffs × Dem. incumbent (SE),,,,False
+T6,12,(4),White Manufacturing Layoffs × Dem. incumbent (SE),,,,False
+T6,12,(1),Non-white Manufacturing Layoffs × Dem. incumbent,,,,False
+T6,12,(2),Non-white Manufacturing Layoffs × Dem. incumbent,0.026,0.026,,False
+T6,12,(3),Non-white Manufacturing Layoffs × Dem. incumbent,,,,False
+T6,12,(4),Non-white Manufacturing Layoffs × Dem. incumbent,,,,False
+T6,12,(1),Non-white Manufacturing Layoffs × Dem. incumbent (SE),,,,False
+T6,12,(2),Non-white Manufacturing Layoffs × Dem. incumbent (SE),(0.023),0.023,,True
+T6,12,(3),Non-white Manufacturing Layoffs × Dem. incumbent (SE),,,,False
+T6,12,(4),Non-white Manufacturing Layoffs × Dem. incumbent (SE),,,,False
+T6,12,(1),Number of counties,"3,055",3055.0,,False
+T6,12,(2),Number of counties,"2,753",2753.0,,False
+T6,12,(3),Number of counties,"2,700",2700.0,,False
+T6,12,(4),Number of counties,"2,763",2763.0,,False
+T6,12,(1),Observations,"9,120",9120.0,,False
+T6,12,(2),Observations,"8,103",8103.0,,False
+T6,12,(3),Observations,"2,700",2700.0,,False
+T6,12,(4),Observations,"2,763",2763.0,,False
+T6,12,(1),R-squared,0.009,0.009,,False
+T6,12,(2),R-squared,0.010,0.01,,False
+T6,12,(3),R-squared,0.087,0.087,,False
+T6,12,(4),R-squared,0.073,0.073,,False
+T6,12,(1),Underidentification test,155.10***,155.1,***,False
+T6,12,(2),Underidentification test,176.83***,176.83,***,False
+T6,12,(3),Underidentification test,285.28***,285.28,***,False
+T6,12,(4),Underidentification test,363.32***,363.32,***,False
+T6,12,(1),Weak identification test,78.46,78.46,,False
+T6,12,(2),Weak identification test,67.72,67.72,,False
+T6,12,(3),Weak identification test,509.26,509.26,,False
+T6,12,(4),Weak identification test,526.29,526.29,,False
+T6,12,(1),Unemployment control,Yes,,,False
+T6,12,(2),Unemployment control,Yes,,,False
+T6,12,(3),Unemployment control,Yes,,,False
+T6,12,(4),Unemployment control,Yes,,,False
+T6,12,(1),Demography controls,Yes,,,False
+T6,12,(2),Demography controls,Yes,,,False
+T6,12,(3),Demography controls,Yes,,,False
+T6,12,(4),Demography controls,Yes,,,False
+T6,12,(1),White population share,Yes,,,False
+T6,12,(2),White population share,Yes,,,False
+T6,12,(3),White population share,No,,,False
+T6,12,(4),White population share,No,,,False
+T6,12,(1),State fixed effects,No,,,False
+T6,12,(2),State fixed effects,No,,,False
+T6,12,(3),State fixed effects,Yes,,,False
+T6,12,(4),State fixed effects,Yes,,,False
+T6,12,(1),County fixed effects,Yes,,,False
+T6,12,(2),County fixed effects,Yes,,,False
+T6,12,(3),County fixed effects,No,,,False
+T6,12,(4),County fixed effects,No,,,False
+T6,12,(1),State-election fixed effects,Yes,,,False
+T6,12,(2),State-election fixed effects,Yes,,,False
+T6,12,(3),State-election fixed effects,No,,,False
+T6,12,(4),State-election fixed effects,No,,,False
+T7,13,(1),Estimator,2SLS,,,False
+T7,13,(2),Estimator,2SLS,,,False
+T7,13,(3),Estimator,2SLS,,,False
+T7,13,(1),Outcome,Pr(Voting for the Democratic Candidate = 1),,,False
+T7,13,(2),Outcome,Pr(Voting for the Democratic Candidate = 1),,,False
+T7,13,(3),Outcome,Pr(Voting for the Democratic Candidate = 1),,,False
+T7,13,(1),Election year(s),2008–2016,,,False
+T7,13,(2),Election year(s),2008,2008.0,,False
+T7,13,(3),Election year(s),2012,2012.0,,False
+T7,13,(1),White,-0.38***,-0.38,***,False
+T7,13,(2),White,0.00,0.0,,False
+T7,13,(3),White,0.21***,0.21,***,False
+T7,13,(1),White (SE),(0.053),0.053,,True
+T7,13,(2),White (SE),(0.058),0.058,,True
+T7,13,(3),White (SE),(0.041),0.041,,True
+T7,13,(1),White × Manufacturing Layoffs,-0.49***,-0.49,***,False
+T7,13,(2),White × Manufacturing Layoffs,-0.41,-0.41,,False
+T7,13,(3),White × Manufacturing Layoffs,-0.39*,-0.39,*,False
+T7,13,(1),White × Manufacturing Layoffs (SE),(0.176),0.176,,True
+T7,13,(2),White × Manufacturing Layoffs (SE),(0.281),0.281,,True
+T7,13,(3),White × Manufacturing Layoffs (SE),(0.225),0.225,,True
+T7,13,(1),Number of counties,"2,545",2545.0,,False
+T7,13,(2),Number of counties,"1,968",1968.0,,False
+T7,13,(3),Number of counties,"2,200",2200.0,,False
+T7,13,(1),Observations,"146,117",146117.0,,False
+T7,13,(2),Observations,"30,500",30500.0,,False
+T7,13,(3),Observations,"52,055",52055.0,,False
+T7,13,(1),R-squared,0.153,0.153,,False
+T7,13,(2),R-squared,0.139,0.139,,False
+T7,13,(3),R-squared,0.161,0.161,,False
+T7,13,(1),Underidentification test,170.74***,170.74,***,False
+T7,13,(2),Underidentification test,148.39***,148.39,***,False
+T7,13,(3),Underidentification test,194.14***,194.14,***,False
+T7,13,(1),Weak identification test,1422.80,1422.8,,False
+T7,13,(2),Weak identification test,439.85,439.85,,False
+T7,13,(3),Weak identification test,1236.30,1236.3,,False
+T7,13,(1),Unemployment control,Yes,,,False
+T7,13,(2),Unemployment control,Yes,,,False
+T7,13,(3),Unemployment control,Yes,,,False
+T7,13,(1),Individual controls,Yes,,,False
+T7,13,(2),Individual controls,Yes,,,False
+T7,13,(3),Individual controls,Yes,,,False
+T7,13,(1),Demography controls,Yes,,,False
+T7,13,(2),Demography controls,No,,,False
+T7,13,(3),Demography controls,No,,,False
+T7,13,(1),White population share,Yes,,,False
+T7,13,(2),White population share,No,,,False
+T7,13,(3),White population share,No,,,False
+T7,13,(1),County fixed effects,No,,,False
+T7,13,(2),County fixed effects,Yes,,,False
+T7,13,(3),County fixed effects,Yes,,,False
+T7,13,(1),County-election fixed effects,Yes,,,False
+T7,13,(2),County-election fixed effects,No,,,False
+T7,13,(3),County-election fixed effects,No,,,False
+EXT,18,Baseline,Coefficient,-0.5130,-0.513,,False
+EXT,18,State x White,Coefficient,-0.0492,-0.0492,,False
+EXT,18,Baseline,Clustered SE,0.2812,0.2812,,False
+EXT,18,State x White,Clustered SE,0.2827,0.2827,,False
+EXT,18,Baseline,p-value,0.0682,0.0682,,False
+EXT,18,State x White,p-value,0.8619,0.8619,,False
+EXT,18,Baseline,95% CI lower,-1.0644,-1.0644,,False
+EXT,18,State x White,95% CI lower,-0.6035,-0.6035,,False
+EXT,18,Baseline,95% CI upper,0.0385,0.0385,,False
+EXT,18,State x White,95% CI upper,0.5051,0.5051,,False
+EXT,18,Baseline,Observations,63582.0000,63582.0,,False
+EXT,18,State x White,Observations,63582.0000,63582.0,,False
+EXT,18,Baseline,Counties,2231.0000,2231.0,,False
+EXT,18,State x White,Counties,2231.0000,2231.0,,False
+EXT,18,Baseline,R-squared,0.1662,0.1662,,False
+EXT,18,State x White,R-squared,0.1686,0.1686,,False
+EXT,18,Baseline,KP rk Wald F,834.6499,834.6499,,False
+EXT,18,State x White,KP rk Wald F,601.6570,601.657,,False
+EXT,18,Baseline,KP rk LM,134.6900,134.69,,False
+EXT,18,State x White,KP rk LM,132.5834,132.5834,,False
+EXT,18,Baseline,KP rk LM p-value,0.0000,0.0,,False
+EXT,18,State x White,KP rk LM p-value,0.0000,0.0,,False

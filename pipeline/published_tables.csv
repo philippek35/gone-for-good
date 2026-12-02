@@ -1,0 +1,466 @@
+table,column,row,text,pdf_page,printed_page,table_note
+T1,White,Employed,"9,887,194",7,556,
+T1,Black,Employed,"1,197,335",7,556,
+T1,Native American,Employed,"106,496",7,556,
+T1,Asian,Employed,"772,880",7,556,
+T1,Pacific Islander,Employed,"27,029",7,556,
+T1,Two or more race groups,Employed,"161,081",7,556,
+T1,Hispanic or Latino,Employed,"1,779,685",7,556,
+T1,White,Employed share,0.814,7,556,
+T1,Black,Employed share,0.099,7,556,
+T1,Native American,Employed share,0.009,7,556,
+T1,Asian,Employed share,0.064,7,556,
+T1,Pacific Islander,Employed share,0.002,7,556,
+T1,Two or more race groups,Employed share,0.013,7,556,
+T1,Hispanic or Latino,Employed share,0.146,7,556,
+T1,White,Job losses,"253,064",7,556,
+T1,Black,Job losses,"43,544",7,556,
+T1,Native American,Job losses,"7,098",7,556,
+T1,Asian,Job losses,"24,842",7,556,
+T1,Pacific Islander,Job losses,"1,784",7,556,
+T1,Two or more race groups,Job losses,"10,173",7,556,
+T1,Hispanic or Latino,Job losses,"68,439",7,556,
+T1,White,Job losses share,0.743,7,556,
+T1,Black,Job losses share,0.128,7,556,
+T1,Native American,Job losses share,0.021,7,556,
+T1,Asian,Job losses share,0.073,7,556,
+T1,Pacific Islander,Job losses share,0.005,7,556,
+T1,Two or more race groups,Job losses share,0.030,7,556,
+T1,Hispanic or Latino,Job losses share,0.201,7,556,
+T2,(1),Observations,"3,068",9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),Observations,"3,066",9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),Observations,"3,065",9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),Observations,"2,767",9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),Observations,"2,766",9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),Observations,"2,765",9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(1),R-squared,0.500,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),R-squared,0.539,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),R-squared,0.539,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),R-squared,0.564,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),R-squared,0.589,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),R-squared,0.589,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(1),Underidentification test,323.11***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),Underidentification test,318.80***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),Underidentification test,294.13***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),Underidentification test,267.80***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),Underidentification test,237.76***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),Underidentification test,239.53***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(1),Weak identification test,535.22***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),Weak identification test,526.16***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),Weak identification test,468.62***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),Weak identification test,234.47***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),Weak identification test,205.82***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),Weak identification test,195.23***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(1),Unemployment control,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),Unemployment control,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),Unemployment control,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),Unemployment control,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),Unemployment control,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),Unemployment control,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(1),Demography controls,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),Demography controls,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),Demography controls,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),Demography controls,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),Demography controls,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),Demography controls,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(1),White population share,No,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),White population share,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),White population share,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),White population share,No,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),White population share,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),White population share,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(1),Service layoffs,No,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),Service layoffs,No,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),Service layoffs,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),Service layoffs,No,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),Service layoffs,No,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),Service layoffs,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(1),State fixed effects,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),State fixed effects,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),State fixed effects,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),State fixed effects,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),State fixed effects,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),State fixed effects,Yes,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T3,(1),White,0.18***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),White,-0.32**,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),White,-0.33**,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),White,0.20***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),White (SE),(0.030),10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),White (SE),(0.074),10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),White (SE),(0.074),10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),White (SE),(0.031),10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),White × Manufacturing Layoffs,-0.64***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),White × Manufacturing Layoffs,-0.67**,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),White × Manufacturing Layoffs,-0.51*,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),White × Manufacturing Layoffs,0.71**,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),White × Manufacturing Layoffs (SE),(0.213),10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),White × Manufacturing Layoffs (SE),(0.244),10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),White × Manufacturing Layoffs (SE),(0.257),10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),White × Manufacturing Layoffs (SE),(0.222),10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),Number of counties,"2,233",10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),Number of counties,"2,232",10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),Number of counties,"2,231",10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),Number of counties,"2,232",10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),Observations,"63,605",10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),Observations,"63,591",10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),Observations,"63,582",10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),Observations,"63,605",10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),R-squared,0.165,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),R-squared,0.166,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),R-squared,0.166,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),R-squared,0.151,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),Underidentification test,206.04***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),Underidentification test,139.70***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),Underidentification test,134.69***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),Underidentification test,206.04***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),Weak identification test,1256.65***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),Weak identification test,936.48***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),Weak identification test,834.65***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),Weak identification test,1256.65***,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),Unemployment control,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),Unemployment control,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),Unemployment control,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),Unemployment control,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),Individual controls,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),Individual controls,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),Individual controls,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),Individual controls,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),Demography controls,No,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),Demography controls,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),Demography controls,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),Demography controls,No,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),White population share,No,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),White population share,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),White population share,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),White population share,No,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),Service layoffs,No,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),Service layoffs,No,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),Service layoffs,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),Service layoffs,No,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(1),County fixed effects,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(2),County fixed effects,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(3),County fixed effects,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T3,(4),County fixed effects,Yes,10,559,Note says: 2SLS with robust standard errors clustered by county.
+T4,(1),Black,-0.62***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Black,-0.09,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Black,-0.08,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Black,-0.75***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Black (SE),(0.050),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Black (SE),(0.142),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Black (SE),(0.141),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Black (SE),(0.047),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Hispanic,-0.33***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Hispanic,0.06,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Hispanic,0.07,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Hispanic,-0.59***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Hispanic (SE),(0.053),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Hispanic (SE),(0.130),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Hispanic (SE),(0.129),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Hispanic (SE),(0.048),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Asian,-0.30***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Asian,-0.21,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Asian,-0.20,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Asian,-0.40***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Asian (SE),(0.080),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Asian (SE),(0.204),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Asian (SE),(0.201),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Asian (SE),(0.079),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Native,-0.22,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Native,-0.07,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Native,0.03,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Native,-0.35**,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Native (SE),(0.139),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Native (SE),(0.293),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Native (SE),(0.297),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Native (SE),(0.153),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Mixed,-0.29***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Mixed,0.06,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Mixed,0.06,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Mixed,-0.33***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Mixed (SE),(0.092),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Mixed (SE),(0.217),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Mixed (SE),(0.215),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Mixed (SE),(0.090),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Other,-0.24**,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Other,-0.08,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Other,-0.09,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Other,-0.34**,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Other (SE),(0.108),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Other (SE),(0.241),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Other (SE),(0.238),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Other (SE),(0.133),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Middle Eastern,-0.54*,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Middle Eastern,-0.29,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Middle Eastern,-0.13,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Middle Eastern,-0.31,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Middle Eastern (SE),(0.319),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Middle Eastern (SE),(0.744),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Middle Eastern (SE),(0.744),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Middle Eastern (SE),(0.320),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Black × Manufacturing Layoffs,2.48***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Black × Manufacturing Layoffs,1.80***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Black × Manufacturing Layoffs,1.70***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Black × Manufacturing Layoffs,-0.22,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Black × Manufacturing Layoffs (SE),(0.317),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Black × Manufacturing Layoffs (SE),(0.376),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Black × Manufacturing Layoffs (SE),(0.399),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Black × Manufacturing Layoffs (SE),(0.443),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Hispanic × Manufacturing Layoffs,0.74*,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Hispanic × Manufacturing Layoffs,0.33,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Hispanic × Manufacturing Layoffs,0.24,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Hispanic × Manufacturing Layoffs,-1.17***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Hispanic × Manufacturing Layoffs (SE),(0.382),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Hispanic × Manufacturing Layoffs (SE),(0.410),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Hispanic × Manufacturing Layoffs (SE),(0.449),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Hispanic × Manufacturing Layoffs (SE),(0.442),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Asian × Manufacturing Layoffs,0.40,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Asian × Manufacturing Layoffs,-0.05,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Asian × Manufacturing Layoffs,-0.31,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Asian × Manufacturing Layoffs,-1.06,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Asian × Manufacturing Layoffs (SE),(0.587),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Asian × Manufacturing Layoffs (SE),(0.626),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Asian × Manufacturing Layoffs (SE),(0.658),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Asian × Manufacturing Layoffs (SE),(0.834),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Native × Manufacturing Layoffs,-0.42,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Native × Manufacturing Layoffs,-1.47*,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Native × Manufacturing Layoffs,-1.04,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Native × Manufacturing Layoffs,0.26,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Native × Manufacturing Layoffs (SE),(0.689),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Native × Manufacturing Layoffs (SE),(0.787),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Native × Manufacturing Layoffs (SE),(0.794),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Native × Manufacturing Layoffs (SE),(1.004),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Mixed × Manufacturing Layoffs,-0.32,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Mixed × Manufacturing Layoffs,-0.59,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Mixed × Manufacturing Layoffs,-0.88,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Mixed × Manufacturing Layoffs,-0.76,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Mixed × Manufacturing Layoffs (SE),(0.621),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Mixed × Manufacturing Layoffs (SE),(0.710),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Mixed × Manufacturing Layoffs (SE),(0.737),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Mixed × Manufacturing Layoffs (SE),(0.644),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Other × Manufacturing Layoffs,0.81,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Other × Manufacturing Layoffs,1.04,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Other × Manufacturing Layoffs,0.70,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Other × Manufacturing Layoffs,0.56,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Other × Manufacturing Layoffs (SE),(0.651),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Other × Manufacturing Layoffs (SE),(0.745),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Other × Manufacturing Layoffs (SE),(0.781),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Other × Manufacturing Layoffs (SE),(0.860),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Middle Eastern × Manufacturing Layoffs,-0.07,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Middle Eastern × Manufacturing Layoffs,-1.50,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Middle Eastern × Manufacturing Layoffs,-1.96,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Middle Eastern × Manufacturing Layoffs,-2.57*,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Middle Eastern × Manufacturing Layoffs (SE),(1.218),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Middle Eastern × Manufacturing Layoffs (SE),(1.470),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Middle Eastern × Manufacturing Layoffs (SE),(1.395),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Middle Eastern × Manufacturing Layoffs (SE),(1.408),11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Number of counties,"2,233",11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Number of counties,"2,232",11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Number of counties,"2,231",11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Number of counties,"2,232",11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Observations,"63,591",11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Observations,"63,591",11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Observations,"63,582",11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Observations,"63,591",11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),R-squared,0.098,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),R-squared,0.100,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),R-squared,0.100,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),R-squared,0.094,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Underidentification test,98.57***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Underidentification test,70.21***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Underidentification test,68.85***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Underidentification test,98.57***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Weak identification test,34.86***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Weak identification test,23.16***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Weak identification test,22.83***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Weak identification test,34.86***,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Unemployment control,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Unemployment control,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Unemployment control,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Unemployment control,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Individual controls,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Individual controls,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Individual controls,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Individual controls,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Demography controls,No,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Demography controls,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Demography controls,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Demography controls,No,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),White population share,No,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),White population share,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),White population share,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),White population share,No,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),Service layoffs,No,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),Service layoffs,No,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),Service layoffs,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),Service layoffs,No,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(1),County fixed effects,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(2),County fixed effects,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(3),County fixed effects,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T4,(4),County fixed effects,Yes,11,560,Note says: 2SLS with robust standard errors clustered by county; whites are the excluded category.
+T5,(1),White,0.13,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(2),White,0.07,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(3),White,0.15,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(4),White,-0.05,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(1),White (SE),(0.088),12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(2),White (SE),(0.098),12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(3),White (SE),(0.103),12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(4),White (SE),(0.084),12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(1),White × Manufacturing Layoffs,-3.73***,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(2),White × Manufacturing Layoffs,-2.83*,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(3),White × Manufacturing Layoffs,-3.97**,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(4),White × Manufacturing Layoffs,0.79,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(1),White × Manufacturing Layoffs (SE),(1.435),12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(2),White × Manufacturing Layoffs (SE),(1.678),12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(3),White × Manufacturing Layoffs (SE),(1.693),12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(4),White × Manufacturing Layoffs (SE),(1.404),12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(1),Observations,"1,686",12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(2),Observations,"1,685",12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(3),Observations,"1,449",12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(4),Observations,"1,686",12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(1),R-squared,0.119,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(2),R-squared,0.168,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(3),R-squared,0.044,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(4),R-squared,0.085,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(1),Underidentification test,115.60***,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(2),Underidentification test,114.45***,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(3),Underidentification test,96.12***,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(4),Underidentification test,115.60***,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(1),Weak identification test,277.09***,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(2),Weak identification test,273.14***,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(3),Weak identification test,186.55***,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(4),Weak identification test,277.10***,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(1),Individual controls,Yes,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(2),Individual controls,Yes,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(3),Individual controls,Yes,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(4),Individual controls,Yes,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(1),District fixed effects,Yes,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(2),District fixed effects,Yes,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(3),District fixed effects,Yes,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T5,(4),District fixed effects,Yes,12,561,ANES 2016; 2SLS with robust standard errors; weighted on pre-election weight; district FE.
+T6,(1),Number of counties,"3,055",14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),Number of counties,"2,753",14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),Number of counties,"2,700",14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),Number of counties,"2,763",14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),Observations,"9,120",14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),Observations,"8,103",14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),Observations,"2,700",14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),Observations,"2,763",14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),R-squared,0.009,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),R-squared,0.010,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),R-squared,0.087,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),R-squared,0.073,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),Underidentification test,155.10***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),Underidentification test,176.83***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),Underidentification test,285.28***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),Underidentification test,363.32***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),Weak identification test,78.46***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),Weak identification test,67.72***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),Weak identification test,509.26***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),Weak identification test,526.29***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),Unemployment control,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),Unemployment control,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),Unemployment control,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),Unemployment control,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),Demography controls,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),Demography controls,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),Demography controls,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),Demography controls,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),White population share,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),White population share,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),White population share,No,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),White population share,No,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),State fixed effects,No,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),State fixed effects,No,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),State fixed effects,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),State fixed effects,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),County fixed effects,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),County fixed effects,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),County fixed effects,No,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),County fixed effects,No,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),State-election fixed effects,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),State-election fixed effects,Yes,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),State-election fixed effects,No,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),State-election fixed effects,No,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T7,(1),White,-0.38***,15,564,Robust standard errors clustered by county.
+T7,(2),White,0.00,15,564,Robust standard errors clustered by county.
+T7,(3),White,0.21***,15,564,Robust standard errors clustered by county.
+T7,(1),White (SE),(0.053),15,564,Robust standard errors clustered by county.
+T7,(2),White (SE),(0.058),15,564,Robust standard errors clustered by county.
+T7,(3),White (SE),(0.041),15,564,Robust standard errors clustered by county.
+T7,(1),White × Manufacturing Layoffs,-0.49***,15,564,Robust standard errors clustered by county.
+T7,(2),White × Manufacturing Layoffs,-0.41,15,564,Robust standard errors clustered by county.
+T7,(3),White × Manufacturing Layoffs,-0.39*,15,564,Robust standard errors clustered by county.
+T7,(1),White × Manufacturing Layoffs (SE),(0.176),15,564,Robust standard errors clustered by county.
+T7,(2),White × Manufacturing Layoffs (SE),(0.281),15,564,Robust standard errors clustered by county.
+T7,(3),White × Manufacturing Layoffs (SE),(0.225),15,564,Robust standard errors clustered by county.
+T7,(1),Number of counties,"2,545",15,564,Robust standard errors clustered by county.
+T7,(2),Number of counties,"1,968",15,564,Robust standard errors clustered by county.
+T7,(3),Number of counties,"2,200",15,564,Robust standard errors clustered by county.
+T7,(1),Observations,"146,117",15,564,Robust standard errors clustered by county.
+T7,(2),Observations,"30,500",15,564,Robust standard errors clustered by county.
+T7,(3),Observations,"52,055",15,564,Robust standard errors clustered by county.
+T7,(1),R-squared,0.153,15,564,Robust standard errors clustered by county.
+T7,(2),R-squared,0.139,15,564,Robust standard errors clustered by county.
+T7,(3),R-squared,0.161,15,564,Robust standard errors clustered by county.
+T7,(1),Underidentification test,170.74***,15,564,Robust standard errors clustered by county.
+T7,(2),Underidentification test,148.39***,15,564,Robust standard errors clustered by county.
+T7,(3),Underidentification test,194.15***,15,564,Robust standard errors clustered by county.
+T7,(1),Weak identification test,1422.80***,15,564,Robust standard errors clustered by county.
+T7,(2),Weak identification test,439.85***,15,564,Robust standard errors clustered by county.
+T7,(3),Weak identification test,1236.30***,15,564,Robust standard errors clustered by county.
+T7,(1),Unemployment control,Yes,15,564,Robust standard errors clustered by county.
+T7,(2),Unemployment control,Yes,15,564,Robust standard errors clustered by county.
+T7,(3),Unemployment control,Yes,15,564,Robust standard errors clustered by county.
+T7,(1),Individual controls,Yes,15,564,Robust standard errors clustered by county.
+T7,(2),Individual controls,Yes,15,564,Robust standard errors clustered by county.
+T7,(3),Individual controls,Yes,15,564,Robust standard errors clustered by county.
+T7,(1),Demography controls,Yes,15,564,Robust standard errors clustered by county.
+T7,(2),Demography controls,No,15,564,Robust standard errors clustered by county.
+T7,(3),Demography controls,No,15,564,Robust standard errors clustered by county.
+T7,(1),White population share,Yes,15,564,Robust standard errors clustered by county.
+T7,(2),White population share,No,15,564,Robust standard errors clustered by county.
+T7,(3),White population share,No,15,564,Robust standard errors clustered by county.
+T7,(1),County fixed effects,No,15,564,Robust standard errors clustered by county.
+T7,(2),County fixed effects,Yes,15,564,Robust standard errors clustered by county.
+T7,(3),County fixed effects,Yes,15,564,Robust standard errors clustered by county.
+T7,(1),County-election fixed effects,Yes,15,564,Robust standard errors clustered by county.
+T7,(2),County-election fixed effects,No,15,564,Robust standard errors clustered by county.
+T7,(3),County-election fixed effects,No,15,564,Robust standard errors clustered by county.
+T2,(1),Manufacturing Layoffs,-0.066***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(1),Manufacturing Layoffs (SE),(0.019),9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),Manufacturing Layoffs,-0.044**,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(2),Manufacturing Layoffs (SE),(0.018),9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),Manufacturing Layoffs,-0.043**,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(3),Manufacturing Layoffs (SE),(0.019),9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),White Manufacturing Layoffs,-0.234***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),White Manufacturing Layoffs (SE),(0.033),9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),White Manufacturing Layoffs,-0.145***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),White Manufacturing Layoffs (SE),(0.035),9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),White Manufacturing Layoffs,-0.151***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),White Manufacturing Layoffs (SE),(0.036),9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),Non-white Manufacturing Layoffs,0.185***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(4),Non-white Manufacturing Layoffs (SE),(0.034),9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),Non-white Manufacturing Layoffs,0.131***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(5),Non-white Manufacturing Layoffs (SE),(0.032),9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),Non-white Manufacturing Layoffs,0.132***,9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T2,(6),Non-white Manufacturing Layoffs (SE),(0.032),9,558,2SLS with robust standard errors; unit = county; state FE. Printed note says '*p < 0.01' for one star (typo in the paper; read as p < 0.1).
+T6,(1),Manufacturing Layoffs,0.154***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),Manufacturing Layoffs (SE),(0.037),14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),White Manufacturing Layoffs,0.264***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),White Manufacturing Layoffs (SE),(0.054),14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),White Manufacturing Layoffs,-0.018,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),White Manufacturing Layoffs (SE),(0.024),14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),White Manufacturing Layoffs,-0.102***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),White Manufacturing Layoffs (SE),(0.019),14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),Non-white Manufacturing Layoffs,-0.144***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),Non-white Manufacturing Layoffs (SE),(0.035),14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),Non-white Manufacturing Layoffs,0.092***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(3),Non-white Manufacturing Layoffs (SE),(0.022),14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),Non-white Manufacturing Layoffs,0.103***,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(4),Non-white Manufacturing Layoffs (SE),(0.017),14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),Manufacturing Layoffs × Dem. incumbent,-0.044**,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(1),Manufacturing Layoffs × Dem. incumbent (SE),(0.020),14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),White Manufacturing Layoffs × Dem. incumbent,-0.072**,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),White Manufacturing Layoffs × Dem. incumbent (SE),(0.036),14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),Non-white Manufacturing Layoffs × Dem. incumbent,0.026,14,563,Clustered by county in (1)-(2); robust in (3)-(4).
+T6,(2),Non-white Manufacturing Layoffs × Dem. incumbent (SE),(0.023),14,563,Clustered by county in (1)-(2); robust in (3)-(4).

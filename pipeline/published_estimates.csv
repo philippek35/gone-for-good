@@ -1,0 +1,42 @@
+table,column,outcome,term,b,se,nobs,n_groups,r2,kp_lm,kp_wald_f,note
+T2,1,ddem_votes_pct1,msl_pc4y2,-0.066,0.019,3068,,0.500,323.11,535.22,
+T2,2,ddem_votes_pct1,msl_pc4y2,-0.044,0.018,3066,,0.539,318.80,526.16,
+T2,3,ddem_votes_pct1,msl_pc4y2,-0.043,0.019,3065,,0.539,294.13,468.62,
+T2,4,ddem_votes_pct1,msl_w_pc4y2,-0.234,0.033,2767,,0.564,267.80,234.47,
+T2,4,ddem_votes_pct1,msl_nw_pc4y2,0.185,0.034,2767,,0.564,267.80,234.47,
+T2,5,ddem_votes_pct1,msl_w_pc4y2,-0.145,0.035,2766,,0.589,237.76,205.82,
+T2,5,ddem_votes_pct1,msl_nw_pc4y2,0.131,0.032,2766,,0.589,237.76,205.82,
+T2,6,ddem_votes_pct1,msl_w_pc4y2,-0.151,0.036,2765,,0.589,239.53,195.23,
+T2,6,ddem_votes_pct1,msl_nw_pc4y2,0.132,0.032,2765,,0.589,239.53,195.23,
+T6,3,ddem_votes_pct1,msl_w_pc4y2,-0.018,0.024,2700,,0.087,285.28,509.26,2008 election
+T6,3,ddem_votes_pct1,msl_nw_pc4y2,0.092,0.022,2700,,0.087,285.28,509.26,2008 election
+T6,4,ddem_votes_pct1,msl_w_pc4y2,-0.102,0.019,2763,,0.073,363.32,526.29,2012 election
+T6,4,ddem_votes_pct1,msl_nw_pc4y2,0.103,0.017,2763,,0.073,363.32,526.29,2012 election
+T3,1,vote_dem,white,0.18,0.030,63605,2233,,206.04,1256.65,
+T3,1,vote_dem,it_white,-0.64,0.213,63605,2233,,206.04,1256.65,
+T3,2,vote_dem,white,-0.32,0.074,63591,2232,,139.70,936.48,
+T3,2,vote_dem,it_white,-0.67,0.244,63591,2232,,139.70,936.48,
+T3,3,vote_dem,white,-0.33,0.074,63582,2231,,134.69,834.65,
+T3,3,vote_dem,it_white,-0.51,0.257,63582,2231,,134.69,834.65,
+T3,4,voting,white,0.20,0.031,63605,,,206.04,1256.65,published county count for this column not transcribed
+T3,4,voting,it_white,0.71,0.222,63605,,,206.04,1256.65,published county count for this column not transcribed
+T4,1,vote_dem,it_black,2.48,0.317,,,,,,
+T4,1,vote_dem,it_his,0.74,0.382,,,,,,
+T4,1,vote_dem,it_asian,0.40,0.587,,,,,,
+T4,2,vote_dem,it_black,1.80,0.376,,,,,,
+T4,2,vote_dem,it_his,0.33,0.410,,,,,,
+T4,2,vote_dem,it_asian,-0.05,0.626,,,,,,
+T4,3,vote_dem,it_black,1.70,0.399,,,,,,
+T4,3,vote_dem,it_his,0.24,0.449,,,,,,
+T4,3,vote_dem,it_asian,-0.31,0.658,,,,,,
+T4,4,voting,it_black,-0.22,0.443,,,,,,
+T4,4,voting,it_his,-1.17,0.442,,,,,,
+T4,4,voting,it_asian,-1.06,0.834,,,,,,
+T5,1,econ_worse,white_new,0.13,0.088,1686,,,,,
+T5,1,econ_worse,it5,-3.73,1.435,1686,,,,,
+T5,2,rightwrong_track_recoded,white_new,0.07,0.098,1685,,,,,
+T5,2,rightwrong_track_recoded,it5,-2.83,1.678,1685,,,,,
+T5,3,opportunity_ahead_rec,white_new,0.15,0.103,1449,,,,,
+T5,3,opportunity_ahead_rec,it5,-3.97,1.693,1449,,,,,
+T5,4,negecon,white_new,-0.05,0.084,1686,,,,,
+T5,4,negecon,it5,0.79,1.404,1686,,,,,

@@ -1,0 +1,466 @@
+table,column,row,published,group,status,detail,pdf_page,printed_page,group_cell
+T1,White,Employed,"9,887,194","9,887,194",match,,7,556,7
+T1,Black,Employed,"1,197,335","1,197,335",match,,7,556,7
+T1,Native American,Employed,"106,496","106,496",match,,7,556,7
+T1,Asian,Employed,"772,880","772,880",match,,7,556,7
+T1,Pacific Islander,Employed,"27,029","27,029",match,,7,556,7
+T1,Two or more race groups,Employed,"161,081","161,081",match,,7,556,7
+T1,Hispanic or Latino,Employed,"1,779,685","1,779,685",match,,7,556,7
+T1,White,Employed share,0.814,0.814,match,,7,556,7
+T1,Black,Employed share,0.099,0.099,match,,7,556,7
+T1,Native American,Employed share,0.009,0.009,match,,7,556,7
+T1,Asian,Employed share,0.064,0.064,match,,7,556,7
+T1,Pacific Islander,Employed share,0.002,0.002,match,,7,556,7
+T1,Two or more race groups,Employed share,0.013,0.013,match,,7,556,7
+T1,Hispanic or Latino,Employed share,0.146,0.146,match,,7,556,7
+T1,White,Job losses,"253,064","253,064",match,,7,556,7
+T1,Black,Job losses,"43,544","43,544",match,,7,556,7
+T1,Native American,Job losses,"7,098","7,098",match,,7,556,7
+T1,Asian,Job losses,"24,842","24,842",match,,7,556,7
+T1,Pacific Islander,Job losses,"1,784","1,784",match,,7,556,7
+T1,Two or more race groups,Job losses,"10,173","10,173",match,,7,556,7
+T1,Hispanic or Latino,Job losses,"68,439","68,439",match,,7,556,7
+T1,White,Job losses share,0.743,0.743,match,,7,556,7
+T1,Black,Job losses share,0.128,0.128,match,,7,556,7
+T1,Native American,Job losses share,0.021,0.021,match,,7,556,7
+T1,Asian,Job losses share,0.073,0.073,match,,7,556,7
+T1,Pacific Islander,Job losses share,0.005,0.005,match,,7,556,7
+T1,Two or more race groups,Job losses share,0.030,0.030,match,,7,556,7
+T1,Hispanic or Latino,Job losses share,0.201,0.201,match,,7,556,7
+T2,(1),Observations,"3,068","3,068",match,,9,558,8
+T2,(2),Observations,"3,066","3,066",match,,9,558,8
+T2,(3),Observations,"3,065","3,065",match,,9,558,8
+T2,(4),Observations,"2,767","2,767",match,,9,558,8
+T2,(5),Observations,"2,766","2,766",match,,9,558,8
+T2,(6),Observations,"2,765","2,765",match,,9,558,8
+T2,(1),R-squared,0.500,0.500,match,,9,558,8
+T2,(2),R-squared,0.539,0.539,match,,9,558,8
+T2,(3),R-squared,0.539,0.539,match,,9,558,8
+T2,(4),R-squared,0.564,0.564,match,,9,558,8
+T2,(5),R-squared,0.589,0.589,match,,9,558,8
+T2,(6),R-squared,0.589,0.589,match,,9,558,8
+T2,(1),Underidentification test,323.11***,323.11***,match,,9,558,8
+T2,(2),Underidentification test,318.80***,318.80***,match,,9,558,8
+T2,(3),Underidentification test,294.13***,294.13***,match,,9,558,8
+T2,(4),Underidentification test,267.80***,267.80***,match,,9,558,8
+T2,(5),Underidentification test,237.76***,237.76***,match,,9,558,8
+T2,(6),Underidentification test,239.53***,239.53***,match,,9,558,8
+T2,(1),Weak identification test,535.22***,535.22,match,,9,558,8
+T2,(2),Weak identification test,526.16***,526.16,match,,9,558,8
+T2,(3),Weak identification test,468.62***,468.62,match,,9,558,8
+T2,(4),Weak identification test,234.47***,234.46,differs,value 234.46 vs published 234.47*** (diff -0.01),9,558,8
+T2,(5),Weak identification test,205.82***,205.82,match,,9,558,8
+T2,(6),Weak identification test,195.23***,195.23,match,,9,558,8
+T2,(1),Unemployment control,Yes,Yes,match,,9,558,8
+T2,(2),Unemployment control,Yes,Yes,match,,9,558,8
+T2,(3),Unemployment control,Yes,Yes,match,,9,558,8
+T2,(4),Unemployment control,Yes,Yes,match,,9,558,8
+T2,(5),Unemployment control,Yes,Yes,match,,9,558,8
+T2,(6),Unemployment control,Yes,Yes,match,,9,558,8
+T2,(1),Demography controls,Yes,Yes,match,,9,558,8
+T2,(2),Demography controls,Yes,Yes,match,,9,558,8
+T2,(3),Demography controls,Yes,Yes,match,,9,558,8
+T2,(4),Demography controls,Yes,Yes,match,,9,558,8
+T2,(5),Demography controls,Yes,Yes,match,,9,558,8
+T2,(6),Demography controls,Yes,Yes,match,,9,558,8
+T2,(1),White population share,No,No,match,,9,558,8
+T2,(2),White population share,Yes,Yes,match,,9,558,8
+T2,(3),White population share,Yes,Yes,match,,9,558,8
+T2,(4),White population share,No,No,match,,9,558,8
+T2,(5),White population share,Yes,Yes,match,,9,558,8
+T2,(6),White population share,Yes,Yes,match,,9,558,8
+T2,(1),Service layoffs,No,No,match,,9,558,8
+T2,(2),Service layoffs,No,No,match,,9,558,8
+T2,(3),Service layoffs,Yes,Yes,match,,9,558,8
+T2,(4),Service layoffs,No,No,match,,9,558,8
+T2,(5),Service layoffs,No,No,match,,9,558,8
+T2,(6),Service layoffs,Yes,Yes,match,,9,558,8
+T2,(1),State fixed effects,Yes,Yes,match,,9,558,8
+T2,(2),State fixed effects,Yes,Yes,match,,9,558,8
+T2,(3),State fixed effects,Yes,Yes,match,,9,558,8
+T2,(4),State fixed effects,Yes,Yes,match,,9,558,8
+T2,(5),State fixed effects,Yes,Yes,match,,9,558,8
+T2,(6),State fixed effects,Yes,Yes,match,,9,558,8
+T3,(1),White,0.18***,0.18***,match,,10,559,9
+T3,(2),White,-0.32**,-0.32***,differs,stars '***' vs published '**',10,559,9
+T3,(3),White,-0.33**,-0.33***,differs,stars '***' vs published '**',10,559,9
+T3,(4),White,0.20***,0.20***,match,,10,559,9
+T3,(1),White (SE),(0.030),(0.042),differs,value (0.042) vs published (0.030) (diff +0.012),10,559,9
+T3,(2),White (SE),(0.074),(0.093),differs,value (0.093) vs published (0.074) (diff +0.019),10,559,9
+T3,(3),White (SE),(0.074),(0.091),differs,value (0.091) vs published (0.074) (diff +0.017),10,559,9
+T3,(4),White (SE),(0.031),(0.036),differs,value (0.036) vs published (0.031) (diff +0.005),10,559,9
+T3,(1),White × Manufacturing Layoffs,-0.64***,-0.64***,match,,10,559,9
+T3,(2),White × Manufacturing Layoffs,-0.67**,-0.67**,match,,10,559,9
+T3,(3),White × Manufacturing Layoffs,-0.51*,-0.51*,match,,10,559,9
+T3,(4),White × Manufacturing Layoffs,0.71**,0.71**,match,,10,559,9
+T3,(1),White × Manufacturing Layoffs (SE),(0.213),(0.230),differs,value (0.230) vs published (0.213) (diff +0.017),10,559,9
+T3,(2),White × Manufacturing Layoffs (SE),(0.244),(0.267),differs,value (0.267) vs published (0.244) (diff +0.023),10,559,9
+T3,(3),White × Manufacturing Layoffs (SE),(0.257),(0.281),differs,value (0.281) vs published (0.257) (diff +0.024),10,559,9
+T3,(4),White × Manufacturing Layoffs (SE),(0.222),(0.305),differs,value (0.305) vs published (0.222) (diff +0.083),10,559,9
+T3,(1),Number of counties,"2,233","2,233",match,,10,559,9
+T3,(2),Number of counties,"2,232","2,232",match,,10,559,9
+T3,(3),Number of counties,"2,231","2,231",match,,10,559,9
+T3,(4),Number of counties,"2,232","2,233",differs,"value 2,233 vs published 2,232 (diff +1)",10,559,9
+T3,(1),Observations,"63,605","63,605",match,,10,559,9
+T3,(2),Observations,"63,591","63,591",match,,10,559,9
+T3,(3),Observations,"63,582","63,582",match,,10,559,9
+T3,(4),Observations,"63,605","63,605",match,,10,559,9
+T3,(1),R-squared,0.165,0.165,match,,10,559,9
+T3,(2),R-squared,0.166,0.166,match,,10,559,9
+T3,(3),R-squared,0.166,0.166,match,,10,559,9
+T3,(4),R-squared,0.151,0.151,match,,10,559,9
+T3,(1),Underidentification test,206.04***,206.04***,match,,10,559,9
+T3,(2),Underidentification test,139.70***,139.70***,match,,10,559,9
+T3,(3),Underidentification test,134.69***,134.69***,match,,10,559,9
+T3,(4),Underidentification test,206.04***,206.04***,match,,10,559,9
+T3,(1),Weak identification test,1256.65***,1256.65,match,,10,559,9
+T3,(2),Weak identification test,936.48***,936.48,match,,10,559,9
+T3,(3),Weak identification test,834.65***,834.65,match,,10,559,9
+T3,(4),Weak identification test,1256.65***,1256.65,match,,10,559,9
+T3,(1),Unemployment control,Yes,Yes,match,,10,559,9
+T3,(2),Unemployment control,Yes,Yes,match,,10,559,9
+T3,(3),Unemployment control,Yes,Yes,match,,10,559,9
+T3,(4),Unemployment control,Yes,Yes,match,,10,559,9
+T3,(1),Individual controls,Yes,Yes,match,,10,559,9
+T3,(2),Individual controls,Yes,Yes,match,,10,559,9
+T3,(3),Individual controls,Yes,Yes,match,,10,559,9
+T3,(4),Individual controls,Yes,Yes,match,,10,559,9
+T3,(1),Demography controls,No,No,match,,10,559,9
+T3,(2),Demography controls,Yes,Yes,match,,10,559,9
+T3,(3),Demography controls,Yes,Yes,match,,10,559,9
+T3,(4),Demography controls,No,No,match,,10,559,9
+T3,(1),White population share,No,No,match,,10,559,9
+T3,(2),White population share,Yes,Yes,match,,10,559,9
+T3,(3),White population share,Yes,Yes,match,,10,559,9
+T3,(4),White population share,No,No,match,,10,559,9
+T3,(1),Service layoffs,No,No,match,,10,559,9
+T3,(2),Service layoffs,No,No,match,,10,559,9
+T3,(3),Service layoffs,Yes,Yes,match,,10,559,9
+T3,(4),Service layoffs,No,No,match,,10,559,9
+T3,(1),County fixed effects,Yes,Yes,match,,10,559,9
+T3,(2),County fixed effects,Yes,Yes,match,,10,559,9
+T3,(3),County fixed effects,Yes,Yes,match,,10,559,9
+T3,(4),County fixed effects,Yes,Yes,match,,10,559,9
+T4,(1),Black,-0.62***,-0.62***,match,,11,560,10
+T4,(2),Black,-0.09,-0.09,match,,11,560,10
+T4,(3),Black,-0.08,-0.08,match,,11,560,10
+T4,(4),Black,-0.75***,-0.75***,match,,11,560,10
+T4,(1),Black (SE),(0.050),(0.050),match,,11,560,10
+T4,(2),Black (SE),(0.142),(0.142),match,,11,560,10
+T4,(3),Black (SE),(0.141),(0.141),match,,11,560,10
+T4,(4),Black (SE),(0.047),(0.047),match,,11,560,10
+T4,(1),Hispanic,-0.33***,-0.33***,match,,11,560,10
+T4,(2),Hispanic,0.06,0.06,match,,11,560,10
+T4,(3),Hispanic,0.07,0.07,match,,11,560,10
+T4,(4),Hispanic,-0.59***,-0.59***,match,,11,560,10
+T4,(1),Hispanic (SE),(0.053),(0.053),match,,11,560,10
+T4,(2),Hispanic (SE),(0.130),(0.130),match,,11,560,10
+T4,(3),Hispanic (SE),(0.129),(0.129),match,,11,560,10
+T4,(4),Hispanic (SE),(0.048),(0.048),match,,11,560,10
+T4,(1),Asian,-0.30***,-0.30***,match,,11,560,10
+T4,(2),Asian,-0.21,-0.21,match,,11,560,10
+T4,(3),Asian,-0.20,-0.20,match,,11,560,10
+T4,(4),Asian,-0.40***,-0.40***,match,,11,560,10
+T4,(1),Asian (SE),(0.080),(0.080),match,,11,560,10
+T4,(2),Asian (SE),(0.204),(0.204),match,,11,560,10
+T4,(3),Asian (SE),(0.201),(0.201),match,,11,560,10
+T4,(4),Asian (SE),(0.079),(0.079),match,,11,560,10
+T4,(1),Native,-0.22,-0.22,match,,11,560,10
+T4,(2),Native,-0.07,-0.07,match,,11,560,10
+T4,(3),Native,0.03,0.03,match,,11,560,10
+T4,(4),Native,-0.35**,-0.35**,match,,11,560,10
+T4,(1),Native (SE),(0.139),(0.139),match,,11,560,10
+T4,(2),Native (SE),(0.293),(0.293),match,,11,560,10
+T4,(3),Native (SE),(0.297),(0.297),match,,11,560,10
+T4,(4),Native (SE),(0.153),(0.153),match,,11,560,10
+T4,(1),Mixed,-0.29***,-0.29***,match,,11,560,10
+T4,(2),Mixed,0.06,0.06,match,,11,560,10
+T4,(3),Mixed,0.06,0.06,match,,11,560,10
+T4,(4),Mixed,-0.33***,-0.33***,match,,11,560,10
+T4,(1),Mixed (SE),(0.092),(0.092),match,,11,560,10
+T4,(2),Mixed (SE),(0.217),(0.217),match,,11,560,10
+T4,(3),Mixed (SE),(0.215),(0.215),match,,11,560,10
+T4,(4),Mixed (SE),(0.090),(0.090),match,,11,560,10
+T4,(1),Other,-0.24**,-0.24**,match,,11,560,10
+T4,(2),Other,-0.08,-0.08,match,,11,560,10
+T4,(3),Other,-0.09,-0.09,match,,11,560,10
+T4,(4),Other,-0.34**,-0.34**,match,,11,560,10
+T4,(1),Other (SE),(0.108),(0.108),match,,11,560,10
+T4,(2),Other (SE),(0.241),(0.241),match,,11,560,10
+T4,(3),Other (SE),(0.238),(0.238),match,,11,560,10
+T4,(4),Other (SE),(0.133),(0.133),match,,11,560,10
+T4,(1),Middle Eastern,-0.54*,-0.54*,match,,11,560,10
+T4,(2),Middle Eastern,-0.29,-0.29,match,,11,560,10
+T4,(3),Middle Eastern,-0.13,-0.13,match,,11,560,10
+T4,(4),Middle Eastern,-0.31,-0.31,match,,11,560,10
+T4,(1),Middle Eastern (SE),(0.319),(0.319),match,,11,560,10
+T4,(2),Middle Eastern (SE),(0.744),(0.744),match,,11,560,10
+T4,(3),Middle Eastern (SE),(0.744),(0.744),match,,11,560,10
+T4,(4),Middle Eastern (SE),(0.320),(0.320),match,,11,560,10
+T4,(1),Black × Manufacturing Layoffs,2.48***,2.48***,match,,11,560,10
+T4,(2),Black × Manufacturing Layoffs,1.80***,1.80***,match,,11,560,10
+T4,(3),Black × Manufacturing Layoffs,1.70***,1.70***,match,,11,560,10
+T4,(4),Black × Manufacturing Layoffs,-0.22,-0.22,match,,11,560,10
+T4,(1),Black × Manufacturing Layoffs (SE),(0.317),(0.317),match,,11,560,10
+T4,(2),Black × Manufacturing Layoffs (SE),(0.376),(0.376),match,,11,560,10
+T4,(3),Black × Manufacturing Layoffs (SE),(0.399),(0.399),match,,11,560,10
+T4,(4),Black × Manufacturing Layoffs (SE),(0.443),(0.443),match,,11,560,10
+T4,(1),Hispanic × Manufacturing Layoffs,0.74*,0.74*,match,,11,560,10
+T4,(2),Hispanic × Manufacturing Layoffs,0.33,0.33,match,,11,560,10
+T4,(3),Hispanic × Manufacturing Layoffs,0.24,0.24,match,,11,560,10
+T4,(4),Hispanic × Manufacturing Layoffs,-1.17***,-1.17***,match,,11,560,10
+T4,(1),Hispanic × Manufacturing Layoffs (SE),(0.382),(0.382),match,,11,560,10
+T4,(2),Hispanic × Manufacturing Layoffs (SE),(0.410),(0.410),match,,11,560,10
+T4,(3),Hispanic × Manufacturing Layoffs (SE),(0.449),(0.449),match,,11,560,10
+T4,(4),Hispanic × Manufacturing Layoffs (SE),(0.442),(0.442),match,,11,560,10
+T4,(1),Asian × Manufacturing Layoffs,0.40,0.40,match,,11,560,10
+T4,(2),Asian × Manufacturing Layoffs,-0.05,-0.05,match,,11,560,10
+T4,(3),Asian × Manufacturing Layoffs,-0.31,-0.31,match,,11,560,10
+T4,(4),Asian × Manufacturing Layoffs,-1.06,-1.06,match,,11,560,10
+T4,(1),Asian × Manufacturing Layoffs (SE),(0.587),(0.587),match,,11,560,10
+T4,(2),Asian × Manufacturing Layoffs (SE),(0.626),(0.626),match,,11,560,10
+T4,(3),Asian × Manufacturing Layoffs (SE),(0.658),(0.658),match,,11,560,10
+T4,(4),Asian × Manufacturing Layoffs (SE),(0.834),(0.834),match,,11,560,10
+T4,(1),Native × Manufacturing Layoffs,-0.42,-0.42,match,,11,560,10
+T4,(2),Native × Manufacturing Layoffs,-1.47*,-1.47*,match,,11,560,10
+T4,(3),Native × Manufacturing Layoffs,-1.04,-1.04,match,,11,560,10
+T4,(4),Native × Manufacturing Layoffs,0.26,0.26,match,,11,560,10
+T4,(1),Native × Manufacturing Layoffs (SE),(0.689),(0.689),match,,11,560,10
+T4,(2),Native × Manufacturing Layoffs (SE),(0.787),(0.787),match,,11,560,10
+T4,(3),Native × Manufacturing Layoffs (SE),(0.794),(0.794),match,,11,560,10
+T4,(4),Native × Manufacturing Layoffs (SE),(1.004),(1.004),match,,11,560,10
+T4,(1),Mixed × Manufacturing Layoffs,-0.32,-0.32,match,,11,560,10
+T4,(2),Mixed × Manufacturing Layoffs,-0.59,-0.59,match,,11,560,10
+T4,(3),Mixed × Manufacturing Layoffs,-0.88,-0.88,match,,11,560,10
+T4,(4),Mixed × Manufacturing Layoffs,-0.76,-0.76,match,,11,560,10
+T4,(1),Mixed × Manufacturing Layoffs (SE),(0.621),(0.621),match,,11,560,10
+T4,(2),Mixed × Manufacturing Layoffs (SE),(0.710),(0.710),match,,11,560,10
+T4,(3),Mixed × Manufacturing Layoffs (SE),(0.737),(0.737),match,,11,560,10
+T4,(4),Mixed × Manufacturing Layoffs (SE),(0.644),(0.644),match,,11,560,10
+T4,(1),Other × Manufacturing Layoffs,0.81,0.81,match,,11,560,10
+T4,(2),Other × Manufacturing Layoffs,1.04,1.04,match,,11,560,10
+T4,(3),Other × Manufacturing Layoffs,0.70,0.70,match,,11,560,10
+T4,(4),Other × Manufacturing Layoffs,0.56,0.56,match,,11,560,10
+T4,(1),Other × Manufacturing Layoffs (SE),(0.651),(0.651),match,,11,560,10
+T4,(2),Other × Manufacturing Layoffs (SE),(0.745),(0.745),match,,11,560,10
+T4,(3),Other × Manufacturing Layoffs (SE),(0.781),(0.781),match,,11,560,10
+T4,(4),Other × Manufacturing Layoffs (SE),(0.860),(0.860),match,,11,560,10
+T4,(1),Middle Eastern × Manufacturing Layoffs,-0.07,-0.07,match,,11,560,10
+T4,(2),Middle Eastern × Manufacturing Layoffs,-1.50,-1.50,match,,11,560,10
+T4,(3),Middle Eastern × Manufacturing Layoffs,-1.96,-1.96,match,,11,560,10
+T4,(4),Middle Eastern × Manufacturing Layoffs,-2.57*,-2.57*,match,,11,560,10
+T4,(1),Middle Eastern × Manufacturing Layoffs (SE),(1.218),(1.218),match,,11,560,10
+T4,(2),Middle Eastern × Manufacturing Layoffs (SE),(1.470),(1.470),match,,11,560,10
+T4,(3),Middle Eastern × Manufacturing Layoffs (SE),(1.395),(1.395),match,,11,560,10
+T4,(4),Middle Eastern × Manufacturing Layoffs (SE),(1.408),(1.408),match,,11,560,10
+T4,(1),Number of counties,"2,233","2,233",match,,11,560,10
+T4,(2),Number of counties,"2,232","2,232",match,,11,560,10
+T4,(3),Number of counties,"2,231","2,231",match,,11,560,10
+T4,(4),Number of counties,"2,232","2,233",differs,"value 2,233 vs published 2,232 (diff +1)",11,560,10
+T4,(1),Observations,"63,591","63,605",differs,"value 63,605 vs published 63,591 (diff +14)",11,560,10
+T4,(2),Observations,"63,591","63,591",match,,11,560,10
+T4,(3),Observations,"63,582","63,582",match,,11,560,10
+T4,(4),Observations,"63,591","63,605",differs,"value 63,605 vs published 63,591 (diff +14)",11,560,10
+T4,(1),R-squared,0.098,0.098,match,,11,560,10
+T4,(2),R-squared,0.100,0.100,match,,11,560,10
+T4,(3),R-squared,0.100,0.100,match,,11,560,10
+T4,(4),R-squared,0.094,0.094,match,,11,560,10
+T4,(1),Underidentification test,98.57***,98.57***,match,,11,560,10
+T4,(2),Underidentification test,70.21***,70.21***,match,,11,560,10
+T4,(3),Underidentification test,68.85***,68.85***,match,,11,560,10
+T4,(4),Underidentification test,98.57***,98.57***,match,,11,560,10
+T4,(1),Weak identification test,34.86***,34.86,match,,11,560,10
+T4,(2),Weak identification test,23.16***,23.16,match,,11,560,10
+T4,(3),Weak identification test,22.83***,22.83,match,,11,560,10
+T4,(4),Weak identification test,34.86***,34.86,match,,11,560,10
+T4,(1),Unemployment control,Yes,Yes,match,,11,560,10
+T4,(2),Unemployment control,Yes,Yes,match,,11,560,10
+T4,(3),Unemployment control,Yes,Yes,match,,11,560,10
+T4,(4),Unemployment control,Yes,Yes,match,,11,560,10
+T4,(1),Individual controls,Yes,Yes,match,,11,560,10
+T4,(2),Individual controls,Yes,Yes,match,,11,560,10
+T4,(3),Individual controls,Yes,Yes,match,,11,560,10
+T4,(4),Individual controls,Yes,Yes,match,,11,560,10
+T4,(1),Demography controls,No,No,match,,11,560,10
+T4,(2),Demography controls,Yes,Yes,match,,11,560,10
+T4,(3),Demography controls,Yes,Yes,match,,11,560,10
+T4,(4),Demography controls,No,No,match,,11,560,10
+T4,(1),White population share,No,No,match,,11,560,10
+T4,(2),White population share,Yes,Yes,match,,11,560,10
+T4,(3),White population share,Yes,Yes,match,,11,560,10
+T4,(4),White population share,No,No,match,,11,560,10
+T4,(1),Service layoffs,No,No,match,,11,560,10
+T4,(2),Service layoffs,No,No,match,,11,560,10
+T4,(3),Service layoffs,Yes,Yes,match,,11,560,10
+T4,(4),Service layoffs,No,No,match,,11,560,10
+T4,(1),County fixed effects,Yes,Yes,match,,11,560,10
+T4,(2),County fixed effects,Yes,Yes,match,,11,560,10
+T4,(3),County fixed effects,Yes,Yes,match,,11,560,10
+T4,(4),County fixed effects,Yes,Yes,match,,11,560,10
+T5,(1),White,0.13,0.13,match,,12,561,11
+T5,(2),White,0.07,0.07,match,,12,561,11
+T5,(3),White,0.15,0.15,match,,12,561,11
+T5,(4),White,-0.05,-0.05,match,,12,561,11
+T5,(1),White (SE),(0.088),(0.088),match,,12,561,11
+T5,(2),White (SE),(0.098),(0.098),match,,12,561,11
+T5,(3),White (SE),(0.103),(0.103),match,,12,561,11
+T5,(4),White (SE),(0.084),(0.084),match,,12,561,11
+T5,(1),White × Manufacturing Layoffs,-3.73***,-3.73***,match,,12,561,11
+T5,(2),White × Manufacturing Layoffs,-2.83*,-2.83*,match,,12,561,11
+T5,(3),White × Manufacturing Layoffs,-3.97**,-3.97**,match,,12,561,11
+T5,(4),White × Manufacturing Layoffs,0.79,0.79,match,,12,561,11
+T5,(1),White × Manufacturing Layoffs (SE),(1.435),(1.435),match,,12,561,11
+T5,(2),White × Manufacturing Layoffs (SE),(1.678),(1.678),match,,12,561,11
+T5,(3),White × Manufacturing Layoffs (SE),(1.693),(1.693),match,,12,561,11
+T5,(4),White × Manufacturing Layoffs (SE),(1.404),(1.404),match,,12,561,11
+T5,(1),Observations,"1,686","1,686",match,,12,561,11
+T5,(2),Observations,"1,685","1,685",match,,12,561,11
+T5,(3),Observations,"1,449","1,449",match,,12,561,11
+T5,(4),Observations,"1,686","1,686",match,,12,561,11
+T5,(1),R-squared,0.119,0.119,match,,12,561,11
+T5,(2),R-squared,0.168,0.168,match,,12,561,11
+T5,(3),R-squared,0.044,0.044,match,,12,561,11
+T5,(4),R-squared,0.085,0.085,match,,12,561,11
+T5,(1),Underidentification test,115.60***,115.60***,match,,12,561,11
+T5,(2),Underidentification test,114.45***,114.45***,match,,12,561,11
+T5,(3),Underidentification test,96.12***,96.12***,match,,12,561,11
+T5,(4),Underidentification test,115.60***,115.60***,match,,12,561,11
+T5,(1),Weak identification test,277.09***,277.10,differs,value 277.10 vs published 277.09*** (diff +0.01),12,561,11
+T5,(2),Weak identification test,273.14***,273.14,match,,12,561,11
+T5,(3),Weak identification test,186.55***,186.55,match,,12,561,11
+T5,(4),Weak identification test,277.10***,277.10,match,,12,561,11
+T5,(1),Individual controls,Yes,Yes,match,,12,561,11
+T5,(2),Individual controls,Yes,Yes,match,,12,561,11
+T5,(3),Individual controls,Yes,Yes,match,,12,561,11
+T5,(4),Individual controls,Yes,Yes,match,,12,561,11
+T5,(1),District fixed effects,Yes,Yes,match,,12,561,11
+T5,(2),District fixed effects,Yes,Yes,match,,12,561,11
+T5,(3),District fixed effects,Yes,Yes,match,,12,561,11
+T5,(4),District fixed effects,Yes,Yes,match,,12,561,11
+T6,(1),Number of counties,"3,055","3,055",match,,14,563,12
+T6,(2),Number of counties,"2,753","2,753",match,,14,563,12
+T6,(3),Number of counties,"2,700","2,700",match,,14,563,12
+T6,(4),Number of counties,"2,763","2,763",match,,14,563,12
+T6,(1),Observations,"9,120","9,120",match,,14,563,12
+T6,(2),Observations,"8,103","8,103",match,,14,563,12
+T6,(3),Observations,"2,700","2,700",match,,14,563,12
+T6,(4),Observations,"2,763","2,763",match,,14,563,12
+T6,(1),R-squared,0.009,0.009,match,,14,563,12
+T6,(2),R-squared,0.010,0.010,match,,14,563,12
+T6,(3),R-squared,0.087,0.087,match,,14,563,12
+T6,(4),R-squared,0.073,0.073,match,,14,563,12
+T6,(1),Underidentification test,155.10***,155.10***,match,,14,563,12
+T6,(2),Underidentification test,176.83***,176.83***,match,,14,563,12
+T6,(3),Underidentification test,285.28***,285.28***,match,,14,563,12
+T6,(4),Underidentification test,363.32***,363.32***,match,,14,563,12
+T6,(1),Weak identification test,78.46***,78.46,match,,14,563,12
+T6,(2),Weak identification test,67.72***,67.72,match,,14,563,12
+T6,(3),Weak identification test,509.26***,509.26,match,,14,563,12
+T6,(4),Weak identification test,526.29***,526.29,match,,14,563,12
+T6,(1),Unemployment control,Yes,Yes,match,,14,563,12
+T6,(2),Unemployment control,Yes,Yes,match,,14,563,12
+T6,(3),Unemployment control,Yes,Yes,match,,14,563,12
+T6,(4),Unemployment control,Yes,Yes,match,,14,563,12
+T6,(1),Demography controls,Yes,Yes,match,,14,563,12
+T6,(2),Demography controls,Yes,Yes,match,,14,563,12
+T6,(3),Demography controls,Yes,Yes,match,,14,563,12
+T6,(4),Demography controls,Yes,Yes,match,,14,563,12
+T6,(1),White population share,Yes,Yes,match,,14,563,12
+T6,(2),White population share,Yes,Yes,match,,14,563,12
+T6,(3),White population share,No,No,match,,14,563,12
+T6,(4),White population share,No,No,match,,14,563,12
+T6,(1),State fixed effects,No,No,match,,14,563,12
+T6,(2),State fixed effects,No,No,match,,14,563,12
+T6,(3),State fixed effects,Yes,Yes,match,,14,563,12
+T6,(4),State fixed effects,Yes,Yes,match,,14,563,12
+T6,(1),County fixed effects,Yes,Yes,match,,14,563,12
+T6,(2),County fixed effects,Yes,Yes,match,,14,563,12
+T6,(3),County fixed effects,No,No,match,,14,563,12
+T6,(4),County fixed effects,No,No,match,,14,563,12
+T6,(1),State-election fixed effects,Yes,Yes,match,,14,563,12
+T6,(2),State-election fixed effects,Yes,Yes,match,,14,563,12
+T6,(3),State-election fixed effects,No,No,match,,14,563,12
+T6,(4),State-election fixed effects,No,No,match,,14,563,12
+T7,(1),White,-0.38***,-0.38***,match,,15,564,13
+T7,(2),White,0.00,0.00,match,,15,564,13
+T7,(3),White,0.21***,0.21***,match,,15,564,13
+T7,(1),White (SE),(0.053),(0.053),match,,15,564,13
+T7,(2),White (SE),(0.058),(0.058),match,,15,564,13
+T7,(3),White (SE),(0.041),(0.041),match,,15,564,13
+T7,(1),White × Manufacturing Layoffs,-0.49***,-0.49***,match,,15,564,13
+T7,(2),White × Manufacturing Layoffs,-0.41,-0.41,match,,15,564,13
+T7,(3),White × Manufacturing Layoffs,-0.39*,-0.39*,match,,15,564,13
+T7,(1),White × Manufacturing Layoffs (SE),(0.176),(0.176),match,,15,564,13
+T7,(2),White × Manufacturing Layoffs (SE),(0.281),(0.281),match,,15,564,13
+T7,(3),White × Manufacturing Layoffs (SE),(0.225),(0.225),match,,15,564,13
+T7,(1),Number of counties,"2,545","2,545",match,,15,564,13
+T7,(2),Number of counties,"1,968","1,968",match,,15,564,13
+T7,(3),Number of counties,"2,200","2,200",match,,15,564,13
+T7,(1),Observations,"146,117","146,117",match,,15,564,13
+T7,(2),Observations,"30,500","30,500",match,,15,564,13
+T7,(3),Observations,"52,055","52,055",match,,15,564,13
+T7,(1),R-squared,0.153,0.153,match,,15,564,13
+T7,(2),R-squared,0.139,0.139,match,,15,564,13
+T7,(3),R-squared,0.161,0.161,match,,15,564,13
+T7,(1),Underidentification test,170.74***,170.74***,match,,15,564,13
+T7,(2),Underidentification test,148.39***,148.39***,match,,15,564,13
+T7,(3),Underidentification test,194.15***,194.14***,differs,value 194.14*** vs published 194.15*** (diff -0.01),15,564,13
+T7,(1),Weak identification test,1422.80***,1422.80,match,,15,564,13
+T7,(2),Weak identification test,439.85***,439.85,match,,15,564,13
+T7,(3),Weak identification test,1236.30***,1236.30,match,,15,564,13
+T7,(1),Unemployment control,Yes,Yes,match,,15,564,13
+T7,(2),Unemployment control,Yes,Yes,match,,15,564,13
+T7,(3),Unemployment control,Yes,Yes,match,,15,564,13
+T7,(1),Individual controls,Yes,Yes,match,,15,564,13
+T7,(2),Individual controls,Yes,Yes,match,,15,564,13
+T7,(3),Individual controls,Yes,Yes,match,,15,564,13
+T7,(1),Demography controls,Yes,Yes,match,,15,564,13
+T7,(2),Demography controls,No,No,match,,15,564,13
+T7,(3),Demography controls,No,No,match,,15,564,13
+T7,(1),White population share,Yes,Yes,match,,15,564,13
+T7,(2),White population share,No,No,match,,15,564,13
+T7,(3),White population share,No,No,match,,15,564,13
+T7,(1),County fixed effects,No,No,match,,15,564,13
+T7,(2),County fixed effects,Yes,Yes,match,,15,564,13
+T7,(3),County fixed effects,Yes,Yes,match,,15,564,13
+T7,(1),County-election fixed effects,Yes,Yes,match,,15,564,13
+T7,(2),County-election fixed effects,No,No,match,,15,564,13
+T7,(3),County-election fixed effects,No,No,match,,15,564,13
+T2,(1),Manufacturing Layoffs,-0.066***,-0.066***,match,,9,558,8
+T2,(1),Manufacturing Layoffs (SE),(0.019),(0.019),match,,9,558,8
+T2,(2),Manufacturing Layoffs,-0.044**,-0.044**,match,,9,558,8
+T2,(2),Manufacturing Layoffs (SE),(0.018),(0.018),match,,9,558,8
+T2,(3),Manufacturing Layoffs,-0.043**,-0.043**,match,,9,558,8
+T2,(3),Manufacturing Layoffs (SE),(0.019),(0.019),match,,9,558,8
+T2,(4),White Manufacturing Layoffs,-0.234***,-0.234***,match,,9,558,8
+T2,(4),White Manufacturing Layoffs (SE),(0.033),(0.033),match,,9,558,8
+T2,(5),White Manufacturing Layoffs,-0.145***,-0.145***,match,,9,558,8
+T2,(5),White Manufacturing Layoffs (SE),(0.035),(0.035),match,,9,558,8
+T2,(6),White Manufacturing Layoffs,-0.151***,-0.151***,match,,9,558,8
+T2,(6),White Manufacturing Layoffs (SE),(0.036),(0.036),match,,9,558,8
+T2,(4),Non-white Manufacturing Layoffs,0.185***,0.185***,match,,9,558,8
+T2,(4),Non-white Manufacturing Layoffs (SE),(0.034),(0.034),match,,9,558,8
+T2,(5),Non-white Manufacturing Layoffs,0.131***,0.131***,match,,9,558,8
+T2,(5),Non-white Manufacturing Layoffs (SE),(0.032),(0.032),match,,9,558,8
+T2,(6),Non-white Manufacturing Layoffs,0.132***,0.132***,match,,9,558,8
+T2,(6),Non-white Manufacturing Layoffs (SE),(0.032),(0.032),match,,9,558,8
+T6,(1),Manufacturing Layoffs,0.154***,0.154***,match,,14,563,12
+T6,(1),Manufacturing Layoffs (SE),(0.037),(0.037),match,,14,563,12
+T6,(2),White Manufacturing Layoffs,0.264***,0.264***,match,,14,563,12
+T6,(2),White Manufacturing Layoffs (SE),(0.054),(0.054),match,,14,563,12
+T6,(3),White Manufacturing Layoffs,-0.018,-0.018,match,,14,563,12
+T6,(3),White Manufacturing Layoffs (SE),(0.024),(0.024),match,,14,563,12
+T6,(4),White Manufacturing Layoffs,-0.102***,-0.102***,match,,14,563,12
+T6,(4),White Manufacturing Layoffs (SE),(0.019),(0.019),match,,14,563,12
+T6,(2),Non-white Manufacturing Layoffs,-0.144***,-0.144***,match,,14,563,12
+T6,(2),Non-white Manufacturing Layoffs (SE),(0.035),(0.035),match,,14,563,12
+T6,(3),Non-white Manufacturing Layoffs,0.092***,0.092***,match,,14,563,12
+T6,(3),Non-white Manufacturing Layoffs (SE),(0.022),(0.022),match,,14,563,12
+T6,(4),Non-white Manufacturing Layoffs,0.103***,0.103***,match,,14,563,12
+T6,(4),Non-white Manufacturing Layoffs (SE),(0.017),(0.017),match,,14,563,12
+T6,(1),Manufacturing Layoffs × Dem. incumbent,-0.044**,-0.044**,match,,14,563,12
+T6,(1),Manufacturing Layoffs × Dem. incumbent (SE),(0.020),(0.020),match,,14,563,12
+T6,(2),White Manufacturing Layoffs × Dem. incumbent,-0.072**,-0.072**,match,,14,563,12
+T6,(2),White Manufacturing Layoffs × Dem. incumbent (SE),(0.036),(0.036),match,,14,563,12
+T6,(2),Non-white Manufacturing Layoffs × Dem. incumbent,0.026,0.026,match,,14,563,12
+T6,(2),Non-white Manufacturing Layoffs × Dem. incumbent (SE),(0.023),(0.023),match,,14,563,12
