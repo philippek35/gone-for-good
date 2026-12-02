@@ -9,7 +9,7 @@ Where two sources disagree. Sources:
 Full cell-by-cell check: `pipeline/comparison.csv` (run `python pipeline/compare_published.py`).
 Rule: values match only if equal after rounding to the paper's printed decimals. No other tolerance.
 
-**Headline:** 449 of 465 published cells match the group notebook exactly. The local rebuild matches 128 of 129 published values it covers. **Group and local never disagree on a coefficient, standard error, p-value, sample size or confidence interval.** The only group-vs-local difference is a weak-instrument diagnostic (D5).
+**Headline:** 448 of 465 published cells match the group notebook exactly. The local rebuild matches 128 of 129 published values it covers. **Group and local never disagree on a coefficient, standard error, p-value, sample size or confidence interval.** The only group-vs-local difference is a weak-instrument diagnostic (D5).
 
 Status: `open` = needs your decision · `resolved` = settled by a check, no decision needed · `noted` = shown on site as a footnote.
 
@@ -23,10 +23,11 @@ Status: `open` = needs your decision · `resolved` = settled by a check, no deci
 | D6 | "129 of 129" in the earlier builds | 129 of 129 (lenient tolerance in `build_data.py`) | 128 of 129 (strict) | The lenient rule counted 234.4649 vs 234.47 as a match (see D4). | Site says "matches the paper" only for values that pass the strict rule. | resolved |
 | D7 | PS3 report, introduction | "from -0.051 to -0.49" | Notebook: -0.5130 → -0.0492 | Typo in the report (digits swapped between the two numbers). The report's body and CI (-0.603 to 0.505) are correct: local recheck gives -0.60349 and 0.50511. | Site uses -0.513 → -0.049. | resolved (tell the group) |
 | D8 | Extension p-values | Group: 0.0682 / 0.8619 (t with counties-1 df) | Normal approximation: 0.0681 / 0.8618 | Different reference distribution; local recheck reproduces both. | Group (t-based) values. | resolved |
+| D10 | Size of the drop when white population share is added (county level) | Paper text (p. 557): "reduces the magnitude of the coefficient on White Manufacturing Layoffs by roughly 25%" | Paper's own Table 2: -0.234 → -0.145, a 38% drop (our arithmetic) | Unknown; the text may refer to another comparison. | Site states the table's numbers and "38%" labelled as our arithmetic; does not quote the 25%. | noted |
 | D9 | Star legend in the paper | Printed: "\*p < 0.01" for one star (Tables 2-7) | Convention: \*p < 0.1 | Typo in the paper's notes. | Our tables carry their own legend. | noted |
 
 ## Not a discrepancy, but checked
 
 - Extension (State × White): group and local agree to 4 decimals on coefficient, SE, p, CI, N = 63,582, counties = 2,231, KP LM; reference state FIPS 6 (California), 47 state × White terms.
-- Earlier worry that the extension CI was rounded inconsistently: resolved. Notebook -0.6035 is itself rounded; full precision -0.603488 rounds to -0.603, as in the PS3 report.
+- Earlier worry that the extension CI was rounded inconsistently: resolved. Notebook -0.6035 is itself rounded; full precision -0.603488 rounds to -0.603, as in the PS3 report. (PLAN.md's "-0.604" was this double-rounding error; the site takes its digits from the full-precision recheck.)
 - Tables 1, 6 and 7 (not in the local pipeline): group matches every published cell except D4's T7 col 3 last digit.

@@ -579,7 +579,8 @@ def main():
     })
     n_match = int(status["match"].fillna(False).astype(bool).sum())
     print(f"Wrote {out}/ — {len(county['specs'])} county specifications; "
-          f"{n_match}/{len(status)} published numbers reproduced within rounding.")
+          f"{n_match}/{len(status)} published numbers reproduced within tolerance "
+          "(strict count: python pipeline/compare_published.py).")
     mism = status[status["match"] == False]  # noqa: E712
     if len(mism):
         print("Not reproduced (see replication_status.csv):")

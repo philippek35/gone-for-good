@@ -1,0 +1,1183 @@
+{
+ "generated": "2026-12-03",
+ "sources": {
+  "paper": "Baccini & Weymouth (2021)",
+  "group_repo": "https://github.com/GorillaTj/Empirical-Methods-Problem-Set-03",
+  "group_commit": "2b601aa"
+ },
+ "county": [
+  {
+   "id": "T2(1)",
+   "table": "T2",
+   "column": "(1)",
+   "election": "2016",
+   "whose": "all",
+   "label": "Baseline",
+   "controls": {
+    "White population share": "No",
+    "Service layoffs": "No"
+   },
+   "fe": "State",
+   "nobs": {
+    "published": 3068.0,
+    "group": 3068.0
+   },
+   "rows": [
+    {
+     "term": "all",
+     "published": {
+      "b": -0.066,
+      "se": 0.019,
+      "stars": "***"
+     },
+     "group": {
+      "b": -0.066,
+      "se": 0.019,
+      "stars": "***"
+     }
+    }
+   ],
+   "source": {
+    "paper": "Table 2 col. (1), p. 558",
+    "group": "notebook cell 8"
+   }
+  },
+  {
+   "id": "T2(2)",
+   "table": "T2",
+   "column": "(2)",
+   "election": "2016",
+   "whose": "all",
+   "label": "+ white population share",
+   "controls": {
+    "White population share": "Yes",
+    "Service layoffs": "No"
+   },
+   "fe": "State",
+   "nobs": {
+    "published": 3066.0,
+    "group": 3066.0
+   },
+   "rows": [
+    {
+     "term": "all",
+     "published": {
+      "b": -0.044,
+      "se": 0.018,
+      "stars": "**"
+     },
+     "group": {
+      "b": -0.044,
+      "se": 0.018,
+      "stars": "**"
+     }
+    }
+   ],
+   "source": {
+    "paper": "Table 2 col. (2), p. 558",
+    "group": "notebook cell 8"
+   }
+  },
+  {
+   "id": "T2(3)",
+   "table": "T2",
+   "column": "(3)",
+   "election": "2016",
+   "whose": "all",
+   "label": "+ white share + service layoffs",
+   "controls": {
+    "White population share": "Yes",
+    "Service layoffs": "Yes"
+   },
+   "fe": "State",
+   "nobs": {
+    "published": 3065.0,
+    "group": 3065.0
+   },
+   "rows": [
+    {
+     "term": "all",
+     "published": {
+      "b": -0.043,
+      "se": 0.019,
+      "stars": "**"
+     },
+     "group": {
+      "b": -0.043,
+      "se": 0.019,
+      "stars": "**"
+     }
+    }
+   ],
+   "source": {
+    "paper": "Table 2 col. (3), p. 558",
+    "group": "notebook cell 8"
+   }
+  },
+  {
+   "id": "T2(4)",
+   "table": "T2",
+   "column": "(4)",
+   "election": "2016",
+   "whose": "split",
+   "label": "Baseline",
+   "controls": {
+    "White population share": "No",
+    "Service layoffs": "No"
+   },
+   "fe": "State",
+   "nobs": {
+    "published": 2767.0,
+    "group": 2767.0
+   },
+   "rows": [
+    {
+     "term": "white",
+     "published": {
+      "b": -0.234,
+      "se": 0.033,
+      "stars": "***"
+     },
+     "group": {
+      "b": -0.234,
+      "se": 0.033,
+      "stars": "***"
+     }
+    },
+    {
+     "term": "nonwhite",
+     "published": {
+      "b": 0.185,
+      "se": 0.034,
+      "stars": "***"
+     },
+     "group": {
+      "b": 0.185,
+      "se": 0.034,
+      "stars": "***"
+     }
+    }
+   ],
+   "source": {
+    "paper": "Table 2 col. (4), p. 558",
+    "group": "notebook cell 8"
+   }
+  },
+  {
+   "id": "T2(5)",
+   "table": "T2",
+   "column": "(5)",
+   "election": "2016",
+   "whose": "split",
+   "label": "+ white population share",
+   "controls": {
+    "White population share": "Yes",
+    "Service layoffs": "No"
+   },
+   "fe": "State",
+   "nobs": {
+    "published": 2766.0,
+    "group": 2766.0
+   },
+   "rows": [
+    {
+     "term": "white",
+     "published": {
+      "b": -0.145,
+      "se": 0.035,
+      "stars": "***"
+     },
+     "group": {
+      "b": -0.145,
+      "se": 0.035,
+      "stars": "***"
+     }
+    },
+    {
+     "term": "nonwhite",
+     "published": {
+      "b": 0.131,
+      "se": 0.032,
+      "stars": "***"
+     },
+     "group": {
+      "b": 0.131,
+      "se": 0.032,
+      "stars": "***"
+     }
+    }
+   ],
+   "source": {
+    "paper": "Table 2 col. (5), p. 558",
+    "group": "notebook cell 8"
+   }
+  },
+  {
+   "id": "T2(6)",
+   "table": "T2",
+   "column": "(6)",
+   "election": "2016",
+   "whose": "split",
+   "label": "+ white share + service layoffs",
+   "controls": {
+    "White population share": "Yes",
+    "Service layoffs": "Yes"
+   },
+   "fe": "State",
+   "nobs": {
+    "published": 2765.0,
+    "group": 2765.0
+   },
+   "rows": [
+    {
+     "term": "white",
+     "published": {
+      "b": -0.151,
+      "se": 0.036,
+      "stars": "***"
+     },
+     "group": {
+      "b": -0.151,
+      "se": 0.036,
+      "stars": "***"
+     }
+    },
+    {
+     "term": "nonwhite",
+     "published": {
+      "b": 0.132,
+      "se": 0.032,
+      "stars": "***"
+     },
+     "group": {
+      "b": 0.132,
+      "se": 0.032,
+      "stars": "***"
+     }
+    }
+   ],
+   "source": {
+    "paper": "Table 2 col. (6), p. 558",
+    "group": "notebook cell 8"
+   }
+  },
+  {
+   "id": "T6(4)",
+   "table": "T6",
+   "column": "(4)",
+   "election": "2012",
+   "whose": "split",
+   "label": "Single election",
+   "controls": {
+    "White population share": "No",
+    "Service layoffs": ""
+   },
+   "fe": "State",
+   "nobs": {
+    "published": 2763.0,
+    "group": 2763.0
+   },
+   "rows": [
+    {
+     "term": "white",
+     "published": {
+      "b": -0.102,
+      "se": 0.019,
+      "stars": "***"
+     },
+     "group": {
+      "b": -0.102,
+      "se": 0.019,
+      "stars": "***"
+     }
+    },
+    {
+     "term": "nonwhite",
+     "published": {
+      "b": 0.103,
+      "se": 0.017,
+      "stars": "***"
+     },
+     "group": {
+      "b": 0.103,
+      "se": 0.017,
+      "stars": "***"
+     }
+    }
+   ],
+   "source": {
+    "paper": "Table 6 col. (4), p. 563",
+    "group": "notebook cell 12"
+   }
+  },
+  {
+   "id": "T6(3)",
+   "table": "T6",
+   "column": "(3)",
+   "election": "2008",
+   "whose": "split",
+   "label": "Single election",
+   "controls": {
+    "White population share": "No",
+    "Service layoffs": ""
+   },
+   "fe": "State",
+   "nobs": {
+    "published": 2700.0,
+    "group": 2700.0
+   },
+   "rows": [
+    {
+     "term": "white",
+     "published": {
+      "b": -0.018,
+      "se": 0.024,
+      "stars": ""
+     },
+     "group": {
+      "b": -0.018,
+      "se": 0.024,
+      "stars": ""
+     }
+    },
+    {
+     "term": "nonwhite",
+     "published": {
+      "b": 0.092,
+      "se": 0.022,
+      "stars": "***"
+     },
+     "group": {
+      "b": 0.092,
+      "se": 0.022,
+      "stars": "***"
+     }
+    }
+   ],
+   "source": {
+    "paper": "Table 6 col. (3), p. 563",
+    "group": "notebook cell 12"
+   }
+  }
+ ],
+ "survey": [
+  {
+   "column": "(1)",
+   "outcome": "Voted for Clinton",
+   "controls": {
+    "Demography controls": "No",
+    "White population share": "No",
+    "Service layoffs": "No"
+   },
+   "nobs": {
+    "published": 63605.0,
+    "group": 63605.0
+   },
+   "counties": {
+    "published": 2233.0,
+    "group": 2233.0
+   },
+   "interaction": {
+    "b": -0.64,
+    "b_published": -0.64,
+    "se_published": 0.213,
+    "se_clustered": 0.23,
+    "stars_published": "***",
+    "stars_group": "***"
+   },
+   "white": {
+    "b": 0.18,
+    "b_published": 0.18,
+    "se_published": 0.03,
+    "se_clustered": 0.042,
+    "stars_published": "***",
+    "stars_group": "***"
+   }
+  },
+  {
+   "column": "(2)",
+   "outcome": "Voted for Clinton",
+   "controls": {
+    "Demography controls": "Yes",
+    "White population share": "Yes",
+    "Service layoffs": "No"
+   },
+   "nobs": {
+    "published": 63591.0,
+    "group": 63591.0
+   },
+   "counties": {
+    "published": 2232.0,
+    "group": 2232.0
+   },
+   "interaction": {
+    "b": -0.67,
+    "b_published": -0.67,
+    "se_published": 0.244,
+    "se_clustered": 0.267,
+    "stars_published": "**",
+    "stars_group": "**"
+   },
+   "white": {
+    "b": -0.32,
+    "b_published": -0.32,
+    "se_published": 0.074,
+    "se_clustered": 0.093,
+    "stars_published": "**",
+    "stars_group": "***"
+   }
+  },
+  {
+   "column": "(3)",
+   "outcome": "Voted for Clinton",
+   "controls": {
+    "Demography controls": "Yes",
+    "White population share": "Yes",
+    "Service layoffs": "Yes"
+   },
+   "nobs": {
+    "published": 63582.0,
+    "group": 63582.0
+   },
+   "counties": {
+    "published": 2231.0,
+    "group": 2231.0
+   },
+   "interaction": {
+    "b": -0.51,
+    "b_published": -0.51,
+    "se_published": 0.257,
+    "se_clustered": 0.281,
+    "stars_published": "*",
+    "stars_group": "*"
+   },
+   "white": {
+    "b": -0.33,
+    "b_published": -0.33,
+    "se_published": 0.074,
+    "se_clustered": 0.091,
+    "stars_published": "**",
+    "stars_group": "***"
+   }
+  },
+  {
+   "column": "(4)",
+   "outcome": "Voted at all",
+   "controls": {
+    "Demography controls": "No",
+    "White population share": "No",
+    "Service layoffs": "No"
+   },
+   "nobs": {
+    "published": 63605.0,
+    "group": 63605.0
+   },
+   "counties": {
+    "published": 2232.0,
+    "group": 2233.0
+   },
+   "interaction": {
+    "b": 0.71,
+    "b_published": 0.71,
+    "se_published": 0.222,
+    "se_clustered": 0.305,
+    "stars_published": "**",
+    "stars_group": "**"
+   },
+   "white": {
+    "b": 0.2,
+    "b_published": 0.2,
+    "se_published": 0.031,
+    "se_clustered": 0.036,
+    "stars_published": "***",
+    "stars_group": "***"
+   }
+  }
+ ],
+ "extension": [
+  {
+   "model": "Baseline",
+   "b": -0.512974,
+   "se": 0.2812,
+   "p": 0.0682,
+   "lo": -1.064401,
+   "hi": 0.038453,
+   "nobs": 63582,
+   "counties": 2231,
+   "local_check": {
+    "b": -0.5129737517551971,
+    "se": 0.2811926958325798,
+    "p": 0.06824375541129418,
+    "lo": -1.0644006004064712,
+    "hi": 0.03845309689607701
+   }
+  },
+  {
+   "model": "State x White",
+   "b": -0.049191,
+   "se": 0.2827,
+   "p": 0.8619,
+   "lo": -0.603488,
+   "hi": 0.505106,
+   "nobs": 63582,
+   "counties": 2231,
+   "local_check": {
+    "b": -0.04919106952553235,
+    "se": 0.2826560960228426,
+    "p": 0.8618564886751691,
+    "lo": -0.603487687438924,
+    "hi": 0.5051055483878594
+   }
+  }
+ ],
+ "deciles": {
+  "all": {
+   "n": 3068,
+   "bins": [
+    {
+     "x": 0.4013,
+     "y": -5.3001,
+     "n": 307,
+     "x_min": 0.0,
+     "x_max": 1.2546
+    },
+    {
+     "x": 1.8438,
+     "y": -4.7062,
+     "n": 307,
+     "x_min": 1.2605,
+     "x_max": 2.3627
+    },
+    {
+     "x": 2.8517,
+     "y": -4.155,
+     "n": 307,
+     "x_min": 2.363,
+     "x_max": 3.2867
+    },
+    {
+     "x": 3.7459,
+     "y": -5.0704,
+     "n": 307,
+     "x_min": 3.289,
+     "x_max": 4.1656
+    },
+    {
+     "x": 4.6626,
+     "y": -4.6804,
+     "n": 307,
+     "x_min": 4.1667,
+     "x_max": 5.1753
+    },
+    {
+     "x": 5.75,
+     "y": -5.6745,
+     "n": 307,
+     "x_min": 5.1795,
+     "x_max": 6.3357
+    },
+    {
+     "x": 6.9309,
+     "y": -6.4244,
+     "n": 307,
+     "x_min": 6.3383,
+     "x_max": 7.596
+    },
+    {
+     "x": 8.4078,
+     "y": -7.1662,
+     "n": 307,
+     "x_min": 7.5992,
+     "x_max": 9.3372
+    },
+    {
+     "x": 10.5588,
+     "y": -7.688,
+     "n": 306,
+     "x_min": 9.3425,
+     "x_max": 12.1106
+    },
+    {
+     "x": 17.4495,
+     "y": -7.9509,
+     "n": 306,
+     "x_min": 12.1217,
+     "x_max": 93.6419
+    }
+   ]
+  },
+  "white": {
+   "n": 3068,
+   "bins": [
+    {
+     "x": 0.2965,
+     "y": -4.5111,
+     "n": 307,
+     "x_min": 0.0,
+     "x_max": 0.8956
+    },
+    {
+     "x": 1.3029,
+     "y": -3.1452,
+     "n": 307,
+     "x_min": 0.9018,
+     "x_max": 1.6615
+    },
+    {
+     "x": 2.0029,
+     "y": -3.2856,
+     "n": 307,
+     "x_min": 1.6667,
+     "x_max": 2.3308
+    },
+    {
+     "x": 2.6574,
+     "y": -4.475,
+     "n": 307,
+     "x_min": 2.333,
+     "x_max": 2.9847
+    },
+    {
+     "x": 3.3265,
+     "y": -5.0264,
+     "n": 307,
+     "x_min": 2.9848,
+     "x_max": 3.6752
+    },
+    {
+     "x": 4.0872,
+     "y": -5.3175,
+     "n": 307,
+     "x_min": 3.6761,
+     "x_max": 4.551
+    },
+    {
+     "x": 5.0444,
+     "y": -7.0822,
+     "n": 307,
+     "x_min": 4.553,
+     "x_max": 5.543
+    },
+    {
+     "x": 6.1368,
+     "y": -7.6301,
+     "n": 307,
+     "x_min": 5.5432,
+     "x_max": 6.8636
+    },
+    {
+     "x": 7.8426,
+     "y": -8.5616,
+     "n": 306,
+     "x_min": 6.8644,
+     "x_max": 9.0334
+    },
+    {
+     "x": 12.2981,
+     "y": -9.7903,
+     "n": 306,
+     "x_min": 9.0604,
+     "x_max": 33.1773
+    }
+   ]
+  },
+  "nonwhite": {
+   "n": 3068,
+   "bins": [
+    {
+     "x": 0.0035,
+     "y": -7.5372,
+     "n": 307,
+     "x_min": 0.0,
+     "x_max": 0.0414
+    },
+    {
+     "x": 0.1521,
+     "y": -7.4662,
+     "n": 307,
+     "x_min": 0.0419,
+     "x_max": 0.2715
+    },
+    {
+     "x": 0.3922,
+     "y": -7.2675,
+     "n": 307,
+     "x_min": 0.2716,
+     "x_max": 0.5074
+    },
+    {
+     "x": 0.6287,
+     "y": -6.2269,
+     "n": 307,
+     "x_min": 0.5077,
+     "x_max": 0.7589
+    },
+    {
+     "x": 0.8947,
+     "y": -5.8161,
+     "n": 307,
+     "x_min": 0.7591,
+     "x_max": 1.0483
+    },
+    {
+     "x": 1.2246,
+     "y": -5.4369,
+     "n": 307,
+     "x_min": 1.0496,
+     "x_max": 1.4155
+    },
+    {
+     "x": 1.6444,
+     "y": -4.6696,
+     "n": 307,
+     "x_min": 1.4189,
+     "x_max": 1.8949
+    },
+    {
+     "x": 2.2048,
+     "y": -5.2604,
+     "n": 307,
+     "x_min": 1.8959,
+     "x_max": 2.5535
+    },
+    {
+     "x": 3.1895,
+     "y": -4.1009,
+     "n": 306,
+     "x_min": 2.5627,
+     "x_max": 3.9862
+    },
+    {
+     "x": 7.9343,
+     "y": -5.0132,
+     "n": 306,
+     "x_min": 3.9963,
+     "x_max": 68.1333
+    }
+   ]
+  }
+ },
+ "national2016": {
+  "n_counties": 3107,
+  "layoffs_all": 6.255169475,
+  "layoffs_white": 4.495907428,
+  "layoffs_nonwhite": 1.824438768,
+  "dem_change": -5.883413224,
+  "n_valid": {
+   "layoffs_all": 3068,
+   "layoffs_white": 3068,
+   "layoffs_nonwhite": 3068,
+   "dem_change": 3107
+  }
+ },
+ "numbers": {
+  "t2c1_all_b": {
+   "value": -0.066,
+   "display": "−0.066",
+   "source": "published + our replication",
+   "locator": "paper T2 col (1), 'Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t2c4_white_b": {
+   "value": -0.234,
+   "display": "−0.234",
+   "source": "published + our replication",
+   "locator": "paper T2 col (4), 'White Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t2c4_white_se": {
+   "value": 0.033,
+   "display": "0.033",
+   "source": "published + our replication",
+   "locator": "paper T2 col (4), 'White Manufacturing Layoffs (SE)', printed p. 558; group notebook cell 8 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t2c4_nonwhite_b": {
+   "value": 0.185,
+   "display": "0.185",
+   "source": "published + our replication",
+   "locator": "paper T2 col (4), 'Non-white Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t2c5_white_b": {
+   "value": -0.145,
+   "display": "−0.145",
+   "source": "published + our replication",
+   "locator": "paper T2 col (5), 'White Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t2c6_white_b": {
+   "value": -0.151,
+   "display": "−0.151",
+   "source": "published + our replication",
+   "locator": "paper T2 col (6), 'White Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t6c4_white_b": {
+   "value": -0.102,
+   "display": "−0.102",
+   "source": "published + our replication",
+   "locator": "paper T6 col (4), 'White Manufacturing Layoffs', printed p. 563; group notebook cell 12 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t6c3_white_b": {
+   "value": -0.018,
+   "display": "−0.018",
+   "source": "published + our replication",
+   "locator": "paper T6 col (3), 'White Manufacturing Layoffs', printed p. 563; group notebook cell 12 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t2c1_n": {
+   "value": 3068.0,
+   "display": "3,068",
+   "source": "published + our replication",
+   "locator": "paper T2 col (1), 'Observations', printed p. 558; group notebook cell 8 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t2c4_n": {
+   "value": 2767.0,
+   "display": "2,767",
+   "source": "published + our replication",
+   "locator": "paper T2 col (4), 'Observations', printed p. 558; group notebook cell 8 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t2c4_kpf": {
+   "value": 234,
+   "display": "234",
+   "source": "published",
+   "locator": "paper T2 col (4) weak identification test 234.47***, printed p. 558; group 234.46 (DISCREPANCIES D4)",
+   "status": "verified",
+   "note": ""
+  },
+  "t2_drop_pct": {
+   "value": 38,
+   "display": "38%",
+   "source": "our arithmetic on published values",
+   "locator": "(0.234 - 0.145) / 0.234, Table 2 cols 4-5",
+   "status": "verified",
+   "note": ""
+  },
+  "t3c1_int_b": {
+   "value": -0.64,
+   "display": "−0.64",
+   "source": "published + our replication",
+   "locator": "paper T3 col (1), 'White × Manufacturing Layoffs', printed p. 559; group notebook cell 9 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t3c2_int_b": {
+   "value": -0.67,
+   "display": "−0.67",
+   "source": "published + our replication",
+   "locator": "paper T3 col (2), 'White × Manufacturing Layoffs', printed p. 559; group notebook cell 9 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t3c3_int_b": {
+   "value": -0.51,
+   "display": "−0.51",
+   "source": "published + our replication",
+   "locator": "paper T3 col (3), 'White × Manufacturing Layoffs', printed p. 559; group notebook cell 9 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t3c4_int_b": {
+   "value": 0.71,
+   "display": "0.71",
+   "source": "published + our replication",
+   "locator": "paper T3 col (4), 'White × Manufacturing Layoffs', printed p. 559; group notebook cell 9 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t3c3_int_se_pub": {
+   "value": 0.257,
+   "display": "0.257",
+   "source": "published",
+   "locator": "paper T3 col (3), 'White × Manufacturing Layoffs (SE)', printed p. 559; group notebook cell 9 @ 2b601aa",
+   "status": "printed value; our replication differs (see DISCREPANCIES)",
+   "note": ""
+  },
+  "t3c3_int_se_grp": {
+   "value": 0.281,
+   "display": "0.281",
+   "source": "group",
+   "locator": "paper T3 col (3), 'White × Manufacturing Layoffs (SE)', printed p. 559; group notebook cell 9 @ 2b601aa",
+   "status": "our replication; differs from the printed value (see DISCREPANCIES)",
+   "note": ""
+  },
+  "t3c1_n": {
+   "value": 63605.0,
+   "display": "63,605",
+   "source": "published + our replication",
+   "locator": "paper T3 col (1), 'Observations', printed p. 559; group notebook cell 9 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t3c3_n": {
+   "value": 63582.0,
+   "display": "63,582",
+   "source": "published + our replication",
+   "locator": "paper T3 col (3), 'Observations', printed p. 559; group notebook cell 9 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t3c3_counties": {
+   "value": 2231.0,
+   "display": "2,231",
+   "source": "published + our replication",
+   "locator": "paper T3 col (3), 'Number of counties', printed p. 559; group notebook cell 9 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t4c1_black_int": {
+   "value": 2.48,
+   "display": "2.48",
+   "source": "published + our replication",
+   "locator": "paper T4 col (1), 'Black × Manufacturing Layoffs', printed p. 560; group notebook cell 10 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t4c3_black_int": {
+   "value": 1.7,
+   "display": "1.70",
+   "source": "published + our replication",
+   "locator": "paper T4 col (3), 'Black × Manufacturing Layoffs', printed p. 560; group notebook cell 10 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t5c1_int": {
+   "value": -3.73,
+   "display": "−3.73",
+   "source": "published + our replication",
+   "locator": "paper T5 col (1), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t5c2_int": {
+   "value": -2.83,
+   "display": "−2.83",
+   "source": "published + our replication",
+   "locator": "paper T5 col (2), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t5c3_int": {
+   "value": -3.97,
+   "display": "−3.97",
+   "source": "published + our replication",
+   "locator": "paper T5 col (3), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t5c4_int": {
+   "value": 0.79,
+   "display": "0.79",
+   "source": "published + our replication",
+   "locator": "paper T5 col (4), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t1_white_emp_share": {
+   "value": 0.814,
+   "display": "0.814",
+   "source": "published + our replication",
+   "locator": "paper T1 col White, 'Employed share', printed p. 556; group notebook cell 7 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "t1_white_loss_share": {
+   "value": 0.743,
+   "display": "0.743",
+   "source": "published + our replication",
+   "locator": "paper T1 col White, 'Job losses share', printed p. 556; group notebook cell 7 @ 2b601aa",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_base_b": {
+   "value": -0.5129737517551971,
+   "display": "−0.513",
+   "source": "our replication (group + local check)",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_base_se": {
+   "value": 0.2811926958325798,
+   "display": "0.281",
+   "source": "our replication (group + local check)",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_base_p": {
+   "value": 0.06824375541129418,
+   "display": "0.068",
+   "source": "our replication (group + local check)",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_base_lo": {
+   "value": -1.0644006004064712,
+   "display": "−1.064",
+   "source": "our replication (group + local check)",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_base_hi": {
+   "value": 0.03845309689607701,
+   "display": "0.038",
+   "source": "our replication (group + local check)",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_sw_b": {
+   "value": -0.04919106952553235,
+   "display": "−0.049",
+   "source": "our replication (group + local check)",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_sw_se": {
+   "value": 0.2826560960228426,
+   "display": "0.283",
+   "source": "our replication (group + local check)",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_sw_p": {
+   "value": 0.8618564886751691,
+   "display": "0.862",
+   "source": "our replication (group + local check)",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_sw_lo": {
+   "value": -0.603487687438924,
+   "display": "−0.603",
+   "source": "our replication (group + local check)",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_sw_hi": {
+   "value": 0.5051055483878594,
+   "display": "0.505",
+   "source": "our replication (group + local check)",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_n": {
+   "value": 63582,
+   "display": "63,582",
+   "source": "our replication",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_counties": {
+   "value": 2231,
+   "display": "2,231",
+   "source": "our replication",
+   "locator": "group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp)",
+   "status": "verified",
+   "note": ""
+  },
+  "ext_state_terms": {
+   "value": 47,
+   "display": "47",
+   "source": "our replication",
+   "locator": "pipeline/extension_check.csv state_terms (48 states in sample minus California)",
+   "status": "verified",
+   "note": ""
+  },
+  "desc_nat_layoffs_2016": {
+   "value": 6.255169475,
+   "display": "6.3",
+   "source": "descriptive (our script)",
+   "locator": "build_data.py -> states.json years.2016.national.layoffs_all (county average)",
+   "status": "verified",
+   "note": ""
+  },
+  "desc_nat_counties_2016": {
+   "value": 3068,
+   "display": "3,068",
+   "source": "descriptive (our script)",
+   "locator": "states.json years.2016.national.n_valid.layoffs_all",
+   "status": "verified",
+   "note": ""
+  },
+  "desc_nat_swing_2016": {
+   "value": -5.883413224,
+   "display": "−5.9",
+   "source": "descriptive (our script)",
+   "locator": "states.json years.2016.national.dem_change (county average)",
+   "status": "verified",
+   "note": ""
+  },
+  "desc_dec_low_y": {
+   "value": -5.3001,
+   "display": "−5.3",
+   "source": "descriptive (our script)",
+   "locator": "binscatter.json 2016|all|raw|all bins[10][0].y",
+   "status": "verified",
+   "note": ""
+  },
+  "desc_dec_high_y": {
+   "value": -7.9509,
+   "display": "−8.0",
+   "source": "descriptive (our script)",
+   "locator": "binscatter.json 2016|all|raw|all bins[10][9].y",
+   "status": "verified",
+   "note": ""
+  },
+  "desc_dec_low_x": {
+   "value": 0.4013,
+   "display": "0.4",
+   "source": "descriptive (our script)",
+   "locator": "binscatter.json 2016|all|raw|all bins[10][0].x",
+   "status": "verified",
+   "note": ""
+  },
+  "desc_dec_high_x": {
+   "value": 17.4495,
+   "display": "17.4",
+   "source": "descriptive (our script)",
+   "locator": "binscatter.json 2016|all|raw|all bins[10][9].x",
+   "status": "verified",
+   "note": ""
+  },
+  "cmp_match": {
+   "value": 448,
+   "display": "448",
+   "source": "our check",
+   "locator": "pipeline/comparison.csv status == match",
+   "status": "verified",
+   "note": ""
+  },
+  "cmp_total": {
+   "value": 465,
+   "display": "465",
+   "source": "our check",
+   "locator": "pipeline/comparison.csv rows",
+   "status": "verified",
+   "note": ""
+  }
+ }
+}
