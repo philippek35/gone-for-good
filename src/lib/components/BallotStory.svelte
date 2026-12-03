@@ -4,6 +4,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { fmt } from '#lib/format.ts';
+	import { play } from '#lib/sound.svelte.ts';
 
 	type Stage = { whiteDem: number; nonDem: number; known: boolean };
 	const STAGES: Stage[] = [
@@ -35,6 +36,27 @@
 	});
 
 	const st = $derived(STAGES[step]);
+
+	// with sound on: a soft whoosh as the story moves on (rising forwards, falling back), and a
+	// small pluck for each voter who changes sides, higher for the Democrat, lower for the Republican
+	let prev = -1;
+	$effect(() => {
+		const s = step;
+		if (prev >= 0 && s !== prev) cue(prev, s);
+		prev = s;
+	});
+	function cue(from: number, to: number) {
+		play('whoosh', to > from ? 1.2 : 0.8);
+		const a = STAGES[from];
+		const b = STAGES[to];
+		if (from >= 4 || to >= 4 || !a.known || !b.known) return;
+		const flips: string[] = [];
+		for (let i = 0; i < 100; i++) if (vote(i, a) !== vote(i, b)) flips.push(vote(i, b));
+		if (flips.length > 12) return;
+		flips.forEach((v, k) =>
+			window.setTimeout(() => play('tap', v === 'd' ? 1.15 : 0.8), 160 + k * 45)
+		);
+	}
 	// cell i: 0-59 white voters, 60-99 non-white voters
 	function vote(i: number, s: { whiteDem: number; nonDem: number }) {
 		return i < 60 ? (i < s.whiteDem ? 'd' : 'r') : i - 60 < s.nonDem ? 'd' : 'r';

@@ -5,7 +5,7 @@
 	import { fmt } from '#lib/format.ts';
 	import { drawIn } from '#lib/drawin.ts';
 	import { hl } from '#lib/link.svelte.ts';
-	import { hover } from '#lib/sound.svelte.ts';
+	import { hover, unsettle } from '#lib/sound.svelte.ts';
 
 	const ROWS = [
 		{ id: 'T2(4)', label: '2016, baseline', sub: 'Table 2, col. 4', key: 't2c4_white_b' },
@@ -73,6 +73,7 @@
 					hover('tick', 2 ** (r.b * 3));
 				}}
 				onpointerleave={(e) => {
+					unsettle();
 					if (e.pointerType !== 'touch') active = null;
 				}}
 				onfocus={() => (active = i)}

@@ -4,7 +4,7 @@
 	import { numbers } from '#lib/data.ts';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { hl, point, unpoint, pin, installUnpin } from '#lib/link.svelte.ts';
-	import { hover } from '#lib/sound.svelte.ts';
+	import { hover, unsettle } from '#lib/sound.svelte.ts';
 
 	let { k, link = false }: { k: string; link?: boolean } = $props();
 	const e = $derived(numbers[k]);
@@ -48,6 +48,7 @@
 			hover('tick', 1.25);
 		}}
 		onpointerleave={(ev) => {
+			unsettle();
 			if (ev.pointerType !== 'touch') unpoint(k);
 		}}
 		onclick={hold}

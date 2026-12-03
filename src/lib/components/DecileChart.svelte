@@ -10,7 +10,7 @@
 	import { drawIn } from '#lib/drawin.ts';
 	import { hl } from '#lib/link.svelte.ts';
 	import { tick } from '#lib/haptics.ts';
-	import { play } from '#lib/sound.svelte.ts';
+	import { settle, unsettle } from '#lib/sound.svelte.ts';
 
 	type Whose = 'all' | 'white' | 'nonwhite';
 	let whose = $state<Whose>('all');
@@ -80,11 +80,12 @@
 		if (best !== focus) {
 			if (e.pointerType === 'touch') tick();
 			// heard as well as seen: a deeper fall in the Democratic share plays a lower click
-			play('tick', 2 ** ((bins[best].y + 6) / 5));
+			settle('tick', 2 ** ((bins[best].y + 6) / 5));
 		}
 		focus = best;
 	}
 	function release(e: PointerEvent) {
+		unsettle();
 		// a mouse leaving clears the read-out; a finger lifting keeps the last bar
 		if (e.pointerType !== 'touch') focus = null;
 	}

@@ -14,7 +14,7 @@
 	import { pick } from '#lib/pick.svelte.ts';
 	import { drawIn } from '#lib/drawin.ts';
 	import { tick } from '#lib/haptics.ts';
-	import { play, hover } from '#lib/sound.svelte.ts';
+	import { play, hover, settle, unsettle } from '#lib/sound.svelte.ts';
 
 	type Metric = 'layoffs_all' | 'layoffs_white' | 'layoffs_nonwhite' | 'dem_change';
 	type Year = '2008' | '2012' | '2016';
@@ -155,7 +155,7 @@
 		if (compareWith === code) compareWith = NATIONAL;
 		pick.code = code;
 		if (e.pointerType === 'touch') tick();
-		play('tick');
+		settle('tick', pitchOf(banks[year].get(code)!));
 	}
 	function sweepEnd() {
 		down = false;
@@ -292,7 +292,10 @@
 							onkeydown={(e) => navigate(e, s)}
 							onpointerenter={(e) => showTip(e, s)}
 							onpointermove={(e) => showTip(e, s)}
-							onpointerleave={() => (tip = null)}
+							onpointerleave={() => {
+								tip = null;
+								unsettle();
+							}}
 						>
 							<g class="tile__in">
 								<rect class="tile-bg" width={BOX} height={BOX} rx="2" fill={fillOf(s)} />

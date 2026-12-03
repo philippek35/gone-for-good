@@ -10,7 +10,7 @@
 	import { drawIn } from '#lib/drawin.ts';
 	import { hl, pinnedHere } from '#lib/link.svelte.ts';
 	import { tick } from '#lib/haptics.ts';
-	import { play } from '#lib/sound.svelte.ts';
+	import { settle, unsettle } from '#lib/sound.svelte.ts';
 
 	type Election = '2016' | '2012' | '2008';
 	type Whose = 'all' | 'split';
@@ -113,11 +113,12 @@
 		}
 		if (best !== focusTerm) {
 			if (e.pointerType === 'touch') tick();
-			play('tick');
+			settle('tick');
 			focusTerm = best;
 		}
 	}
 	function release(e: PointerEvent) {
+		unsettle();
 		if (e.pointerType !== 'touch') focusTerm = null;
 	}
 </script>
