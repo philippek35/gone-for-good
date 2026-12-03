@@ -1,6 +1,8 @@
 # Podcast script: "Gone for good? Re-running a paper on factory layoffs and the white vote"
 
-Status: **draft for group review**, 3 Dec 2026. Nothing has been generated in ElevenLabs.
+Status: **draft for group review**, 3 Dec 2026. Voice test of part 1 only (3 Dec): Eleven v4 on the free
+plan, stock voices Jessica (host) and Brian (analyst), two takes of 1:41 for 1,723 credits; kept in the
+ElevenLabs history, not downloaded. The rest is not generated.
 Format: a host and an analyst, about 11–12 minutes (about 1,850 spoken words). Both voices are AI-generated; the
 episode says so in its first minute. Every number is in `src/lib/data/site.json` and on the
 website; every claim about the paper was checked against its text (see `factcheck.md`, claim
