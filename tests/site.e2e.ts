@@ -203,26 +203,40 @@ for (const width of WIDTHS) {
 			await expect(page.locator('.bs .panel.split')).toBeVisible();
 		});
 
-		test('lead graphic: pointer, touch and keyboard', async ({ page }) => {
+		test('lead graphic: slide, tap and keys move through the three checks', async ({ page }) => {
 			await open(page);
-			const field = page.locator('.sc__field');
-			const read = page.locator('.sc__read');
-			await field.scrollIntoViewIfNeeded();
-			const box = (await field.boundingBox())!;
-			// The first square sits in the top-left corner.
-			if (touch) await page.touchscreen.tap(box.x + 5, box.y + 5);
+			const steps = page.locator('.vd .steps');
+			const p = page.locator('.vd .rd__p .visually-hidden');
+			await steps.scrollIntoViewIfNeeded();
+			await expect(p).toHaveText('0.046');
+			const box = (await steps.boundingBox())!;
+			const at = (i: number) => box.x + box.width / 6 + (i * box.width) / 3;
+			const y = box.y + 12;
+			// Phones tap a step; a mouse drags the handle from step 1 to step 2.
+			if (touch) await page.touchscreen.tap(at(1), y);
 			else {
-				await page.mouse.click(box.x + 5, box.y + 5);
-				await page.mouse.move(0, 0);
+				await page.mouse.move(at(0), y);
+				await page.mouse.down();
+				await page.mouse.move(at(1), y, { steps: 6 });
+				await page.mouse.up();
 			}
-			await expect(read).toContainText('Table 1');
-			await expect(read).toContainText('Paper');
-			// Keyboard: End jumps to the last number; Escape lets go.
-			await field.focus();
+			await expect(steps).toHaveAttribute('aria-valuenow', '2');
+			await expect(p).toHaveText('0.068');
+			await steps.focus();
 			await page.keyboard.press('End');
-			await expect(read).toContainText('Table 7');
-			await page.keyboard.press('Escape');
-			await expect(read).toContainText('come out the same');
+			await expect(steps).toHaveAttribute('aria-valuenow', '3');
+			await expect(page.locator('.vd .rd__verdict')).toContainText('Close to zero');
+			// Pointing at the paper's estimate on the axis: still inside the new interval.
+			const plot = page.locator('.vd .plot svg');
+			await plot.scrollIntoViewIfNeeded();
+			const svg = (await plot.boundingBox())!;
+			const x = svg.x + 10 + ((-0.51 + 1.55) / 2.55) * (svg.width - 20);
+			if (touch) await page.touchscreen.tap(x, svg.y + svg.height / 2);
+			else await page.mouse.move(x, svg.y + svg.height / 2);
+			await expect(page.locator('.vd .aim')).toContainText('inside the interval');
+			await steps.focus();
+			await page.keyboard.press('Home');
+			await expect(p).toHaveText('0.046');
 		});
 
 		test('numbers in the text light up their figure', async ({ page }) => {
@@ -324,6 +338,8 @@ test.describe('reduced motion', () => {
 		expect(ms).toBe(160);
 
 		// Trigger the motion-heavy controls, then inspect every running animation.
+		await page.locator('.vd .steps').focus();
+		await page.keyboard.press('End');
 		await option(page, '#pattern', 'White workers’ layoffs').click();
 		await option(page, '#counties', '2012').click();
 		await page
