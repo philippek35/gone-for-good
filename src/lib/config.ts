@@ -1,7 +1,7 @@
 // Things the group decides. Change here, not in the page.
 
-/** Shows the "draft" strip and paragraph marks while the group rewrites the text. */
-export const DRAFT = true;
+/** Shows the "draft" strip and the Draft badge. Off for the final version (3 Dec 2026). */
+export const DRAFT = false;
 
 /** Byline. Set USE_TEAM_NAME to true to show TEAM_NAME instead of the names. */
 export const USE_TEAM_NAME = false;
