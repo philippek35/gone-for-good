@@ -1,0 +1,59 @@
+/* Design tokens. Palette and the two original typefaces come from the PS3/PS4 builds;
+   Newsreader is added for long-form reading. */
+:root {
+	/* paper and ink */
+	--paper: #f4f5f3;
+	--paper-2: #eceeeb;
+	--ground: #e4e6e3;
+	--ink: #16222b;
+	--ink-2: #3f4c56;
+	--ink-3: #5a6670;
+	--rule: #c3c8c5;
+	--rule-strong: #8f989d;
+
+	/* meaning colours (marks); *-ink variants are for text and pass 4.5:1 on paper */
+	--amber: #f0b400;
+	--amber-soft: #f8dc8a;
+	--amber-deep: #7d5300;
+	--c-white: #b86e00;
+	--c-white-ink: #8a5200;
+	--c-nonwhite: #008c82;
+	--c-nonwhite-ink: #006a62;
+	--c-dem: #2a5db0;
+	--c-rep: #c23b2e;
+	--c-rep-ink: #a3291d;
+	--focus: #1f5fbf;
+
+	/* type */
+	--f-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+	--f-sans: 'Public Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+	--f-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+
+	--fs-body: clamp(1.0625rem, 0.99rem + 0.32vw, 1.2rem);
+	--fs-small: 0.875rem;
+	--fs-label: 0.8125rem;
+	--fs-h2: clamp(1.75rem, 1.28rem + 1.9vw, 2.75rem);
+	--fs-h1: clamp(2.45rem, 1.35rem + 4.6vw, 5.25rem);
+
+	/* layout */
+	--gutter: clamp(1.1rem, 4vw, 2.75rem);
+	--measure: 36rem;
+	--wide: 70rem;
+	--section-gap: clamp(4.5rem, 9vw, 8.5rem);
+
+	/* motion (Emil Kowalski's curves) */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--dur-press: 160ms;
+	--dur-ui: 220ms;
+	--dur-state: 320ms;
+	--dur-explain: 560ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--dur-ui: 120ms;
+		--dur-state: 120ms;
+		--dur-explain: 160ms;
+	}
+}

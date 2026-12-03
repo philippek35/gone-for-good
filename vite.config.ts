@@ -2,6 +2,10 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
+// GitHub Pages serves a project site under /<repository-name>/.
+// The deploy workflow sets BASE_PATH; locally it is empty.
+const base = (process.env.BASE_PATH ?? '') as '' | `/${string}`;
+
 export default defineConfig({
 	plugins: [
 		sveltekit({
@@ -10,7 +14,8 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter({ fallback: undefined, strict: true }),
+			paths: { base }
 		})
 	]
 });

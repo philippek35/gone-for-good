@@ -43,3 +43,6 @@ review/
 submission/
 playwright-report/
 pipeline/_build/
+
+# Local editor and agent settings
+.claude/

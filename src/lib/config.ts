@@ -1,0 +1,28 @@
+// Things the group decides. Change here, not in the page.
+
+/** Shows the "draft" strip and paragraph marks while the group rewrites the text. */
+export const DRAFT = true;
+
+/** Byline. Set USE_TEAM_NAME to true to show TEAM_NAME instead of the names. */
+export const USE_TEAM_NAME = false;
+export const TEAM_NAME = 'Empirical Methods replication team';
+export const AUTHORS = [
+	'William Giovanni Pigato',
+	'Simon te Biesebeek',
+	'Tjark Beier',
+	'Philippe John Kucera'
+];
+
+export const COURSE = 'Empirical Methods, University of Zurich, autumn 2026';
+export const PUBLISHED = 'December 2026';
+
+export const LINKS = {
+	paper: 'https://doi.org/10.1017/S0003055421000022',
+	paperPdf: 'https://www.stephenweymouth.com/files/Baccini_Weymouth_APSR_May2021.pdf',
+	dataverse: 'https://doi.org/10.7910/DVN/UW8G4Y',
+	groupRepo: 'https://github.com/GorillaTj/Empirical-Methods-Problem-Set-03',
+	groupCommit:
+		'https://github.com/GorillaTj/Empirical-Methods-Problem-Set-03/tree/2b601aa45014d21a8bc8ba6e5c69c0c1bbe5a33f',
+	/** Filled in once the website repository exists. */
+	siteRepo: ''
+};

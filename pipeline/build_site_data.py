@@ -164,6 +164,26 @@ def main():
             "counties": {"published": c_p["v"], "group": c_g["v"]}, **r,
         })
 
+    # Full-precision values for the survey chart come from the local rebuild (build_data.py),
+    # checked here against the printed digits: robust-with-dof SEs = the paper's printed SEs,
+    # county-clustered SEs = the group notebook's.
+    voters = json.loads((desc / "results_voters.json").read_text(encoding="utf-8"))
+    for col_entry in survey:
+        k = int(col_entry["column"].strip("()"))
+        local = next(t for t in voters["table3"] if t["column"] == k)
+        full = {}
+        for var in ("cluster", "robust_dof"):
+            for c in local["variants"][var]["coefs"]:
+                key = {"it_white": "interaction", "white": "white"}[c["term"]]
+                full.setdefault(key, {})[var] = {kk: c[kk] for kk in ("b", "se", "p", "ci_lo", "ci_hi")}
+        for key in ("interaction", "white"):
+            term = col_entry[key]
+            f = full[key]
+            assert round(f["cluster"]["b"], 2) == term["b"], (k, key, "b")
+            assert round(f["cluster"]["se"], 3) == term["se_clustered"], (k, key, "se cluster")
+            assert round(f["robust_dof"]["se"], 3) == term["se_published"], (k, key, "se printed")
+            term["full"] = f
+
     # ---------------------------------------------------------------- extension
     ext_rows = []
     for gl, ll in (("Baseline", "Baseline (Table 3 col. 3)"), ("State x White", "State x White")):
@@ -235,6 +255,30 @@ def main():
     # (-0.6035 -> -0.604, but the full value -0.603488 -> -0.603). Display values
     # therefore come from the full-precision local re-estimate, which equals the
     # notebook at every printed decimal (asserted above).
+    c3 = next(c for c in survey if c["column"] == "(3)")["interaction"]["full"]
+    reg("t3c3_p_printed", c3["robust_dof"]["p"], 3, "our arithmetic: printed SE (= non-clustered robust)",
+        "build_data.py results_voters.json table3 col 3 robust_dof it_white p (normal)")
+    reg("t3c3_p_cluster", c3["cluster"]["p"], 3, "our replication: county-clustered SE",
+        "build_data.py results_voters.json table3 col 3 cluster it_white p (normal); group t-based 0.0682")
+
+    reg("t3c3_z_printed", c3["robust_dof"]["b"] / c3["robust_dof"]["se"], 2,
+        "our arithmetic", "b / printed SE, Table 3 col 3 (full precision)")
+    reg("t3c3_z_cluster", c3["cluster"]["b"] / c3["cluster"]["se"], 2,
+        "our arithmetic", "b / clustered SE, Table 3 col 3 (full precision)")
+    reg("t3c3_b_full", c3["cluster"]["b"], 3, "our replication",
+        "build_data.py results_voters.json table3 col 3 it_white b (= group -0.5130)")
+
+    # exam question arithmetic on published values (Table 2 col 4)
+    wb, ws = pub.get("T2", "(4)", f"White {ML}")["v"], pub.get("T2", "(4)", f"White {ML} (SE)")["v"]
+    reg("q_t2c4_lo", wb - 1.96 * ws, 3, "our arithmetic on published values", "-0.234 - 1.96 x 0.033")
+    reg("q_t2c4_hi", wb + 1.96 * ws, 3, "our arithmetic on published values", "-0.234 + 1.96 x 0.033")
+    reg("q_t2c4_t", wb / ws, 1, "our arithmetic on published values", "-0.234 / 0.033")
+    d0 = deciles["all"]["bins"]
+    gapx = round(d0[-1]["x"], 1) - round(d0[0]["x"], 1)
+    reg("q_dec_gap", gapx, 1, "our arithmetic on descriptive values", "17.4 - 0.4 (decile means, rounded)")
+    reg("q_naive", abs(wb) * gapx, 2, "our arithmetic (the classmate's, deliberately wrong)",
+        "0.234 x 17.0")
+
     loc_ext = (f"group notebook cell 18 @ {COMMIT} (4 dp); digits shown from the full-precision "
                "re-estimate in pipeline/extension_check.csv (identical to 4 dp)")
     b, s = ext_rows
@@ -289,7 +333,8 @@ def write_numbers_md(registry, site):
     for path in (ROOT / "src").rglob("*.svelte"):
         text = path.read_text(encoding="utf-8")
         for i, line in enumerate(text.splitlines(), 1):
-            for k in re.findall(r"""\bk=["']([a-z0-9_]+)["']""", line):
+            for k in re.findall(r"""\bk=["']([a-z0-9_]+)["']|\bn\(["']([a-z0-9_]+)["']\)""", line):
+                k = k[0] or k[1]
                 used.setdefault(k, []).append(f"{path.relative_to(ROOT).as_posix()}:{i}")
     lines = [
         "# NUMBERS",

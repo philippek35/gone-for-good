@@ -1,0 +1,232 @@
+// End-to-end checks for the article page at four widths.
+// Each width: no console errors, no horizontal scroll, every control works by
+// pointer (mouse, or touch on narrow screens) and by keyboard, and reduced motion
+// shortens all motion. Screenshots of every section go to review/<width>/.
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+
+const WIDTHS = [320, 390, 768, 1440] as const;
+
+function collectErrors(page: Page) {
+	const errors: string[] = [];
+	page.on('console', (m) => {
+		if (m.type() === 'error') errors.push(`console: ${m.text()}`);
+	});
+	page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+	page.on('requestfailed', (r) => errors.push(`requestfailed: ${r.url()}`));
+	return errors;
+}
+
+async function open(page: Page) {
+	// Relative, so a SITE_URL with a repository path (GitHub Pages) also works.
+	await page.goto('./');
+	await page.evaluate(() => document.fonts.ready);
+}
+
+/** Scroll through the whole page so scroll-driven parts run at least once. */
+async function scrollThrough(page: Page) {
+	const height = await page.evaluate(() => document.documentElement.scrollHeight);
+	const step = await page.evaluate(() => Math.round(innerHeight * 0.8));
+	for (let y = 0; y < height; y += step) {
+		await page.evaluate((top) => window.scrollTo(0, top), y);
+		await page.waitForTimeout(40);
+	}
+}
+
+async function horizontalOverflow(page: Page) {
+	return page.evaluate(
+		() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+	);
+}
+
+/** The label of a segmented-control option, found by its exact text within a section. */
+function option(page: Page, section: string, text: string) {
+	return page.locator(`${section} label`).filter({ has: page.getByText(text, { exact: true }) });
+}
+
+/** Pointer press that matches the device: tap on touch screens, click otherwise. */
+async function press(loc: Locator, touch: boolean) {
+	await loc.scrollIntoViewIfNeeded();
+	if (touch) await loc.tap();
+	else await loc.click();
+}
+
+for (const width of WIDTHS) {
+	const touch = width < 768;
+
+	test.describe(`${width}px`, () => {
+		test.use({ viewport: { width, height: touch ? 844 : 900 }, hasTouch: touch });
+
+		test(`loads cleanly, no horizontal scroll @smoke`, async ({ page }) => {
+			const errors = collectErrors(page);
+			await open(page);
+			await scrollThrough(page);
+			expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+			// Open every fold-out and check again.
+			await page.evaluate(() =>
+				document.querySelectorAll('details').forEach((d) => (d.open = true))
+			);
+			await page.waitForTimeout(400);
+			expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+			expect(errors).toEqual([]);
+		});
+
+		test('screenshots of every section', async ({ page }, info) => {
+			test.skip(info.project.name !== 'chromium');
+			const dir = `review/${width}`;
+			mkdirSync(dir, { recursive: true });
+			await open(page);
+			await scrollThrough(page);
+			await page.evaluate(() => window.scrollTo(0, 0));
+			// The sticky bar would be stitched into tall element screenshots.
+			await page.addStyleTag({ content: 'header.bar { position: static !important; }' });
+			const parts = page.locator('header.mast, main > section[id], footer');
+			const n = await parts.count();
+			expect(n).toBeGreaterThanOrEqual(13);
+			for (let i = 0; i < n; i++) {
+				const part = parts.nth(i);
+				const id =
+					(await part.getAttribute('id')) ?? (await part.evaluate((e) => e.tagName.toLowerCase()));
+				await part.scrollIntoViewIfNeeded();
+				await page.waitForTimeout(150);
+				await part.screenshot({
+					path: `${dir}/${String(i).padStart(2, '0')}-${id}.png`,
+					animations: 'disabled'
+				});
+			}
+		});
+
+		test('tile map: pointer and keyboard', async ({ page }) => {
+			await open(page);
+			const ohio = page.locator('[data-state="OH"]');
+			await press(ohio, touch);
+			await expect(ohio).toHaveAttribute('aria-pressed', 'true');
+
+			// Keyboard: arrow moves focus to a neighbour, Enter selects it.
+			await ohio.focus();
+			await page.keyboard.press('ArrowRight');
+			const focused = await page.evaluate(
+				() => (document.activeElement as HTMLElement | null)?.dataset.state
+			);
+			expect(focused).toBeTruthy();
+			expect(focused).not.toBe('OH');
+			await page.keyboard.press('Enter');
+			await expect(page.locator(`[data-state="${focused}"]`)).toHaveAttribute(
+				'aria-pressed',
+				'true'
+			);
+
+			// Measure switch by pointer, election switch by keyboard (native radios).
+			await press(option(page, '#where', 'Change in Democratic share'), touch);
+			await expect(page.locator('.tm__title')).toContainText('Democratic');
+			await page.locator('input[name="tm-year"]:checked').focus();
+			await page.keyboard.press('ArrowLeft');
+			await expect(page.locator('input[name="tm-year"]:checked')).toHaveValue('2012');
+
+			// Fold-outs under the map.
+			const drawer = page.locator('.tm details').last();
+			await press(drawer.locator('summary'), touch);
+			await expect(drawer).toHaveAttribute('open', '');
+		});
+
+		test('charts and tables respond to their controls', async ({ page }) => {
+			await open(page);
+
+			// Figure 2: decile sort.
+			const readout = page.locator('.dc__readout');
+			const before = await readout.textContent();
+			await press(option(page, '#pattern', 'White workers’ layoffs'), touch);
+			await expect(readout).not.toHaveText(before ?? '');
+			await page.locator('input[name="dc-whose"]:checked').focus();
+			await page.keyboard.press('ArrowRight');
+			await expect(page.locator('input[name="dc-whose"]:checked')).toHaveValue('nonwhite');
+
+			// Table 2: election switch shows the 2012 estimate.
+			await press(option(page, '#counties', '2012'), touch);
+			await expect(page.locator('#counties table')).toContainText('−0.102');
+
+			// Table 3: standard-error switch.
+			await press(option(page, '#survey', 'As the authors’ code computes them'), touch);
+			await expect(page.locator('input[name="sv-se"]:checked')).not.toHaveValue('printed');
+
+			// Figure 6: extension switch.
+			await press(option(page, '#extension', 'A separate gap in each state'), touch);
+			await expect(page.locator('#extension dd').first()).toHaveText('−0.049');
+			await page.locator('input[name="ex-model"]:checked').focus();
+			await page.keyboard.press('ArrowLeft');
+			await expect(page.locator('#extension dd').first()).toHaveText('−0.513');
+		});
+
+		test('contents menu, notes, answers and the ballot story', async ({ page }) => {
+			await open(page);
+
+			// Contents menu: opens, closes with Escape, links jump to sections.
+			const btn = page.getByRole('button', { name: 'Contents' });
+			await press(btn, touch);
+			await expect(btn).toHaveAttribute('aria-expanded', 'true');
+			await page.keyboard.press('Escape');
+			await expect(btn).toHaveAttribute('aria-expanded', 'false');
+			await press(btn, touch);
+			await press(page.locator('#toc a[href="#test"]'), touch);
+			await expect(page).toHaveURL(/#test$/);
+
+			// Answers fold out by pointer and by keyboard.
+			const answers = page.locator('details.ans');
+			await press(answers.nth(0).locator('summary'), touch);
+			await expect(answers.nth(0)).toHaveAttribute('open', '');
+			await answers.nth(1).locator('summary').focus();
+			await page.keyboard.press('Enter');
+			await expect(answers.nth(1)).toHaveAttribute('open', '');
+
+			// Notes: margin notes on wide screens, tap-to-open below the line otherwise.
+			const term = page.locator('button.term').first();
+			const note = page.locator('.note').first();
+			if (width >= 1180) {
+				await term.scrollIntoViewIfNeeded();
+				await expect(note).toBeVisible();
+			} else {
+				await expect(note).toBeHidden();
+				await press(term, touch);
+				await expect(note).toBeVisible();
+				await term.focus();
+				await page.keyboard.press('Enter');
+				await expect(note).toBeHidden();
+			}
+
+			// Ballot story: the last step splits the county into two stories.
+			await page
+				.locator('[data-step="4"]')
+				.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+			await expect(page.locator('.bs .panel.split')).toBeVisible();
+		});
+	});
+}
+
+test.describe('reduced motion', () => {
+	test.use({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+
+	test('every animation is short and has no stagger', async ({ page }) => {
+		await open(page);
+		const dur = await page.evaluate(() =>
+			getComputedStyle(document.documentElement).getPropertyValue('--dur-explain').trim()
+		);
+		// Minified CSS may print 160ms as .16s.
+		const ms = dur.endsWith('ms') ? parseFloat(dur) : parseFloat(dur) * 1000;
+		expect(ms).toBe(160);
+
+		// Trigger the motion-heavy controls, then inspect every running animation.
+		await option(page, '#pattern', 'White workers’ layoffs').click();
+		await option(page, '#counties', '2012').click();
+		await page
+			.locator('[data-step="3"]')
+			.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+		await page.waitForTimeout(60);
+		const timings = await page.evaluate(() =>
+			document.getAnimations().map((a) => {
+				const t = a.effect?.getTiming() ?? {};
+				return Number(t.delay ?? 0) + Number(t.duration ?? 0);
+			})
+		);
+		for (const t of timings) expect(t).toBeLessThanOrEqual(200);
+	});
+});
