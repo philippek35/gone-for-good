@@ -1,6 +1,7 @@
 <!-- Pick one of three answers; each choice explains why it is right or wrong. The right one marks
      the part as done. Native radios, so arrow keys and screen readers work as usual. -->
 <script lang="ts">
+	import { play } from '#lib/sound.svelte.ts';
 	import { quiz, setDone } from '#lib/quiz.svelte.ts';
 
 	let {
@@ -21,6 +22,7 @@
 
 	function choose(i: number) {
 		chosen = i;
+		play(options[i].correct ? 'ok' : 'no');
 		if (options[i].correct) setDone(id, true);
 	}
 	const picked = $derived(chosen === null ? null : options[chosen]);

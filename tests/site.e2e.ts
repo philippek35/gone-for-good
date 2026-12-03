@@ -325,6 +325,44 @@ test.describe('gestures by mouse', () => {
 	});
 });
 
+test.describe('sound', () => {
+	test.use({ viewport: { width: 1440, height: 900 } });
+
+	test('off by default, plays only once switched on, and the choice is kept', async ({ page }) => {
+		// count the synthesised notes actually started
+		await page.addInitScript(() => {
+			const w = window as unknown as { plays: number };
+			w.plays = 0;
+			const start = OscillatorNode.prototype.start;
+			OscillatorNode.prototype.start = function (...a: [number?]) {
+				w.plays++;
+				return start.apply(this, a);
+			};
+		});
+		await open(page);
+		const plays = () => page.evaluate(() => (window as unknown as { plays: number }).plays);
+		const btn = page.getByRole('button', { name: 'Sound effects' });
+		await expect(btn).toHaveAttribute('aria-pressed', 'false');
+		await page.locator('.vd .steps').focus();
+		await page.keyboard.press('ArrowRight');
+		expect(await plays()).toBe(0);
+
+		await btn.click();
+		await expect(btn).toHaveAttribute('aria-pressed', 'true');
+		const afterSwitch = await plays();
+		expect(afterSwitch).toBeGreaterThan(0);
+		await page.locator('.vd .steps').focus();
+		await page.keyboard.press('ArrowRight');
+		await expect.poll(plays).toBeGreaterThan(afterSwitch);
+
+		await page.reload();
+		await expect(page.getByRole('button', { name: 'Sound effects' })).toHaveAttribute(
+			'aria-pressed',
+			'true'
+		);
+	});
+});
+
 test.describe('reduced motion', () => {
 	test.use({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
 

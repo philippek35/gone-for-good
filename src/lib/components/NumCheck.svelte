@@ -1,6 +1,7 @@
 <!-- Type a number, press Check: right, close, wrong sign, or not yet (with a hint).
      A right answer marks the part as done. Answers come from the number registry. -->
 <script lang="ts">
+	import { play } from '#lib/sound.svelte.ts';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { parseNumber, quiz, setDone } from '#lib/quiz.svelte.ts';
 
@@ -56,6 +57,7 @@
 			const swapped = fields.map((f, i) => judge(xs[1 - i], f));
 			if (score(swapped) > score(verdicts)) verdicts = swapped;
 		}
+		play(verdicts.every((v) => v === 'ok') ? 'ok' : 'no');
 		if (verdicts.every((v) => v === 'ok')) {
 			setDone(id, true);
 		} else if (!prefersReducedMotion.current) {

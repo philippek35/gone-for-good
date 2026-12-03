@@ -8,6 +8,7 @@
 	import { survey, extension, v } from '#lib/data.ts';
 	import { fmt } from '#lib/format.ts';
 	import { tick } from '#lib/haptics.ts';
+	import { play } from '#lib/sound.svelte.ts';
 
 	const c3 = survey.find((c) => c.column === '(3)')!.interaction.full;
 	const ext = extension.find((e) => e.model === 'State x White')!;
@@ -86,6 +87,8 @@
 			crossTimer = window.setTimeout(() => (cross = false), 900);
 		}
 		tick();
+		// the pitch falls as the evidence weakens
+		play('detent', [1.15, 1, 0.78][i]);
 	}
 
 	// ---- the step control: tap a step, or slide the handle (touch waits for a sideways move,
@@ -138,7 +141,7 @@
 	const D: [number, number] = [-1.55, 1.0];
 	const M = { top: 50, right: 10, bottom: 52, left: 10 };
 	const W = $derived(Math.max(width, 280));
-	const H = $derived(W < 520 ? 210 : W < 720 ? 240 : 270);
+	const H = $derived(W < 520 ? 220 : 280);
 	const base = $derived(H - M.bottom);
 	const x = $derived(
 		scaleLinear()
@@ -178,7 +181,10 @@
 		hx = Math.round(Math.max(D[0], Math.min(D[1], t)) * 100) / 100;
 		clearTimeout(clearTimer);
 		const now = hx >= S.lo && hx <= S.hi;
-		if (wasInside !== null && now !== wasInside) tick(5);
+		if (wasInside !== null && now !== wasInside) {
+			tick(5);
+			play('tick', now ? 1.3 : 0.8);
+		}
 		wasInside = now;
 	}
 	function release(e: PointerEvent) {
@@ -218,7 +224,7 @@
 <div class="vdw">
 	<figure class="vd" aria-labelledby="vd-label">
 		<div class="vd__head">
-			<p class="vd__label" id="vd-label">The survey result, put through three checks</p>
+			<h2 class="vd__title" id="vd-label">The survey result, put through three checks</h2>
 			<p class="vd__hint">
 				<span class="fine">
 					Drag the handle or use the arrow keys. Point at the axis to test a value.
@@ -261,15 +267,7 @@
 				{@render odo(fmt(S.p, 3))}<span class="visually-hidden">{fmt(S.p, 3)}</span>
 			</p>
 			<p class="rd__verdict">{S.verdict}</p>
-			<p class="rd__facts num">
-				Estimate <b>{fmt(S.b, 3)}</b> · 95% interval <b>{fmt(S.lo, 3)}</b> to
-				<b>{fmt(S.hi, 3)}</b>
-			</p>
 			<p class="rd__note">{S.note}</p>
-			<p class="rd__more">
-				Read more: <a href="#survey">the standard errors</a> ·
-				<a href="#extension">our extension</a>
-			</p>
 		</div>
 
 		<div class="plot" bind:clientWidth={width}>
@@ -342,11 +340,20 @@
 		</div>
 
 		<figcaption class="vd__axis">
-			Axis: how much less likely white than non-white respondents were to vote for Clinton, in
-			percentage points, for each extra factory layoff per 100 workers in their county. The curve is
-			centred on the estimate with the standard error as its spread. Amber: 95% interval; hatched:
-			its part above zero; dashed: the curve as printed. Paper’s Table 3, column 3, and our
-			replication.
+			<p>
+				Axis: percentage points by which white respondents were less likely than non-white ones to
+				vote for Clinton, per extra factory layoff per 100 workers in their county. Paper’s Table 3,
+				column 3, and our replication; more in <a href="#survey">section 08</a> and
+				<a href="#extension">09</a>.
+			</p>
+			<details class="vd__how">
+				<summary>How to read the curve</summary>
+				<p>
+					The curve is centred on the estimate and spread by its standard error. Amber marks the 95%
+					interval, hatching the part of it above zero, and the dashed line shows the curve as
+					printed. If zero lies outside the amber, the estimate is significant at 5%.
+				</p>
+			</details>
 		</figcaption>
 	</figure>
 </div>
@@ -358,23 +365,24 @@
 	.vd {
 		display: grid;
 		grid-template-areas: 'head' 'steps' 'rd' 'plot' 'axis';
-		gap: 1.1rem;
+		gap: 1.5rem;
 		margin: 0;
 		font-family: var(--f-sans);
 	}
 	@container vd (min-width: 760px) {
 		.vd {
-			grid-template-columns: minmax(0, 1.75fr) minmax(15rem, 1fr);
-			grid-template-areas: 'head head' 'steps rd' 'plot rd' 'axis rd';
-			grid-template-rows: auto auto auto 1fr;
-			gap: 0.9rem 3rem;
+			grid-template-columns: minmax(0, 1.9fr) minmax(15rem, 1fr);
+			grid-template-areas: 'head head' 'steps .' 'plot rd' 'axis .';
+			gap: 2rem 4rem;
+		}
+		.steps {
+			margin-top: 0.6rem;
 		}
 		.rd {
-			padding-left: 1.4rem;
-			border-left: 1px solid var(--rule);
+			align-self: center;
 		}
 	}
-	/* a narrower column (the masthead's right half, a tablet): number beside its verdict */
+	/* phones in landscape, tablets: number beside its verdict */
 	@container vd (min-width: 440px) and (max-width: 759px) {
 		.rd {
 			display: grid;
@@ -382,7 +390,7 @@
 			column-gap: 1.4rem;
 			align-items: center;
 		}
-		.rd > :not(.rd__p):not(.rd__verdict) {
+		.rd__note {
 			grid-column: 1 / -1;
 		}
 		.rd__verdict {
@@ -391,19 +399,18 @@
 	}
 	.vd__head {
 		grid-area: head;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.3rem 1.2rem;
 	}
-	.vd__label {
-		font-size: var(--fs-label);
-		font-weight: 750;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+	.vd__title {
+		font-family: var(--f-serif);
+		font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.3rem);
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: -0.015em;
+		text-wrap: balance;
 	}
 	.vd__hint {
-		font-size: 0.84rem;
+		margin-top: 0.55rem;
+		font-size: 0.86rem;
 		color: var(--ink-3);
 	}
 
@@ -569,24 +576,10 @@
 		line-height: 1.3;
 		text-wrap: balance;
 	}
-	.rd__facts {
-		margin-top: 0.7rem;
-		font-size: 0.9rem;
-		color: var(--ink-2);
-	}
-	.rd__facts b {
-		color: var(--ink);
-		font-weight: 700;
-	}
 	.rd__note {
-		margin-top: 0.45rem;
+		margin-top: 0.7rem;
 		font-size: 0.86rem;
 		line-height: 1.45;
-		color: var(--ink-3);
-	}
-	.rd__more {
-		margin-top: 0.8rem;
-		font-size: 0.84rem;
 		color: var(--ink-3);
 	}
 
@@ -716,6 +709,22 @@
 		font-size: 0.8rem;
 		line-height: 1.5;
 		color: var(--ink-3);
-		max-width: 46rem;
+		max-width: 44rem;
+	}
+	.vd__how {
+		margin-top: 0.4rem;
+	}
+	.vd__how summary {
+		display: inline-block;
+		cursor: pointer;
+		font-weight: 650;
+		color: var(--ink-2);
+		text-decoration: underline;
+		text-decoration-color: var(--rule-strong);
+		text-underline-offset: 0.2em;
+		padding: 0.35rem 0;
+	}
+	.vd__how p {
+		margin-top: 0.3rem;
 	}
 </style>

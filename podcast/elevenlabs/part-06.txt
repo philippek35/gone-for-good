@@ -1,0 +1,23 @@
+Speaker 1: [intrigued] Go on.
+
+Speaker 2: Every estimate comes with a standard error, a measure of how uncertain it is. In this survey, people in the same county share the same layoffs and the same local shocks, so their answers aren't independent pieces of information. The standard fix is to cluster the standard errors by county. The paper's table note says it does exactly that, and so does the authors' own code.
+
+Speaker 1: [curious] But?
+
+Speaker 2: But when the group computed clustered standard errors, they came out larger than the printed ones. For this estimate, zero point two eight one instead of zero point two five seven. The printed numbers match what you get without clustering.
+
+Speaker 1: Does that difference matter?
+
+Speaker 2: [emphatic] It matters right at the line people care about. With the printed error, the p value is zero point oh four six, just under the usual five percent threshold. With the clustered error it's zero point oh six eight: no longer significant at five percent, only at ten.
+
+Speaker 1: [surprised] So the main survey result goes from "significant" to "not quite".
+
+Speaker 2: At five percent, yes. And one small detail fits: the paper prints a single star next to this estimate. By the usual convention, one star means significant at ten percent but not at five, which matches the clustered errors, not the printed ones.
+
+Speaker 1: So... what happened?
+
+Speaker 2: [sighs] The group doesn't know, and doesn't guess. The website shows both versions side by side, so you can switch between them yourself.
+
+Speaker 1: Does anything else in the survey part hold up?
+
+Speaker 2: Two related results replicate exactly. Compared with white respondents, Black respondents in hard-hit counties were more likely to vote for Clinton. And in a second survey, white respondents in harder-hit areas were gloomier about the national economy and about the chance to get ahead, but no different about their own finances. The authors read that as a grimmer view of the country's economic path and of people's chances, rather than a pocketbook worry.

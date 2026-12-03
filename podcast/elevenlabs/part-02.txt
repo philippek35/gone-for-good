@@ -1,0 +1,15 @@
+Speaker 1: [curious] Hm. How do you even measure "deindustrialization" in a county?
+
+Speaker 2: [matter-of-fact] With a count. Take a county's manufacturing layoffs over the four years before an election and divide by the size of its workforce in an earlier year. A value of six means six factory layoffs for every hundred workers. The data come from the US Census Bureau, and they record the race of each laid-off worker, so layoffs can be split into those of white workers and those of non-white workers. White, here, means non-Hispanic white.
+
+Speaker 1: And how large are the numbers?
+
+Speaker 2: Before the twenty sixteen election, the average county lost about six point three factory jobs per hundred workers. The highest state averages were in Indiana, Alabama and South Carolina.
+
+Speaker 1: And the votes?
+
+Speaker 2: So, here's the raw picture. Sort all counties by their layoffs and cut them into ten equal groups. In twenty sixteen the Democratic share fell almost everywhere. But in the tenth of counties with the fewest layoffs it fell by five point three points, and in the tenth with the most, by eight points.
+
+Speaker 1: [half-joking] Case closed, then?
+
+Speaker 2: [laughs softly] No. And that's, uh, really the heart of the paper. Counties with lots of factory jobs differ in many ways: the age of the people who live there, their education, the racial make-up. Any of those could move the vote on its own. A comparison like this shows that two things go together. It doesn't show that one causes the other.

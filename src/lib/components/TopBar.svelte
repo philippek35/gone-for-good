@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { DRAFT } from '#lib/config.ts';
+	import { sound, loadSound, setSound } from '#lib/sound.svelte.ts';
 
 	let { sections }: { sections: { id: string; title: string }[] } = $props();
 	let current = $state('');
@@ -11,6 +12,7 @@
 	let progEl: HTMLSpanElement | undefined = $state();
 
 	onMount(() => {
+		loadSound();
 		const io = new IntersectionObserver(
 			(entries) => {
 				for (const e of entries) {
@@ -60,6 +62,22 @@
 		{#key current}<span class="bar__now-in">{current}</span>{/key}
 	</span>
 	{#if DRAFT}<span class="bar__draft">Draft</span>{/if}
+	<button
+		type="button"
+		class="bar__btn bar__snd"
+		aria-pressed={sound.on}
+		onclick={() => setSound(!sound.on)}
+	>
+		<svg viewBox="0 0 20 20" aria-hidden="true">
+			<path class="spk" d="M3 7.5h3l4.2-3.4v11.8L6 12.5H3z" />
+			{#if sound.on}
+				<path class="wav" d="M13 7.3a3.8 3.8 0 0 1 0 5.4M15.4 5.2a6.8 6.8 0 0 1 0 9.6" />
+			{:else}
+				<path class="wav" d="M13.2 7.8l4.4 4.4M17.6 7.8l-4.4 4.4" />
+			{/if}
+		</svg>
+		<span class="bar__snd-lab">Sound</span><span class="visually-hidden">effects</span>
+	</button>
 	<nav class="bar__nav" aria-label="Contents">
 		<button
 			type="button"
@@ -152,7 +170,7 @@
 		.bar__draft {
 			display: none;
 		}
-		.bar__nav {
+		.bar__snd {
 			margin-left: auto;
 		}
 	}
@@ -166,6 +184,34 @@
 	}
 	.bar__nav {
 		position: relative;
+	}
+	.bar__snd {
+		padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+		gap: 0.35rem;
+	}
+	.bar__snd svg {
+		width: 1.15rem;
+		height: 1.15rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.bar__snd .spk {
+		fill: currentColor;
+	}
+	.bar__snd[aria-pressed='false'] {
+		border-color: var(--rule-strong);
+		color: var(--ink-2);
+	}
+	@media (max-width: 520px) {
+		.bar__snd-lab {
+			display: none;
+		}
+		.bar__snd {
+			padding: 0.3rem 0.5rem;
+		}
 	}
 	.bar__btn {
 		display: inline-flex;

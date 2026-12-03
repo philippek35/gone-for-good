@@ -14,6 +14,7 @@
 	import { pick } from '#lib/pick.svelte.ts';
 	import { drawIn } from '#lib/drawin.ts';
 	import { tick } from '#lib/haptics.ts';
+	import { play } from '#lib/sound.svelte.ts';
 
 	type Metric = 'layoffs_all' | 'layoffs_white' | 'layoffs_nonwhite' | 'dem_change';
 	type Year = '2008' | '2012' | '2016';
@@ -126,6 +127,7 @@
 		pick.code = code;
 		compareOpen = true;
 		tip = null;
+		play('tick');
 	}
 
 	// Slide a finger (or drag with the button held) across the map: each tile passed over
@@ -153,6 +155,7 @@
 		if (compareWith === code) compareWith = NATIONAL;
 		pick.code = code;
 		if (e.pointerType === 'touch') tick();
+		play('tick');
 	}
 	function sweepEnd() {
 		down = false;

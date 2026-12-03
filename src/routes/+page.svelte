@@ -89,28 +89,30 @@
 				<span class="mast__topic">Political economy · Econometrics</span>
 				<span class="mast__date">{PUBLISHED}</span>
 			</p>
-			<div class="mast__split">
-				<div class="mast__text">
-					<h1>Factory layoffs and the white vote, <span class="nobr">re-examined</span></h1>
-					<p class="mast__dek">
-						In 2021 Leonardo Baccini and Stephen Weymouth reported that where factories shed jobs,
-						white voters turned away from the Democrats. We re-ran their analysis from their own
-						files. Our code reproduces every county estimate in the paper. The survey result is less
-						certain than printed, and it shrinks towards zero once each state gets its own racial
-						voting gap.
-					</p>
+			<h1>Factory layoffs and the white vote, <span class="nobr">re-examined</span></h1>
+			<div class="mast__grid">
+				<p class="mast__dek">
+					In 2021 Leonardo Baccini and Stephen Weymouth reported that where factories shed jobs,
+					white voters turned away from the Democrats. We re-ran their analysis from their own
+					files. Our code reproduces every county estimate in the paper. The survey result is less
+					certain than printed, and it shrinks towards zero once each state gets its own racial
+					voting gap.
+				</p>
+				<div class="mast__side">
 					<p class="mast__by">By {byline}</p>
 					<p class="mast__meta">{COURSE}</p>
-				</div>
-				<div class="mast__lead">
-					<Verdict />
+					<p class="mast__ref">
+						Re-examining: Baccini, L. and Weymouth, S. (2021). Gone For Good: Deindustrialization,
+						White Voter Backlash, and US Presidential Voting. <i>
+							American Political Science Review
+						</i>
+						115(2), 550–567. <a href={LINKS.paper}>doi:10.1017/S0003055421000022</a>
+					</p>
 				</div>
 			</div>
-			<p class="mast__ref">
-				Re-examining: Baccini, L. and Weymouth, S. (2021). Gone For Good: Deindustrialization, White
-				Voter Backlash, and US Presidential Voting. <i>American Political Science Review</i> 115(2),
-				550–567. <a href={LINKS.paper}>doi:10.1017/S0003055421000022</a>
-			</p>
+		</div>
+		<div class="lead col-wide">
+			<Verdict />
 		</div>
 	</header>
 
@@ -1110,7 +1112,7 @@
 	}
 	h1 {
 		font-family: var(--f-serif);
-		font-size: clamp(2.75rem, 1.1rem + 6.1vw, 5.6rem);
+		font-size: clamp(2.75rem, 1.1rem + 6.1vw, 7rem);
 		font-weight: 500;
 		line-height: 0.95;
 		letter-spacing: -0.032em;
@@ -1121,55 +1123,53 @@
 	.nobr {
 		white-space: nowrap;
 	}
-	/* headline and text on the left, the live lead graphic on the right (stacked on phones) */
-	.mast__split {
+	.mast__grid {
 		display: grid;
-		gap: clamp(2.2rem, 5vw, 3.2rem);
+		gap: 1.6rem;
+		margin-top: clamp(1.6rem, 4vw, 2.6rem);
+		padding-top: 1.2rem;
+		border-top: 1px solid var(--rule-strong);
 	}
-	@media (min-width: 1100px) {
-		.mast__split {
-			grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-			gap: 3.4rem;
-			align-items: start;
+	@media (min-width: 900px) {
+		.mast__grid {
+			grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+			gap: 3rem;
 		}
-		h1 {
-			font-size: clamp(3rem, 1.1rem + 3.3vw, 4.5rem);
+		.mast__side {
+			padding-left: 1.4rem;
+			border-left: 1px solid var(--rule);
 		}
 	}
 	.mast__dek {
-		margin-top: clamp(1.3rem, 3vw, 1.9rem);
-		font-size: clamp(1.12rem, 1.02rem + 0.4vw, 1.3rem);
-		line-height: 1.5;
+		font-size: clamp(1.15rem, 1.02rem + 0.55vw, 1.42rem);
+		line-height: 1.45;
 		color: var(--ink-2);
 		max-width: 40rem;
 	}
 	.mast__by {
-		margin-top: 1.4rem;
-		padding-top: 0.9rem;
-		border-top: 1px solid var(--rule);
 		font-family: var(--f-sans);
 		font-size: 0.92rem;
 		font-weight: 650;
 		line-height: 1.45;
 	}
 	.mast__meta {
-		margin-top: 0.3rem;
+		margin-top: 0.35rem;
 		font-family: var(--f-sans);
 		font-size: 0.86rem;
 		color: var(--ink-3);
 	}
-	.mast__lead {
-		padding-top: 1rem;
-		border-top: 2px solid var(--ink);
-	}
 	.mast__ref {
-		margin-top: clamp(1.8rem, 4vw, 2.6rem);
-		padding-top: 0.8rem;
-		border-top: 1px solid var(--rule);
+		margin-top: 0.9rem;
 		font-family: var(--f-sans);
 		font-size: 0.8rem;
 		line-height: 1.5;
 		color: var(--ink-3);
+	}
+	/* the lead graphic gets a screen of its own, with room around it */
+	.lead {
+		margin-top: clamp(4.5rem, 11vw, 8rem);
+		padding-top: 1.1rem;
+		border-top: 2px solid var(--ink);
 	}
 
 	/* summary box */

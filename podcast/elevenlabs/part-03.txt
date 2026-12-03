@@ -1,0 +1,11 @@
+Speaker 1: So how do the authors get around that?
+
+Speaker 2: They use what economists call an instrument. Instead of each county's actual layoffs, they use a prediction of them. The prediction multiplies two things: how much of the county's work was in manufacturing back in twenty eleven, and how fast manufacturing shed workers in the rest of the country afterwards.
+
+Speaker 1: [thinking aloud] So a factory town is predicted to lose more jobs when factories everywhere cut back.
+
+Speaker 2: Whatever happens locally, yes. And the estimate then uses only the part of layoffs that this prediction explains.
+
+Speaker 1: Does that work?
+
+Speaker 2: Well, it needs two things. First, the prediction has to track the real layoffs. That can be checked, and it does, very strongly: the usual test statistic is about two hundred and thirty-four, where researchers start to worry below ten. Second, the twenty eleven factory share must affect the vote only through the later layoffs. If factory towns were already drifting away from the Democrats for other reasons, the method would mistake that drift for an effect of layoffs. And that second condition... can't be tested. It has to be argued.

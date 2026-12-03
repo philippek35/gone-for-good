@@ -61,15 +61,15 @@
 			<g
 				class="row"
 				class:dim={shown !== null && shown !== i}
-			class:on={shown === i}
-			style="--i:{i}"
+				class:on={shown === i}
+				style="--i:{i}"
 				tabindex="0"
 				role="img"
 				aria-label="{r.label}: {fmt(r.b, 3)}, interval {fmt(r.lo, 3)} to {fmt(r.hi, 3)}"
 				onpointerenter={() => (active = i)}
 				onpointerleave={(e) => {
-				if (e.pointerType !== 'touch') active = null;
-			}}
+					if (e.pointerType !== 'touch') active = null;
+				}}
 				onfocus={() => (active = i)}
 				onblur={() => (active = null)}
 			>

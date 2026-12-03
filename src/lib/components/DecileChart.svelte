@@ -10,6 +10,7 @@
 	import { drawIn } from '#lib/drawin.ts';
 	import { hl } from '#lib/link.svelte.ts';
 	import { tick } from '#lib/haptics.ts';
+	import { play } from '#lib/sound.svelte.ts';
 
 	type Whose = 'all' | 'white' | 'nonwhite';
 	let whose = $state<Whose>('all');
@@ -76,7 +77,11 @@
 				best = i;
 			}
 		});
-		if (best !== focus && e.pointerType === 'touch') tick();
+		if (best !== focus) {
+			if (e.pointerType === 'touch') tick();
+			// heard as well as seen: a deeper fall in the Democratic share plays a lower click
+			play('tick', 2 ** ((bins[best].y + 6) / 5));
+		}
 		focus = best;
 	}
 	function release(e: PointerEvent) {
@@ -177,12 +182,7 @@
 					<text x={M.left - 10} y={y(yy)} dy="0.34em" text-anchor="end">{fmt(yy, 1)}</text>
 				</g>
 			{/if}
-			<text
-				class="xlab mid"
-				x={(M.left + W) / 2}
-				y={H - M.bottom + 30}
-				text-anchor="middle"
-			>
+			<text class="xlab mid" x={(M.left + W) / 2} y={H - M.bottom + 30} text-anchor="middle">
 				Tenths of counties, by {WHO[whose]} per 100 workers →
 			</text>
 		</svg>
@@ -194,9 +194,11 @@
 				{fmt(b.x, 1)}). The Democratic share changed by {fmt(b.y, 1)} points on average.
 			{:else}
 				<span class="fine">Move the pointer along the bars to read each tenth.</span><span
-					class="coarse">Slide a finger along the bars to read each tenth.</span
-				> Least-hit tenth: {fmt(bins[0].y, 1)} points; most-hit
-				tenth: {fmt(bins[9].y, 1)} points.
+					class="coarse"
+				>
+					Slide a finger along the bars to read each tenth.
+				</span>
+				Least-hit tenth: {fmt(bins[0].y, 1)} points; most-hit tenth: {fmt(bins[9].y, 1)} points.
 			{/if}
 		</p>
 	</div>

@@ -5,6 +5,7 @@
 <script lang="ts" generics="T extends string">
 	import { onMount } from 'svelte';
 	import { tick } from '#lib/haptics.ts';
+	import { play } from '#lib/sound.svelte.ts';
 
 	let {
 		legend,
@@ -28,6 +29,14 @@
 		const el = track.querySelectorAll<HTMLElement>('.seg__opt')[i];
 		box = el ? { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight } : null;
 	}
+
+	// a click as the thumb settles on a new option (with sound switched on)
+	let heard: T | undefined;
+	$effect(() => {
+		const v = value;
+		if (heard !== undefined && v !== heard) play('detent');
+		heard = v;
+	});
 
 	$effect(() => {
 		// re-measure whenever the choice or the options change
