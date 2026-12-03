@@ -1048,10 +1048,12 @@
 				Tables 2–4 and our extension; the same notebook also replicates Tables 1 and 5–7, which this
 				site uses for the 2008 and 2012 elections and for the second survey in section 08. This
 				website reads its numbers from that notebook and from the paper; every number on the page is
-				listed with its source in the website repository’s <code>NUMBERS.md</code>, and every place
-				where the paper and our replication disagree is in <code>DISCREPANCIES.md</code>. Pointing
-				at a number shows where it comes from. The site shows only published estimates, our model
-				results and averages of county values; it contains no individual survey responses.
+				listed with its source in the <a href={LINKS.siteRepo}>website repository</a>’s
+				<a href="{LINKS.siteRepo}/blob/main/NUMBERS.md"><code>NUMBERS.md</code></a>, and every place
+				where the paper and our replication disagree is in
+				<a href="{LINKS.siteRepo}/blob/main/DISCREPANCIES.md"><code>DISCREPANCIES.md</code></a>.
+				Pointing at a number shows where it comes from. The site shows only published estimates, our
+				model results and averages of county values; it contains no individual survey responses.
 			</p>
 
 			<h3>How to read the labels</h3>

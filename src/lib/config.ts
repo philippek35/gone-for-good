@@ -23,6 +23,6 @@ export const LINKS = {
 	groupRepo: 'https://github.com/GorillaTj/Empirical-Methods-Problem-Set-03',
 	groupCommit:
 		'https://github.com/GorillaTj/Empirical-Methods-Problem-Set-03/tree/2b601aa45014d21a8bc8ba6e5c69c0c1bbe5a33f',
-	/** Filled in once the website repository exists. */
-	siteRepo: ''
+	/** This website's own repository (public, created 3 Dec 2026). */
+	siteRepo: 'https://github.com/philippek35/gone-for-good'
 };
