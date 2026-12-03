@@ -1,6 +1,7 @@
 <!-- Dynamic results table: the paper's county models (Table 2; Table 6 cols 3-4) next to our replication. -->
 <script lang="ts">
 	import { scaleLinear } from 'd3-scale';
+	import { untrack } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import Segmented from './Segmented.svelte';
 	import { county } from '#lib/data.ts';
@@ -43,7 +44,8 @@
 	$effect(() => {
 		for (const term of ['all', 'white', 'nonwhite'] as const) {
 			const r = spec.rows.find((x) => x.term === term);
-			const cur = slots[term].current;
+			// untrack: with reduced motion the tween updates at once, and reading it here would loop
+			const cur = untrack(() => slots[term].current);
 			slots[term].set(r ? { b: r.published.b, se: r.published.se, on: 1 } : { ...cur, on: 0 }, {
 				duration: dur(r ? 360 : 180)
 			});

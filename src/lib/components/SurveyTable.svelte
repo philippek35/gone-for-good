@@ -95,27 +95,9 @@
 					<text class="lab halo" x="0" y={yy - 10}>{r.label}</text>
 				{/if}
 				<g class="m" class:turnout={r.turnout} class:crosses>
-					<line
-						class="ci"
-						x1={x(b - h)}
-						x2={x(b + h)}
-						y1={yy + dy}
-						y2={yy + dy}
-					/>
-					<line
-						class="cap"
-						x1={x(b - h)}
-						x2={x(b - h)}
-						y1={yy - 6 + dy}
-						y2={yy + 6 + dy}
-					/>
-					<line
-						class="cap"
-						x1={x(b + h)}
-						x2={x(b + h)}
-						y1={yy - 6 + dy}
-						y2={yy + 6 + dy}
-					/>
+					<line class="ci" x1={x(b - h)} x2={x(b + h)} y1={yy + dy} y2={yy + dy} />
+					<line class="cap" x1={x(b - h)} x2={x(b - h)} y1={yy - 6 + dy} y2={yy + 6 + dy} />
+					<line class="cap" x1={x(b + h)} x2={x(b + h)} y1={yy - 6 + dy} y2={yy + 6 + dy} />
 					<circle cx={x(b)} cy={yy + dy} r="6" />
 				</g>
 			{/each}
@@ -149,17 +131,21 @@
 						<td><b>{fmt(r.b2, 2)}</b></td>
 						<td class:hl={se === 'printed'}>
 							({fmt(r.sePrinted, 3)})
-							<span class="p">{sig(r.printed.p)} at 5%</span><span class="p">p = {fmt(r.printed.p, 3)}</span>
+							<span class="p">{sig(r.printed.p)} at 5%</span><span class="p">
+								p = {fmt(r.printed.p, 3)}
+							</span>
 						</td>
 						<td class:hl={se === 'cluster'}>
 							({fmt(r.seCluster, 3)})
-							<span class="p">{sig(r.cluster.p)} at 5%</span><span class="p">p = {fmt(r.cluster.p, 3)}</span>
+							<span class="p">{sig(r.cluster.p)} at 5%</span><span class="p">
+								p = {fmt(r.cluster.p, 3)}
+							</span>
 						</td>
 						<td>
 							{fmtInt(r.nobs)}
-							<span class="sub"
-								>{fmtInt(r.counties)}{r.countiesPrinted !== r.counties ? '*' : ''}</span
-							>
+							<span class="sub">
+								{fmtInt(r.counties)}{r.countiesPrinted !== r.counties ? '*' : ''}
+							</span>
 						</td>
 					</tr>
 				{/each}

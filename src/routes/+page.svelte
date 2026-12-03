@@ -312,7 +312,8 @@
 			tags={['published']}
 			width="text"
 		>
-			<div class="scroll-x" tabindex="-1">
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<div class="scroll-x" tabindex="0" role="region" aria-label="Table 1, scrollable">
 				<table class="data-table assume">
 					<thead>
 						<tr>
@@ -383,9 +384,9 @@
 		>
 			<CountyTable />
 			{#snippet caption()}
-				2SLS estimates; standard error in parentheses under each estimate; *** p &lt; 0.01, ** p &lt; 0.05, * p &lt; 0.1.
-				Dots: estimates; bars: 95% intervals, estimate ± 1.96 standard errors (our arithmetic). 2008
-				and 2012 are single-election models from the paper’s Table 6.
+				2SLS estimates; standard error in parentheses under each estimate; *** p &lt; 0.01, ** p
+				&lt; 0.05, * p &lt; 0.1. Dots: estimates; bars: 95% intervals, estimate ± 1.96 standard
+				errors (our arithmetic). 2008 and 2012 are single-election models from the paper’s Table 6.
 			{/snippet}
 			{#snippet source()}
 				Baccini and Weymouth (2021), Tables 2 and 6; our replication: group notebook, <a
@@ -476,7 +477,7 @@
 		id="survey"
 		n="08"
 		kicker="Survey results"
-		title="In the survey, white voters in harder-hit counties were less likely than their non-white neighbours to vote for Clinton"
+		title="In the survey, the gap between white and non-white Clinton voting was wider where layoffs were higher"
 	>
 		<div class="col prose">
 			<p>

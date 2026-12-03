@@ -150,7 +150,10 @@ for (const width of WIDTHS) {
 			await expect(page.locator('input[name="sv-se"]:checked')).not.toHaveValue('printed');
 
 			// Figure 6: extension switch.
-			await press(option(page, '#extension', 'A separate gap in each state'), touch);
+			await press(
+				option(page, '#extension', 'A separate gap in each state (our extension)'),
+				touch
+			);
 			await expect(page.locator('#extension dd').first()).toHaveText('−0.049');
 			await page.locator('input[name="ex-model"]:checked').focus();
 			await page.keyboard.press('ArrowLeft');

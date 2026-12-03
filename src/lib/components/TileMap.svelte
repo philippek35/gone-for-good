@@ -289,7 +289,12 @@
 							data-state={s.postal}
 							tabindex={isSel ? 0 : -1}
 							aria-pressed={isSel}
-							aria-label="{s.name}, {valueText(s[metric], 2)}{Number.isFinite(s[metric])
+							aria-label="{s.postal}{small
+								? ''
+								: ' ' +
+									(Number.isFinite(s[metric])
+										? fmt(s[metric] as number, 1)
+										: '—')}: {s.name}, {valueText(s[metric], 2)}{Number.isFinite(s[metric])
 								? ' ' + unit
 								: ''}, {fmtInt(s.n_valid[metric])} counties with data"
 							transform="translate({GRID[s.postal][0] * STEP + 2},{GRID[s.postal][1] * STEP + 2})"
@@ -308,28 +313,24 @@
 								height={BOX + 1.2}
 								rx="2.5"
 							/>
-							<text
-								class="tile__code"
-								text-anchor="middle"
-								x={BOX / 2}
-								y={small ? 23.5 : 17}
-								font-size={small ? 15 : 12.5}
-								fill={inkOf(s)}
-							>
-								{s.postal}
-							</text>
-							{#if !small}
-								<text
-									class="tile__val"
-									text-anchor="middle"
+							<!-- One text element, so the visible text reads "AL 9.2" (matches the accessible name). -->
+							<text text-anchor="middle" fill={inkOf(s)}>
+								<tspan
+									class="tile__code"
 									x={BOX / 2}
-									y="29"
-									font-size="9.4"
-									fill={inkOf(s)}
+									y={small ? 23.5 : 17}
+									font-size={small ? 15 : 12.5}
 								>
-									{Number.isFinite(s[metric]) ? fmt(s[metric] as number, 1) : '—'}
-								</text>
-							{/if}
+									{s.postal}
+								</tspan>{#if !small}{' '}<tspan
+										class="tile__val"
+										x={BOX / 2}
+										y="29"
+										font-size="9.4"
+									>
+										{Number.isFinite(s[metric]) ? fmt(s[metric] as number, 1) : '—'}
+									</tspan>{/if}
+							</text>
 						</g>
 					{/each}
 					{#each rows.filter((s) => s.postal === selected) as s (s.postal)}
