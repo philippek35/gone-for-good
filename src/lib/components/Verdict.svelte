@@ -1,7 +1,9 @@
-<!-- Lead graphic: the paper's main survey estimate (Table 3, column 3) put through three checks.
-     The reader slides between the checks (finger, cursor or arrow keys); the curve and its 95%
-     interval move with the data. Pointing at the axis tests whether any value lies inside the
-     interval. Numbers are shown only at the three stops, never for the frames in between. -->
+<!-- Lead graphic: the paper's main survey estimate (Table 3, column 3) put through three checks,
+     drawn as our PS3 report draws it (its Figure 1): a dot for the estimate and a line for its 95%
+     interval, one row per check. The reader slides between the checks (finger, cursor or arrow
+     keys); the chosen row is lit and its p-value shown. Pointing at the axis tests whether a value
+     lies inside the lit interval. Each check says where it comes from: the paper, our PS3
+     replication, or arithmetic added for this website. -->
 <script lang="ts">
 	import { scaleLinear } from 'd3-scale';
 	import { Spring, prefersReducedMotion } from 'svelte/motion';
@@ -9,50 +11,62 @@
 	import { fmt } from '#lib/format.ts';
 	import { tick } from '#lib/haptics.ts';
 	import { play } from '#lib/sound.svelte.ts';
+	import SourceTag from './SourceTag.svelte';
+	import type { Kind } from '#lib/provenance.ts';
 
 	const c3 = survey.find((c) => c.column === '(3)')!.interaction.full;
+	const base0 = extension.find((e) => e.model === 'Baseline')!;
 	const ext = extension.find((e) => e.model === 'State x White')!;
 
 	interface Stop {
 		label: string;
+		short: string; // row name on narrow charts, where the full one would run into the estimate
 		b: number;
-		se: number;
 		p: number;
 		lo: number;
 		hi: number;
 		verdict: string;
 		note: string;
+		kinds: Kind[];
 	}
 	const STOPS: Stop[] = [
 		{
+			// the printed standard error with the full-precision estimate; interval and p-value are
+			// our arithmetic (estimate ± 1.96 standard errors, normal distribution)
 			label: 'As printed',
+			short: 'As printed',
 			b: c3.robust_dof.b,
-			se: c3.robust_dof.se,
 			p: v('t3c3_p_printed'),
 			lo: c3.robust_dof.ci_lo,
 			hi: c3.robust_dof.ci_hi,
-			verdict: 'Significant at the 5% level: the whole interval lies below zero.',
-			note: 'Standard errors as printed in the paper’s Table 3, column 3.'
+			verdict:
+				'With the printed standard error the interval just stays below zero (p < 0.05), yet the paper gives the estimate one star, the usual mark for p < 0.10.',
+			note: 'Estimate and standard error as printed in the paper’s Table 3, column 3. The interval and p-value are our arithmetic.',
+			kinds: ['published', 'added']
 		},
 		{
+			// as in the PS3 report, Table 5 and Figure 1 (t distribution, counties − 1 degrees of freedom)
 			label: 'Clustered by county',
-			b: c3.cluster.b,
-			se: c3.cluster.se,
-			p: v('t3c3_p_cluster'),
-			lo: c3.cluster.ci_lo,
-			hi: c3.cluster.ci_hi,
-			verdict: 'Not significant at 5%: the interval now reaches above zero.',
-			note: 'Same estimate. Errors clustered by county, as the table note and the authors’ code call for.'
+			short: 'Clustered',
+			b: base0.b,
+			p: base0.p,
+			lo: base0.lo,
+			hi: base0.hi,
+			verdict:
+				'Not significant at 5%: the interval reaches just above zero. This fits the paper’s one star.',
+			note: 'Same estimate. Standard errors clustered by county, as the table note and the authors’ code specify.',
+			kinds: ['replication']
 		},
 		{
 			label: 'Within states',
+			short: 'Within states',
 			b: ext.b,
-			se: ext.se,
 			p: ext.p,
 			lo: ext.lo,
 			hi: ext.hi,
 			verdict: 'Close to zero, and the wide interval still includes the paper’s estimate.',
-			note: 'Our extension: each state gets its own gap between white and non-white voters.'
+			note: 'Our extension: each state gets its own gap between white and non-white voters. Same respondents.',
+			kinds: ['replication']
 		}
 	];
 	const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -66,10 +80,8 @@
 	let track: HTMLDivElement;
 
 	const S = $derived(STOPS[stop]);
-	const sp = new Spring(
-		{ b: STOPS[0].b, se: STOPS[0].se, lo: STOPS[0].lo, hi: STOPS[0].hi },
-		{ stiffness: 0.11, damping: 0.6 }
-	);
+	// the lit band behind the chosen row glides to it
+	const lens = new Spring(0, { stiffness: 0.11, damping: 0.6 });
 
 	let crossTimer = 0;
 	function go(i: number) {
@@ -78,7 +90,7 @@
 		const before = STOPS[stop];
 		const t = STOPS[i];
 		stop = i;
-		sp.set({ b: t.b, se: t.se, lo: t.lo, hi: t.hi }, { instant: prefersReducedMotion.current });
+		lens.set(i, { instant: prefersReducedMotion.current });
 		// the moment the interval reaches zero gets its own pulse on the zero line
 		if (before.hi < 0 !== t.hi < 0 && !prefersReducedMotion.current) {
 			cross = false;
@@ -90,7 +102,6 @@
 		// the pitch falls as the evidence weakens
 		play('detent', [1.15, 1, 0.78][i]);
 	}
-
 	// ---- the step control: tap a step, or slide the handle (touch waits for a sideways move,
 	// so a vertical swipe over it still scrolls the page)
 	let start: { x: number; y: number } | null = null;
@@ -137,40 +148,22 @@
 		pos = stop;
 	}
 
-	// ---- the chart
+	// ---- the chart: one row per check
 	const D: [number, number] = [-1.55, 1.0];
-	const M = { top: 50, right: 10, bottom: 52, left: 10 };
+	const M = { top: 46, right: 10, bottom: 40, left: 10 };
 	const W = $derived(Math.max(width, 280));
-	const H = $derived(W < 520 ? 220 : 280);
+	const H = $derived(W < 520 ? 214 : 236);
 	const base = $derived(H - M.bottom);
 	const x = $derived(
 		scaleLinear()
 			.domain(D)
 			.range([M.left, W - M.right])
 	);
-	const y = $derived(scaleLinear().domain([0, 1.62]).range([base, M.top]));
+	const gap = $derived((base - M.top - 34) / 2);
+	const rowY = (i: number) => M.top + 16 + i * gap;
 	const ticks = [-1.5, -1, -0.5, 0, 0.5, 1];
-	const dens = (t: number, b: number, se: number) =>
-		Math.exp(-0.5 * ((t - b) / se) ** 2) / (se * Math.sqrt(2 * Math.PI));
-	function curve(a: number, z: number, b: number, se: number, closed: boolean) {
-		if (z <= a) return '';
-		const n = Math.max(8, Math.round((x(z) - x(a)) / 3));
-		let d = '';
-		for (let i = 0; i <= n; i++) {
-			const t = a + ((z - a) * i) / n;
-			d += (i ? 'L' : closed ? 'L' : 'M') + x(t).toFixed(1) + ',' + y(dens(t, b, se)).toFixed(1);
-		}
-		return closed ? `M${x(a).toFixed(1)},${base}${d}L${x(z).toFixed(1)},${base}Z` : d;
-	}
-	const cur = $derived(sp.current);
-	const whole = $derived(curve(D[0], D[1], cur.b, cur.se, true));
-	const edge = $derived(curve(D[0], D[1], cur.b, cur.se, false));
-	const band = $derived(curve(Math.max(cur.lo, D[0]), Math.min(cur.hi, D[1]), cur.b, cur.se, true));
-	const above = $derived(curve(Math.max(cur.lo, 0), Math.min(cur.hi, D[1]), cur.b, cur.se, true));
-	const ghost = $derived(curve(D[0], D[1], STOPS[0].b, STOPS[0].se, false));
-	const peak = $derived(y(dens(cur.b, cur.b, cur.se)));
 
-	// ---- pointing at the axis: is this value inside the 95% interval?
+	// ---- pointing at the axis: is this value inside the lit 95% interval?
 	const inside = $derived(hx !== null && hx >= S.lo && hx <= S.hi);
 	let wasInside: boolean | null = null;
 	let clearTimer = 0;
@@ -268,6 +261,9 @@
 			</p>
 			<p class="rd__verdict">{S.verdict}</p>
 			<p class="rd__note">{S.note}</p>
+			<p class="rd__src">
+				{#each S.kinds as k (k)}<SourceTag kind={k} />{/each}
+			</p>
 		</div>
 
 		<div class="plot" bind:clientWidth={width}>
@@ -293,43 +289,66 @@
 						<line x1="0" y1="0" x2="0" y2="6" stroke="var(--amber-deep)" stroke-width="2.2" />
 					</pattern>
 				</defs>
+				<rect
+					class="lens"
+					x={M.left - 6}
+					width={W - M.left - M.right + 12}
+					y={rowY(lens.current) - 30}
+					height="50"
+					rx="6"
+				/>
 				{#each ticks as t (t)}
 					<line class="grid" x1={x(t)} x2={x(t)} y1={M.top - 6} y2={base} />
 					<text class="tick" class:tick0={t === 0} x={x(t)} y={H - 8} text-anchor="middle">
 						{t === 0 ? '0 = no gap' : fmt(t, 1)}
 					</text>
 				{/each}
-
-				<path class="tails" d={whole} />
-				<path class="band" d={band} />
-				{#if above}<path class="above" d={above} />{/if}
-				{#if stop > 0}<path class="ghost" d={ghost} />{/if}
-				<path class="edge" d={edge} />
-
 				<line class="zero" x1={x(0)} x2={x(0)} y1={M.top - 4} y2={base} />
-
 				<line class="axis" x1={M.left} x2={W - M.right} y1={base} y2={base} />
 
-				<!-- the estimate -->
-				<line class="est" x1={x(cur.b)} x2={x(cur.b)} y1={base} y2={peak} />
-				<circle class="est__dot" cx={x(cur.b)} cy={base} r="6" />
-				<text class="est__lab" x={x(cur.b)} y={peak - 9} text-anchor="middle">{fmt(cur.b, 2)}</text>
-
-				<!-- the 95% interval under the axis -->
-				<g class="ci">
-					<line x1={x(cur.lo)} x2={x(cur.hi)} y1={base + 12} y2={base + 12} />
-					<line x1={x(cur.lo)} x2={x(cur.lo)} y1={base + 6} y2={base + 18} />
-					<line x1={x(cur.hi)} x2={x(cur.hi)} y1={base + 6} y2={base + 18} />
-					<text x={x(cur.lo) - 5} y={base + 16} text-anchor="end">{fmt(S.lo, 2)}</text>
-					<text x={x(cur.hi) + 5} y={base + 16}>{fmt(S.hi, 2)}</text>
-				</g>
+				{#each STOPS as r, i (r.label)}
+					{@const yy = rowY(i)}
+					{@const on = i === stop}
+					<g class="row" class:on>
+						<text class="row__lab" x={M.left} y={yy - 14}>
+							<tspan class="num">{i + 1}</tspan>
+							{W < 420 ? r.short : r.label}
+						</text>
+						{#if on}
+							<rect class="band" x={x(r.lo)} width={x(r.hi) - x(r.lo)} y={yy - 5} height="10" />
+							{#if r.hi > 0}
+								<rect
+									class="above"
+									x={x(Math.max(r.lo, 0))}
+									width={x(r.hi) - x(Math.max(r.lo, 0))}
+									y={yy - 5}
+									height="10"
+								/>
+							{/if}
+							<text class="ci__lab" x={x(r.lo) - 6} y={yy + 4.5} text-anchor="end">
+								{fmt(r.lo, 2)}
+							</text>
+							<text class="ci__lab" x={x(r.hi) + 6} y={yy + 4.5}>
+								{fmt(r.hi, 2)}
+							</text>
+							<text class="est__lab" x={x(r.b)} y={yy - 12} text-anchor="middle">
+								{fmt(r.b, 2)}
+							</text>
+						{:else}
+							<line class="ci" x1={x(r.lo)} x2={x(r.hi)} y1={yy} y2={yy} />
+							<line class="ci" x1={x(r.lo)} x2={x(r.lo)} y1={yy - 4} y2={yy + 4} />
+							<line class="ci" x1={x(r.hi)} x2={x(r.hi)} y1={yy - 4} y2={yy + 4} />
+						{/if}
+						<circle class="est__dot" cx={x(r.b)} cy={yy} r={on ? 6.5 : 4} />
+					</g>
+				{/each}
 
 				{#if hx !== null}
 					<g class="aim" class:in={inside}>
-						<line x1={x(hx)} x2={x(hx)} y1={M.top - 36} y2={base + 20} />
+						<line x1={x(hx)} x2={x(hx)} y1={M.top - 30} y2={base} />
 						<text
 							x={x(hx) + (hxRight ? -7 : 7)}
-							y={M.top - 26}
+							y={M.top - 22}
 							text-anchor={hxRight ? 'end' : 'start'}
 						>
 							{fmt(hx, 2)}: {inside ? 'inside' : 'outside'} the interval
@@ -343,15 +362,16 @@
 			<p>
 				Axis: percentage points by which white respondents were less likely than non-white ones to
 				vote for Clinton, per extra factory layoff per 100 workers in their county. Paper’s Table 3,
-				column 3, and our replication; more in <a href="#survey">section 08</a> and
-				<a href="#extension">09</a>.
+				column 3; more in <a href="#survey">section 08</a> and <a href="#extension">09</a>.
 			</p>
 			<details class="vd__how">
-				<summary>How to read the curve</summary>
+				<summary>How to read the chart</summary>
 				<p>
-					The curve is centred on the estimate and spread by its standard error. Amber marks the 95%
-					interval, hatching the part of it above zero, and the dashed line shows the curve as
-					printed. If zero lies outside the amber, the estimate is significant at 5%.
+					Each dot is an estimate and each line its 95% interval: the values a test at the 5% level
+					would not reject. If zero lies outside the line, the estimate is significant at 5%;
+					hatching marks the part of the lit interval above zero. Step 1 is our arithmetic, the
+					estimate ± 1.96 times the printed standard error. Steps 2 and 3 are from our PS3
+					replication, as in its report (t distribution, counties − 1 degrees of freedom).
 				</p>
 			</details>
 		</figcaption>
@@ -582,6 +602,12 @@
 		line-height: 1.45;
 		color: var(--ink-3);
 	}
+	.rd__src {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-top: 0.6rem;
+	}
 
 	/* ---- chart */
 	.plot {
@@ -607,26 +633,40 @@
 		fill: var(--ink-3);
 		font-variant-numeric: tabular-nums;
 	}
-	.tails {
+	.lens {
 		fill: var(--paper-2);
+	}
+	.row__lab {
+		font-size: 12px;
+		font-weight: 600;
+		fill: var(--ink-3);
+		transition: fill var(--dur-ui) var(--ease-out);
+	}
+	.row__lab .num {
+		font-weight: 750;
+	}
+	.row.on .row__lab {
+		fill: var(--ink);
+	}
+	.ci {
+		stroke: var(--ink-3);
+		stroke-width: 1.6;
 	}
 	.band {
 		fill: var(--amber-soft);
+		stroke: var(--amber-deep);
+		stroke-width: 1.5;
 	}
 	.above {
 		fill: url(#vd-hatch);
-	}
-	.edge {
-		fill: none;
 		stroke: var(--amber-deep);
-		stroke-width: 2;
-		stroke-linejoin: round;
+		stroke-width: 1.5;
 	}
-	.ghost {
-		fill: none;
-		stroke: var(--ink-3);
-		stroke-width: 1.2;
-		stroke-dasharray: 4 4;
+	.ci__lab {
+		font-size: 12.5px;
+		font-weight: 700;
+		fill: var(--amber-deep);
+		font-variant-numeric: tabular-nums;
 	}
 	.axis {
 		stroke: var(--ink);
@@ -657,14 +697,13 @@
 		fill: var(--ink);
 		font-weight: 650;
 	}
-	.est {
-		stroke: var(--ink);
-		stroke-width: 1.5;
-	}
 	.est__dot {
-		fill: var(--ink);
+		fill: var(--ink-3);
 		stroke: var(--paper);
 		stroke-width: 2;
+	}
+	.row.on .est__dot {
+		fill: var(--ink);
 	}
 	.est__lab {
 		font-size: 15px;
@@ -673,16 +712,6 @@
 		paint-order: stroke;
 		stroke: var(--paper);
 		stroke-width: 5px;
-		font-variant-numeric: tabular-nums;
-	}
-	.ci line {
-		stroke: var(--amber-deep);
-		stroke-width: 2;
-	}
-	.ci text {
-		font-size: 12.5px;
-		font-weight: 700;
-		fill: var(--amber-deep);
 		font-variant-numeric: tabular-nums;
 	}
 	.aim line {

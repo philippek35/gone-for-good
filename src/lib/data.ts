@@ -2,6 +2,7 @@
 // site.json is written by pipeline/build_site_data.py; do not edit it by hand.
 import site from './data/site.json';
 import statesJson from './data/states.json';
+import { kindOf } from './provenance.ts';
 
 export interface Estimate {
 	b: number;
@@ -107,6 +108,9 @@ export const deciles = site.deciles as unknown as Record<
 	{ n: number; bins: Bin[] }
 >;
 export const numbers = site.numbers as unknown as Record<string, NumberEntry>;
+// every number must carry a source that src/lib/provenance.ts can label (paper, PS3 replication,
+// added for this website); an unlabelled one stops the build here
+for (const e of Object.values(numbers)) kindOf(e.source);
 
 /** One printed table cell next to our replication's value (pipeline/comparison.csv). */
 export interface Cell {

@@ -79,7 +79,7 @@
 		bind:value={se}
 		options={[
 			{ value: 'printed', label: 'As printed in the paper' },
-			{ value: 'cluster', label: 'As the authors’ code computes them' }
+			{ value: 'cluster', label: 'Clustered by county (our replication)' }
 		]}
 	/>
 
@@ -139,8 +139,8 @@
 				<tr>
 					<th scope="col">Model</th>
 					<th scope="col">Estimate</th>
-					<th scope="col" class:hl={se === 'printed'}>Printed std. error</th>
-					<th scope="col" class:hl={se === 'cluster'}>Clustered std. error</th>
+					<th scope="col" class:hl={se === 'printed'}>Printed std. error (paper)</th>
+					<th scope="col" class:hl={se === 'cluster'}>Clustered std. error (our replication)</th>
 					<th scope="col">People<span class="sub">counties</span></th>
 				</tr>
 			</thead>

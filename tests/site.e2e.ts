@@ -146,7 +146,7 @@ for (const width of WIDTHS) {
 			await expect(page.locator('#counties table')).toContainText('−0.102');
 
 			// Table 3: standard-error switch.
-			await press(option(page, '#survey', 'As the authors’ code computes them'), touch);
+			await press(option(page, '#survey', 'Clustered by county (our replication)'), touch);
 			await expect(page.locator('input[name="sv-se"]:checked')).not.toHaveValue('printed');
 
 			// Figure 6: extension switch.

@@ -1,15 +1,7 @@
-<!-- Where a figure's numbers come from. Four kinds, kept from the earlier builds. -->
-<script lang="ts" module>
-	export type Kind = 'data' | 'published' | 'ours' | 'illustration';
-	export const LABELS: Record<Kind, string> = {
-		data: 'Descriptive data',
-		published: 'Published estimates',
-		ours: 'Recalculated by us',
-		illustration: 'Illustration'
-	};
-</script>
-
+<!-- Where a figure's numbers come from: the paper, our PS3 replication, something added for this
+     website, or an illustration (src/lib/provenance.ts). -->
 <script lang="ts">
+	import { LABELS, type Kind } from '#lib/provenance.ts';
 	let { kind }: { kind: Kind } = $props();
 </script>
 
@@ -37,17 +29,17 @@
 		height: 0.6rem;
 		flex: none;
 	}
-	.tag--data i {
+	.tag--added i {
 		border: 1.5px solid currentColor;
 	}
 	.tag--published i {
 		background: currentColor;
 	}
-	.tag--ours {
+	.tag--replication {
 		color: var(--ink);
 		border-color: var(--ink);
 	}
-	.tag--ours i {
+	.tag--replication i {
 		width: 0.7rem;
 		height: 0.4rem;
 		border-left: 2px solid currentColor;

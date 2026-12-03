@@ -1,13 +1,18 @@
-<!-- An inline number from the registry (src/lib/data/site.json). Hover shows its source.
+<!-- An inline number from the registry (src/lib/data/site.json). Hover shows where it comes from
+     (the paper, our PS3 replication or added for this website) and its exact source.
      With `link`, pointing at it (or tapping it) lights up the same number in the figure below. -->
 <script lang="ts">
 	import { numbers } from '#lib/data.ts';
+	import { kindOf } from '#lib/provenance.ts';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { hl, point, unpoint, pin, installUnpin } from '#lib/link.svelte.ts';
 	import { hover, unsettle } from '#lib/sound.svelte.ts';
 
 	let { k, link = false }: { k: string; link?: boolean } = $props();
 	const e = $derived(numbers[k]);
+	// the tooltip says first whether the number is the paper's, our PS3 replication's or added
+	// for this website, then where exactly it comes from
+	const why = $derived(e ? `${kindOf(e.source).text}. ${e.locator}` : '');
 	$effect.pre(() => {
 		if (!e) throw new Error(`Unknown number key: ${k}`);
 	});
@@ -40,7 +45,7 @@
 		class="n n--link"
 		class:on={hl.key === k}
 		class:pinned={hl.pinned && hl.key === k}
-		title={`${e.source}. ${e.locator}`}
+		title={why}
 		data-k={k}
 		onpointerenter={(ev) => {
 			if (ev.pointerType === 'touch') return;
@@ -56,7 +61,7 @@
 		{e.display}
 	</span>
 {:else}
-	<span class="n" title={`${e.source}. ${e.locator}`} data-k={k}>{e.display}</span>
+	<span class="n" title={why} data-k={k}>{e.display}</span>
 {/if}
 
 <style>

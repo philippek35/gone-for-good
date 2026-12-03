@@ -1,7 +1,8 @@
 <!-- Numbered figure or table: label, title, source tag, body, caption, source line. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import SourceTag, { type Kind } from './SourceTag.svelte';
+	import SourceTag from './SourceTag.svelte';
+	import type { Kind } from '#lib/provenance.ts';
 
 	let {
 		id,

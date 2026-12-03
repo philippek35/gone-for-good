@@ -7,6 +7,7 @@
 	import TopBar from '#lib/components/TopBar.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import Figure from '#lib/components/Figure.svelte';
+	import SourceTag from '#lib/components/SourceTag.svelte';
 	import N from '#lib/components/N.svelte';
 	import Note from '#lib/components/Note.svelte';
 	import Question from '#lib/components/Question.svelte';
@@ -98,9 +99,10 @@
 					<p class="mast__dek">
 						In 2021 Leonardo Baccini and Stephen Weymouth reported that where factories shed jobs,
 						white voters turned away from the Democrats. We re-ran their analysis from their own
-						files. Our code reproduces every county estimate in the paper. The survey result is less
-						certain than printed, and it shrinks towards zero once each state gets its own racial
-						voting gap.
+						files. Our code reproduces every county estimate in the paper. The survey estimates
+						match too, but their printed standard errors are smaller than the clustered ones the
+						authors’ code specifies, and the main one shrinks towards zero once each state gets its
+						own racial voting gap.
 					</p>
 					<Listen />
 				</div>
@@ -131,6 +133,7 @@
 	>
 		<div class="col-wide brief">
 			<div class="brief__paper">
+				<p class="brief__src"><SourceTag kind="published" /></p>
 				<p class="brief__label">The question</p>
 				<p class="brief__q">
 					Did the loss of manufacturing jobs in 2012–2015 change how Americans voted in 2016, and
@@ -166,25 +169,33 @@
 				<p class="brief__label">What we found when we re-ran it</p>
 				<ol class="brief__checks">
 					<li>
-						<b>County results: confirmed.</b> Every coefficient and standard error in the paper’s county
-						tables comes out the same.
+						<b>County results: confirmed.</b> Every coefficient and standard error in the paper’s
+						county tables comes out the same.
+						<span class="brief__src"><SourceTag kind="replication" /></span>
 					</li>
 					<li>
-						<b>Survey results: same estimates, larger uncertainty.</b> The printed standard errors
-						are smaller than the county-clustered ones that the paper’s note and the authors’ code
-						call for. With the clustered ones, the main survey estimate is no longer significant at
-						the 5% level (p = <N k="t3c3_p_cluster" />).
+						<b>Survey results: same estimates, larger standard errors.</b> Clustered by county, as
+						the paper’s note and the authors’ code specify, the standard errors come out larger than
+						the printed ones, which match errors computed without clustering. The paper’s
+						significance stars fit the clustered errors: the main survey estimate is significant at
+						the 10% level, not at 5% (p = <N k="t3c3_p_cluster" />).
+						<span class="brief__src">
+							<SourceTag kind="replication" />
+							<SourceTag kind="added" />
+						</span>
 					</li>
 					<li>
 						<b>Our extension:</b> when each state gets its own gap between white and non-white
 						voters, the survey estimate falls from <N k="ext_base_b" /> to <N k="ext_sw_b" />.
+						<span class="brief__src"><SourceTag kind="replication" /></span>
 					</li>
 				</ol>
 				<p class="brief__score">
-					Of the <N k="cmp_total" /> numbers in the paper’s seven tables, our group’s code reproduces
-					<N k="cmp_match" /> exactly. Most of the rest are the survey standard errors discussed in section
-					08; the others are sample counts that differ slightly and test statistics that differ in the
-					last digit.
+					For this website we compared all <N k="cmp_total" /> numbers in the paper’s seven tables with
+					our group’s notebook: <N k="cmp_match" /> match exactly. Most of the rest are the survey standard
+					errors discussed in section 08; the others are sample counts that differ slightly and test statistics
+					that differ in the last digit.
+					<span class="brief__src"><SourceTag kind="added" /></span>
 				</p>
 			</div>
 		</div>
@@ -216,7 +227,7 @@
 			id="fig-map"
 			n={1}
 			title="Manufacturing layoffs per 100 workers, by state (averages of county values)"
-			tags={['data']}
+			tags={['added']}
 		>
 			<TileMap />
 			{#snippet caption()}
@@ -226,7 +237,7 @@
 			{/snippet}
 			{#snippet source()}
 				the authors’ county file (Census Quarterly Workforce Indicators; Dave Leip’s Atlas of US
-				Presidential Elections), state averages computed by our script.
+				Presidential Elections); state averages computed for this website.
 			{/snippet}
 		</Figure>
 	</Section>
@@ -260,7 +271,7 @@
 			id="fig-deciles"
 			n={2}
 			title="Change in the Democratic share of the two-party vote, 2012 to 2016, by tenth of counties"
-			tags={['data']}
+			tags={['added']}
 		>
 			<DecileChart />
 			{#snippet caption()}
@@ -268,7 +279,7 @@
 				2012–2015. Bar height is the plain average change in the Democratic share, in percentage
 				points. No controls.
 			{/snippet}
-			{#snippet source()}the authors’ county file; our calculation.{/snippet}
+			{#snippet source()}the authors’ county file; our calculation for this website.{/snippet}
 		</Figure>
 	</Section>
 
@@ -322,7 +333,7 @@
 			kind="Table"
 			n={1}
 			title="What the method needs, and what can be checked"
-			tags={['published']}
+			tags={['published', 'added']}
 			width="text"
 		>
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -355,14 +366,15 @@
 							<th scope="row">Shares as good as random</th>
 							<td>2011 factory share is unrelated to other causes of the 2012–16 swing.</td>
 							<td>
-								Partly. The authors report weak correlations with possible confounders (their Table
-								A1).
+								Partly. One can check whether the 2011 factory share goes with other measured county
+								traits; that cannot rule out traits nobody measured.
 							</td>
 						</tr>
 					</tbody>
 				</table>
 			</div>
-			{#snippet source()}Baccini and Weymouth (2021), pp. 555–557 and Table 2.{/snippet}
+			{#snippet source()}assumptions, controls and F statistic: Baccini and Weymouth (2021), pp.
+				555–557 and Table 2. The last column is our assessment.{/snippet}
 		</Figure>
 	</Section>
 
@@ -393,7 +405,7 @@
 			kind="Table"
 			n={2}
 			title="Change in the Democratic share (percentage points) for one more manufacturing layoff per 100 workers"
-			tags={['published', 'ours']}
+			tags={['published', 'replication']}
 		>
 			<CountyTable />
 			{#snippet caption()}
@@ -434,22 +446,26 @@
 					k="t6c3_white_b"
 					link
 				/> in 2008, when a Republican held the White House. The authors read this as voters punishing
-				Democratic incumbents, more strongly when Trump’s campaign made the loss of factory jobs a theme.
+				Democratic incumbents for layoffs, most of all in 2016; in 2012, they argue, the Republican challenger
+				was less reactionary.
 			</p>
 		</div>
 		<Figure
 			id="fig-coef"
 			n={4}
 			title="White workers’ layoffs: estimate across specifications and elections"
-			tags={['published', 'ours']}
+			tags={['published', 'replication']}
 		>
 			<CoefChart />
 			{#snippet caption()}
 				Points are the paper’s estimates (percentage points for one more layoff per 100 workers).
-				Bars are 95% intervals we computed as estimate ± 1.96 standard errors. Our replication gives
-				identical numbers.
+				Bars are 95% intervals we computed for this website as estimate ± 1.96 standard errors. Our
+				replication gives identical estimates and standard errors.
 			{/snippet}
-			{#snippet source()}Baccini and Weymouth (2021), Table 2 cols. 4–6 and Table 6 cols. 3–4.{/snippet}
+			{#snippet source()}Baccini and Weymouth (2021), Table 2 cols. 4–6 and Table 6 cols. 3–4; our
+				replication: group notebook, cells 8 and 12 (<a href={LINKS.groupCommit}>
+					commit 2b601aa
+				</a>).{/snippet}
 		</Figure>
 	</Section>
 
@@ -522,13 +538,15 @@
 					within a county. People in one county share the same layoffs, so treating them as
 					independent overstates how much information the data hold.
 				</Note> standard errors by county. Computed that way, as our group’s code does, they are larger
-				than the printed ones; the printed numbers match standard errors computed without clustering.
-				In column 3 the estimate is significant at 5% with the printed error (p = <N
-					k="t3c3_p_printed"
+				than the printed ones (column 3: <N k="t3c3_int_se_grp" /> against <N
+					k="t3c3_int_se_pub"
+				/>). The printed numbers match standard errors computed without clustering, which we checked
+				for this website. The paper’s significance stars fit the clustered errors: column 3 carries
+				one star, the usual mark for p &lt; 0.10, and the clustered error gives p = <N
+					k="t3c3_p_cluster"
 					link
-				/>) and not with the clustered one (p = <N k="t3c3_p_cluster" link />). The paper’s
-				significance stars follow the clustered errors. We do not know why the printed numbers
-				differ. Switch between the two below.
+				/>. Only the printed error would put it under 5% (p = <N k="t3c3_p_printed" link />, our
+				arithmetic). We do not know why the printed numbers differ. Switch between the two below.
 			</p>
 		</div>
 		<Figure
@@ -536,7 +554,7 @@
 			kind="Table"
 			n={3}
 			title="White respondents × layoffs: printed and clustered standard errors"
-			tags={['published', 'ours']}
+			tags={['published', 'replication', 'added']}
 		>
 			<SurveyTable />
 			{#snippet caption()}
@@ -601,7 +619,7 @@
 			id="fig-extension"
 			n={6}
 			title="White respondents × layoffs, with and without a separate gap for each state"
-			tags={['ours']}
+			tags={['replication']}
 		>
 			<ExtensionChart />
 			{#snippet caption()}
@@ -609,8 +627,11 @@
 				counties − 1 degrees of freedom). Hollow point: the other model. Same sample in both models.
 			{/snippet}
 			{#snippet source()}
-				group notebook, cells 17–18 (<a href={LINKS.groupCommit}>commit 2b601aa</a>); re-estimated
-				independently in our website repository with identical results.
+				our PS3 report (Table 5, Figure 1) and group notebook, cells 17–18 (<a
+					href={LINKS.groupCommit}
+				>
+					commit 2b601aa
+				</a>); re-estimated for this website with identical results.
 			{/snippet}
 		</Figure>
 	</Section>
@@ -620,7 +641,7 @@
 		id="limits"
 		n="10"
 		kicker="What the evidence can and cannot show"
-		title="Four limits, and how each could be tested"
+		title="Four limits, and how each could be checked"
 	>
 		<div class="col">
 			<ol class="limits">
@@ -638,23 +659,24 @@
 				<li>
 					<h3>One unusual election</h3>
 					<p>
-						The effect is largest in 2016, smaller in 2012 and close to zero in 2008. Three
-						elections cannot separate Trump’s campaign from the party of the incumbent.
+						The effect is largest in 2016, smaller in 2012 and close to zero in 2008. With only
+						three elections, the larger 2016 effect cannot be told apart from anything else
+						particular to that year, such as Trump’s campaign.
 					</p>
 					<p class="settle">
 						<b>How to test it:</b> the same analysis for later elections and for other countries.
 					</p>
 				</li>
 				<li>
-					<h3>An assumption no one can test</h3>
+					<h3>An assumption that can be probed, not proven</h3>
 					<p>
 						The design needs 2011 factory jobs to affect the vote only through later layoffs. If
 						factory towns were already drifting away from the Democrats, the estimate would
 						overstate the effect.
 					</p>
 					<p class="settle">
-						<b>How to test it:</b> checking that predicted 2012–15 layoffs do not “predict” vote changes
-						before 2012.
+						<b>How to probe it:</b> checking that predicted 2012–15 layoffs do not “predict” vote changes
+						before 2012. Passing this check makes the assumption more plausible; it cannot prove it.
 					</p>
 				</li>
 				<li>
@@ -748,8 +770,8 @@
 							is a linear approximation from 2SLS; the top tenth contains extreme values (up to about
 							94 layoffs per 100 workers), far from where most counties are, so extrapolating is risky.
 							(3) 2SLS weights counties by how strongly their layoffs respond to the instrument; it is
-							not the effect for every county. (4) The causal reading still rests on the untestable exclusion
-							restriction (question 2).
+							not the effect for every county. (4) The causal reading still rests on the exclusion restriction,
+							which the data cannot confirm (question 2).
 						</p>
 					{/snippet}
 				</Part>
@@ -840,7 +862,7 @@
 								},
 								{
 									label: 'Both: a weak instrument and a violation of the exclusion restriction',
-									why: 'Only the first half. With one instrument per layoff variable, the exclusion restriction cannot be tested at all.'
+									why: 'Only the first half. No first-stage statistic speaks to the exclusion restriction, and with one instrument per layoff variable there is no over-identification test either. Indirect checks (section 10) can only make it more plausible.'
 								}
 							]}
 						/>
@@ -850,7 +872,10 @@
 							It rules out a weak instrument: predicted layoffs strongly track actual layoffs, so
 							weak-instrument bias and unreliable inference are not a concern (relevance holds). It
 							says nothing about exogeneity. A strong but invalid instrument still gives a biased
-							estimate, and the bias in (b) does not shrink as the first stage gets stronger.
+							estimate: a stronger first stage makes the bias in (b), Cov(<i>Z</i>, ε) / Cov(<i>
+								Z
+							</i>,
+							<i>L</i>), smaller, but it never removes it, and more data do not help.
 						</p>
 					{/snippet}
 				</Part>
@@ -931,9 +956,10 @@
 							Respondents in one county share the same layoffs and county-level shocks, so their
 							errors are correlated. Ignoring that treats them as independent pieces of information
 							and understates the uncertainty. With the printed error, z ≈ <N k="t3c3_z_printed" /> and
-							p ≈ <N k="t3c3_p_printed" />: significant at 5%. With the clustered error, z ≈ <N
-								k="t3c3_z_cluster"
-							/> and p ≈ <N k="t3c3_p_cluster" />: not significant at 5%, only at 10%.
+							p ≈ <N k="t3c3_p_printed" />: significant at 5%, although the paper itself prints only
+							one star. With the clustered error, z ≈ <N k="t3c3_z_cluster" /> and p ≈ <N
+								k="t3c3_p_cluster"
+							/>: not significant at 5%, only at 10%.
 						</p>
 					{/snippet}
 				</Part>
@@ -1018,20 +1044,30 @@
 				Our group re-implemented the authors’ Stata code in Python: <a href={LINKS.groupRepo}>
 					PS3 replication repository
 				</a>
-				(<a href={LINKS.groupCommit}>commit 2b601aa</a>). This website reads its numbers from that
-				notebook and from the paper; every number on the page is listed with its source in the
-				website repository’s <code>NUMBERS.md</code>, and every place where the paper and our
-				replication disagree is in <code>DISCREPANCIES.md</code>. The site shows only published
-				estimates, our model results and averages of county values; it contains no individual survey
-				responses.
+				(<a href={LINKS.groupCommit}>commit 2b601aa</a>). Our PS3 report discusses the paper’s
+				Tables 2–4 and our extension; the same notebook also replicates Tables 1 and 5–7, which this
+				site uses for the 2008 and 2012 elections and for the second survey in section 08. This
+				website reads its numbers from that notebook and from the paper; every number on the page is
+				listed with its source in the website repository’s <code>NUMBERS.md</code>, and every place
+				where the paper and our replication disagree is in <code>DISCREPANCIES.md</code>. Pointing
+				at a number shows where it comes from. The site shows only published estimates, our model
+				results and averages of county values; it contains no individual survey responses.
 			</p>
 
 			<h3>How to read the labels</h3>
 			<ul class="small labels">
-				<li><b>Descriptive data:</b> averages computed from the authors’ county file, no model.</li>
-				<li><b>Published estimates:</b> numbers printed in the paper.</li>
-				<li><b>Recalculated by us:</b> results from our group’s code or our own arithmetic.</li>
-				<li><b>Illustration:</b> made-up numbers or drawings that explain an idea.</li>
+				<li><SourceTag kind="published" /> numbers printed in Baccini and Weymouth (2021).</li>
+				<li>
+					<SourceTag kind="replication" /> results from our group’s PS3 replication: the report and its
+					notebook, which re-run the authors’ models in Python.
+				</li>
+				<li>
+					<SourceTag kind="added" /> worked out for this website on top of the PS3 work: averages from
+					the authors’ county file (sections 02 and 03), arithmetic on reported numbers (intervals, p-values,
+					percentages), our cell-by-cell comparison with the paper and the check of the printed survey
+					standard errors.
+				</li>
+				<li><SourceTag kind="illustration" /> made-up numbers or drawings that explain an idea.</li>
 			</ul>
 
 			<h3>Credits</h3>
@@ -1218,8 +1254,19 @@
 		color: var(--amber-deep);
 		margin: 1.1rem 0 0.35rem;
 	}
-	.brief__label:first-child {
+	.brief__label:first-child,
+	.brief__src + .brief__label {
 		margin-top: 0;
+	}
+	/* where each finding comes from: the paper, our PS3 replication or added for this website */
+	.brief__src {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-top: 0.5rem;
+	}
+	p.brief__src {
+		margin: 0 0 0.9rem;
 	}
 	.brief__q {
 		font-family: var(--f-serif);
@@ -1349,7 +1396,14 @@
 		margin-top: 0.6rem;
 	}
 	.labels {
-		padding-left: 1.1rem;
+		list-style: none;
+		padding-left: 0;
+	}
+	.labels li + li {
+		margin-top: 0.55rem;
+	}
+	.labels :global(.tag) {
+		margin-right: 0.35rem;
 	}
 	code {
 		font-size: 0.88em;

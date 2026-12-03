@@ -48,7 +48,7 @@
 		name="ex-model"
 		bind:value={model}
 		options={[
-			{ value: 'Baseline', label: 'One gap for the whole country (paper)' },
+			{ value: 'Baseline', label: 'One gap for the whole country (the paper’s model)' },
 			{ value: 'State x White', label: 'A separate gap in each state (our extension)' }
 		]}
 	/>

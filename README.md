@@ -106,6 +106,11 @@ Text never contains a typed-in result. Each number in the article is written as 
 `numbers[key]` in `site.json`; hovering it shows its source. `NUMBERS.md` lists every key, its value, source and
 where it is used, so a reader can trace any figure on the page back to the paper or to our notebook.
 
+Every figure, and every number's source text, carries one of four labels: **From the paper**, **Our replication
+(PS3)** (the group's report and notebook), **Added for this website** (averages from the authors' county file,
+our arithmetic on reported numbers, the cell-by-cell comparison) and **Illustration**. `src/lib/provenance.ts`
+maps each source wording in `site.json` to a label; a wording it does not know stops the build.
+
 ## Publishing on GitHub Pages
 
 The workflow in `.github/workflows/pages.yml` builds with `BASE_PATH=/<repository name>` and deploys the `build/`
