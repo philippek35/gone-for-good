@@ -385,7 +385,7 @@ test.describe('sound', () => {
 });
 
 test.describe('podcast', () => {
-	for (const width of [390, 1440] as const) {
+	for (const width of [320, 390, 1440] as const) {
 		const touch = width < 768;
 		test.describe(`${width}px`, () => {
 			test.use({ viewport: { width, height: touch ? 844 : 900 }, hasTouch: touch });
@@ -393,7 +393,7 @@ test.describe('podcast', () => {
 			test('listen, keys on the timeline, transcript and the docked player', async ({ page }) => {
 				await open(page);
 				const row = page.locator('.listen');
-				await expect(row.locator('.go')).toContainText(/Listen · \d:\d\d min/);
+				await expect(row.locator('.go')).toContainText(/Listen · \d+:\d\d min/);
 				await press(row.locator('.go'), touch);
 				await expect(row.getByRole('button', { name: 'Pause' })).toBeVisible();
 				const played = row.locator('.time').first();
@@ -412,6 +412,8 @@ test.describe('podcast', () => {
 				const sheet = page.getByRole('dialog', { name: 'Transcript' });
 				await expect(sheet).toBeVisible();
 				await expect(sheet.locator('.turn.now')).toHaveCount(1);
+				// all twelve chapters are recorded and can be played from here
+				await expect(sheet.getByRole('button', { name: /^Play chapter \d+ from/ })).toHaveCount(12);
 				await press(sheet.getByRole('button', { name: /^Play chapter 2 from/ }), touch);
 				await expect(sheet.locator('.ctl__ch')).toHaveText('The question');
 				await expect(sheet.locator('.ctl__t')).toHaveText(/^0:(4[89]|5\d) \//);
@@ -419,9 +421,30 @@ test.describe('podcast', () => {
 				await expect(sheet).toBeHidden();
 				await expect(row.getByRole('button', { name: 'Transcript' })).toBeFocused();
 
-				// a small player docks at the bottom once the Listen row has scrolled away
-				await page.locator('#where').scrollIntoViewIfNeeded();
+				// a section's Listen button plays the chapter about that section, and a small player
+				// docks at the bottom once the Listen row has scrolled away
+				const survey = page.locator('#survey .sec__listen');
+				await survey.scrollIntoViewIfNeeded();
+				await press(survey, touch);
+				await expect(survey).toContainText('Playing');
 				const dock = page.getByRole('region', { name: 'Audio companion' });
+				await expect(dock).toBeVisible();
+				await expect(dock).toContainText("The replication's main finding");
+
+				// the transcript, opened now, starts at the turn being heard (chapter 9 of 12)
+				await page.evaluate(() => window.scrollTo(0, 0));
+				await press(row.getByRole('button', { name: 'Transcript' }), touch);
+				await expect(sheet.locator('.ctl__ch')).toHaveText("The replication's main finding");
+				const lit = await sheet.locator('.turn.now').evaluate((n) => {
+					const b = n.closest('.body')!.getBoundingClientRect();
+					const r = n.getBoundingClientRect();
+					return r.top >= b.top && r.top < b.bottom;
+				});
+				expect(lit).toBe(true);
+				await page.keyboard.press('Escape');
+				await expect(sheet).toBeHidden();
+
+				await page.locator('#where').scrollIntoViewIfNeeded();
 				await expect(dock).toBeVisible();
 				await press(dock.getByRole('button', { name: 'Stop and close the player' }), touch);
 				await expect(dock).toBeHidden();

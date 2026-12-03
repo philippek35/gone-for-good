@@ -66,10 +66,16 @@ export function clock(s: number): string {
 	return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`;
 }
 
+/** Where the audio is, at most the file's measured length: browsers count the MP3 encoder's
+ * padding too, which would show 10:04 played of 10:03. */
+function at(a: HTMLAudioElement): number {
+	return Math.min(a.currentTime, duration);
+}
+
 function loop() {
 	frame = 0;
 	if (!el) return;
-	player.t = el.currentTime;
+	player.t = at(el);
 	if (!el.paused) frame = requestAnimationFrame(loop);
 }
 
@@ -95,15 +101,15 @@ function audio(): HTMLAudioElement | null {
 	el.addEventListener('pause', () => {
 		player.playing = false;
 		sound.hush = false;
-		player.t = el!.currentTime;
+		player.t = at(el!);
 	});
 	el.addEventListener('waiting', () => (player.waiting = true));
 	el.addEventListener('playing', () => (player.waiting = false));
 	el.addEventListener('canplay', () => (player.waiting = false));
-	el.addEventListener('seeked', () => (player.t = el!.currentTime));
+	el.addEventListener('seeked', () => (player.t = at(el!)));
 	// a few times a second even when animation frames stop (tab in the background, screen off)
 	el.addEventListener('timeupdate', () => {
-		if (!frame) player.t = el!.currentTime;
+		if (!frame) player.t = at(el!);
 	});
 	el.addEventListener('ended', () => {
 		player.playing = false;

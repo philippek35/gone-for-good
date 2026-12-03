@@ -6,17 +6,24 @@ Inputs (read only, never changed)
 
 Outputs (rewritten on every run)
   static/podcast/companion.mp3    the recorded parts in order (part 1, 2, ... up to the first one
-                                  missing): the analyst's turns brought to the host's level, the
-                                  whole at -16 LUFS, mono MP3
+                                  missing): in each part, both voices brought to the same
+                                  level; the whole raised by one gain to -18 LUFS, with a
+                                  look-ahead limiter taking off the short peaks above -2 dBFS
+                                  (no slow gain riding, so the voices stay level); mono MP3
   src/lib/data/podcast.json       chapters and turns with their start times, the audio's length and
                                   a small waveform; chapters not recorded yet have no times
 
 How the turn times are found, so the transcript can follow the audio:
-  1. the pauses in each part are measured (frames well below the part's speech level);
-  2. a turn boundary is expected where the text before it would end at an even speaking rate; the
-     pauses that fit these expected points best, in order, become the boundaries;
-  3. each turn's pitch is measured: the host's voice is the higher one. The script stops if a turn's
-     pitch is on the wrong side, and prints every turn's start, length, speaking rate and pitch.
+  1. each part is cut into stretches of speech at every pause (frames well below the part's speech
+     level), and the pitch of each stretch is measured;
+  2. the two voices lie about an octave apart (host ~210 Hz, analyst ~110 Hz): their typical pitch
+     in the part is found by splitting the stretches into a higher and a lower group;
+  3. each turn gets a run of consecutive stretches, in order, chosen so that as little speech as
+     possible sits on the other voice's side of the pitch midpoint, each turn's length fits its
+     share of the text, and turns start after longer pauses where there is a choice;
+  4. each turn's pitch is measured again: the host's voice is the higher one. The script stops if a
+     turn's pitch is on the wrong side, and prints every turn's start, length, speaking rate and
+     pitch.
 
 A part may only be used once its text is frozen in build_elevenlabs.py (FROZEN), so the audio and
 the transcript cannot drift apart.
@@ -38,6 +45,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -54,13 +62,19 @@ OUT_DATA = SITE / "src" / "lib" / "data" / "podcast.json"
 RATE = 44100
 HOP = 0.01  # seconds between analysis frames (each frame is two hops long)
 SILENT_DB = -32  # a frame this far below the part's speech level is a pause
-MIN_GAP = 0.18  # seconds: the shortest pause that can separate two turns
-SIGMA = 4.0  # seconds: how far a boundary may plausibly sit from its expected point
+SEG_GAP = 0.12  # seconds: a pause this long or longer ends a stretch of speech
+MIN_GAP = 0.18  # seconds: an ordinary pause between turns (the scale of the pause bonus)
+VOICES = (210.0, 112.0)  # Hz: first guesses of the host's and the analyst's typical pitch
+MISMATCH = 1.0  # cost per second of speech per tenth of an octave on the other voice's side
+FIT = 2.0  # cost of a turn's length against its share of the text: FIT * ln(actual / expected) ** 2
+PAUSE = 0.5  # bonus for a turn that starts after a longer pause: PAUSE * ln(pause / MIN_GAP)
 MARGIN = 0.3  # seconds of pause kept before and after each part
-TARGET = "I=-16:TP=-1.5:LRA=11"  # loudness of the joined file (a common podcast level)
+TARGET_I = -18.0  # LUFS: loudness of the joined file (podcast apps often use -16; reaching that
+# would take about twice as much limiting of the analyst's sharp peaks, see normalise)
+LIMIT = -2.0  # dBFS: ceiling of the peak limiter (true peaks land a little higher)
 BITRATE = "96k"
 BINS = 400  # waveform resolution
-MAX_GAIN = 9.0  # dB: a larger gap would suggest misplaced turn boundaries (part 1: 6.3 dB)
+MAX_GAP = 12.0  # dB: a larger gap between the voices within a part would suggest wrong turn times (seen: 6 to 9 dB)
 
 # The page section each chapter talks about (ids in src/routes/+page.svelte); None: no link.
 ANCHOR = {
@@ -116,33 +130,6 @@ def strip_tags(s: str) -> str:
     return re.sub(r"\[[^\]]+\]\s*", "", s)
 
 
-def place_boundaries(cands: list[tuple[float, float]], expected: list[float]) -> list[int]:
-    """Pick one pause per expected boundary, in order, by least cost (distance and pause length)."""
-    k, m = len(expected), len(cands)
-    if m < k:
-        raise SystemExit(f"only {m} pauses for {k} turn boundaries")
-    inf = math.inf
-    cost = [[((c[0] + c[1]) / 2 - e) ** 2 / SIGMA**2 - math.log((c[1] - c[0]) / MIN_GAP) for c in cands] for e in expected]
-    best = [[inf] * m for _ in range(k)]
-    back = [[-1] * m for _ in range(k)]
-    for j in range(m):
-        best[0][j] = cost[0][j]
-    for i in range(1, k):
-        run_min, run_arg = inf, -1
-        for j in range(m):
-            if j > 0 and best[i - 1][j - 1] < run_min:
-                run_min, run_arg = best[i - 1][j - 1], j - 1
-            if run_arg >= 0:
-                best[i][j] = cost[i][j] + run_min
-                back[i][j] = run_arg
-    j = min(range(m), key=lambda q: best[k - 1][q])
-    out = [j]
-    for i in range(k - 1, 0, -1):
-        j = back[i][j]
-        out.append(j)
-    return out[::-1]
-
-
 def pitch(x: np.ndarray, t0: float, t1: float, db: np.ndarray, floor: float) -> float:
     """Median pitch (Hz) of the loud frames between t0 and t1, by autocorrelation."""
     w = int(0.04 * RATE)
@@ -167,27 +154,127 @@ def pitch(x: np.ndarray, t0: float, t1: float, db: np.ndarray, floor: float) -> 
     return float(np.median(vals)) if len(vals) >= 5 else math.nan
 
 
+def segments(x: np.ndarray, db: np.ndarray, floor: float, s0: float, s1: float) -> list[tuple[float, float, float]]:
+    """The speech between s0 and s1, cut at every pause of SEG_GAP or more: (start, end, pitch)."""
+    gaps = [(a * HOP + HOP, b * HOP + HOP) for a, b in runs(db < floor)]
+    gaps = [g for g in gaps if g[1] - g[0] >= SEG_GAP and g[0] > s0 and g[1] < s1]
+    edges = [s0] + [t for g in gaps for t in g] + [s1]
+    return [(a, b, pitch(x, a, b, db, floor)) for a, b in zip(edges[::2], edges[1::2])]
+
+
+def voice_split(segs: list[tuple[float, float, float]]) -> tuple[float, float]:
+    """Typical pitch (Hz) of the higher and the lower voice: two groups of stretches, by log pitch,
+    each stretch counted by its length."""
+    pts = [(math.log2(f), b - a) for a, b, f in segs if not math.isnan(f)]
+    hi, lo = math.log2(VOICES[0]), math.log2(VOICES[1])
+    for _ in range(20):
+        mid = (hi + lo) / 2
+        up = [(p, w) for p, w in pts if p >= mid]
+        dn = [(p, w) for p, w in pts if p < mid]
+        if not up or not dn:
+            break
+        hi = sum(p * w for p, w in up) / sum(w for _, w in up)
+        lo = sum(p * w for p, w in dn) / sum(w for _, w in dn)
+    return 2**hi, 2**lo
+
+
+def align(segs: list[tuple[float, float, float]], whos: list[str], lengths: list[int], voices: tuple[float, float]) -> list[int]:
+    """Give each turn a run of consecutive stretches, in order, at least one each, by least cost:
+    speech on the other voice's side of the pitch midpoint, turn lengths off their share of the
+    text, less a bonus for longer pauses before a turn. Returns each turn's first stretch."""
+    n, k = len(segs), len(whos)
+    if n < k:
+        raise SystemExit(f"only {n} stretches of speech for {k} turns")
+    mid = (math.log2(voices[0]) + math.log2(voices[1])) / 2
+    per_char = (segs[-1][1] - segs[0][0]) / sum(lengths)
+    wrong = {}  # running total of each voice's wrong-side cost over the stretches
+    for who, sign in (("HOST", 1), ("ANALYST", -1)):
+        run = [0.0]
+        for a, b, f in segs:
+            off = 0.0 if math.isnan(f) else max(0.0, sign * (mid - math.log2(f)))
+            run.append(run[-1] + MISMATCH * (b - a) * off / 0.1)
+        wrong[who] = run
+    inf = math.inf
+    best = [[inf] * (n + 1) for _ in range(k + 1)]  # best[t][j]: turns 1..t on stretches 0..j-1
+    back = [[0] * (n + 1) for _ in range(k + 1)]
+    best[0][0] = 0.0
+    for t in range(1, k + 1):
+        who, expect = whos[t - 1], max(0.5, lengths[t - 1] * per_char)
+        for j in range(t, n - (k - t) + 1):
+            for i in range(t - 1, j):  # turn t on stretches i..j-1
+                if best[t - 1][i] == inf:
+                    continue
+                c = best[t - 1][i] + wrong[who][j] - wrong[who][i] + FIT * math.log((segs[j - 1][1] - segs[i][0]) / expect) ** 2
+                if i > 0:
+                    c -= PAUSE * math.log((segs[i][0] - segs[i - 1][1]) / MIN_GAP)
+                if c < best[t][j]:
+                    best[t][j], back[t][j] = c, i
+    firsts, j = [], n
+    for t in range(k, 0, -1):
+        j = back[t][j]
+        firsts.append(j)
+    return firsts[::-1]
+
+
+def turn_times(x: np.ndarray, ts: list[dict]) -> dict:
+    """Where each turn of a part starts and ends in the part's audio x (seconds), and the part's
+    speech span, frames, pause level and voices."""
+    db = frame_db(x)
+    floor = float(np.percentile(db, 95)) + SILENT_DB
+    loud = np.flatnonzero(db >= floor)
+    s0, s1 = loud[0] * HOP, (loud[-1] + 2) * HOP
+    segs = segments(x, db, floor, s0, s1)
+    voices = voice_split(segs)
+    firsts = align(segs, [t["who"] for t in ts], [len(strip_tags(t["voiced"])) for t in ts], voices)
+    starts = [segs[f][0] for f in firsts]
+    ends = [segs[f - 1][1] for f in firsts[1:]] + [s1]
+    return {"s0": s0, "s1": s1, "starts": starts, "ends": ends, "db": db, "floor": floor, "voices": voices}
+
+
+def ebur128(ff: str, x: np.ndarray, peak: bool = False) -> tuple[float, float]:
+    """Integrated loudness (LUFS) and, if asked, true peak (dBTP) of a mono signal (EBU R128)."""
+    af = "ebur128=framelog=quiet" + (":peak=true" if peak else "")
+    cmd = [ff, "-hide_banner", "-nostats", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-af", af, "-f", "null", "-"]
+    err = subprocess.run(cmd, input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stderr.decode("utf-8", "replace")
+    i = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", err)[-1])
+    tp = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", err)[-1]) if peak else math.nan
+    return i, tp
+
+
 def lufs(ff: str, x: np.ndarray) -> float:
-    """Integrated loudness (EBU R128) of a mono signal."""
-    cmd = [ff, "-hide_banner", "-nostats", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-af", "ebur128=framelog=quiet", "-f", "null", "-"]
-    p = subprocess.run(cmd, input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
-    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", p.stderr.decode("utf-8", "replace"))[-1])
+    return ebur128(ff, x)[0]
 
 
-def loudnorm(ff: str, y: np.ndarray, out: Path) -> None:
-    pcm = y.astype(np.float32).tobytes()
+def normalise(ff: str, y: np.ndarray, out: Path) -> tuple[float, float, float]:
+    """Raise y by one gain to TARGET_I and let a look-ahead limiter take off the peaks above LIMIT.
+    ElevenLabs' analyst voice has short, sharp peaks about 26 dB above its loudness (the host's:
+    about 19 dB), so a plain gain would stop some 10 dB short of the target. The limiter touches
+    only those peaks (at -18 LUFS: about 5% of 10 ms frames, 1.3% by more than 3 dB; at -16 it
+    would be 9% and 3%) and, unlike a loudness normaliser's dynamic mode, does not ride the gain,
+    which would undo the levelling of the voices. Writes a mono MP3. Returns the MP3's loudness, its
+    true peak, and the share of 10 ms frames the limiter turned down by more than 1 dB."""
     src = ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
-    p = subprocess.run([ff, "-hide_banner", *src, "-af", f"loudnorm={TARGET}:print_format=json", "-f", "null", "-"], input=pcm, capture_output=True, check=True)
-    m = json.loads(re.findall(r"\{[^{}]+\}", p.stderr.decode("utf-8", "replace"))[-1])
-    f = (
-        f"loudnorm={TARGET}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
-        f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
-    )
+    af = f"alimiter=limit={10 ** (LIMIT / 20):.4f}:attack=5:release=50:level=false:latency=true"
+    gain = TARGET_I - ebur128(ff, y)[0]
+    for _ in range(2):  # the limiter lowers the loudness a little: raise the gain by that, once
+        raised = (y * 10 ** (gain / 20)).astype(np.float32)
+        lim = np.frombuffer(subprocess.run([ff, "-v", "error", *src, "-af", af, "-f", "f32le", "-"], input=raised.tobytes(), capture_output=True, check=True).stdout, np.float32)
+        if len(lim) != len(raised):
+            raise SystemExit(f"limiter changed the length: {len(raised)} -> {len(lim)} samples")
+        gain += TARGET_I - ebur128(ff, lim)[0]
+    hop = int(HOP * RATE)
+    n = len(lim) // hop
+    pre = np.abs(raised[: n * hop]).reshape(n, hop).max(axis=1)
+    post = np.abs(lim[: n * hop]).reshape(n, hop).max(axis=1)
+    limited = float(np.mean(post < pre * 10 ** (-1 / 20)))
     out.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([ff, "-v", "error", "-y", *src, "-af", f, "-ar", str(RATE), "-ac", "1", "-c:a", "libmp3lame", "-b:a", BITRATE, str(out)], input=pcm, check=True)
+    subprocess.run([ff, "-v", "error", "-y", *src, "-c:a", "libmp3lame", "-b:a", BITRATE, str(out)], input=lim.tobytes(), check=True)
+    i, tp = ebur128(ff, decode(ff, out), peak=True)
+    return i, tp, limited
 
 
 def main() -> None:
+    started = time.time()
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", type=Path, default=RAW)
     ap.add_argument("--ffmpeg")
@@ -225,29 +312,20 @@ def main() -> None:
         print(f"{'turn':>4} {'part':>4} {'who':<7} {'start':>7} {'secs':>6} {'chars/s':>7} {'pitch':>6}")
         for i in recorded:
             x = decode(ff, args.raw / f"part-{i:02d}.mp3")
-            db = frame_db(x)
-            ref = float(np.percentile(db, 95))
-            silent = db < ref + SILENT_DB
-            loud = np.flatnonzero(~silent)
-            s0, s1 = loud[0] * HOP, (loud[-1] + 2) * HOP  # speech span of the part
-            cands = [(a * HOP + HOP, b * HOP + HOP) for a, b in runs(silent)]
-            cands = [c for c in cands if c[1] - c[0] >= MIN_GAP and c[0] > s0 and c[1] < s1]
             ts = plan[i - 1]
-            chars = np.cumsum([len(strip_tags(t["voiced"])) for t in ts])
-            expected = [s0 + (s1 - s0) * c / chars[-1] for c in chars[:-1]]
-            chosen = [cands[j] for j in place_boundaries(cands, expected)]
-            starts = [s0] + [c[1] for c in chosen]
-            ends = [c[0] for c in chosen] + [s1]
+            tt = turn_times(x, ts)
+            s0, s1, starts, ends, db, floor = tt["s0"], tt["s1"], tt["starts"], tt["ends"], tt["db"], tt["floor"]
             # cut the part to its speech with a margin; times below are in the joined file
             a, b = max(0.0, s0 - MARGIN), min(len(x) / RATE, s1 + MARGIN)
             piece = x[int(a * RATE) : int(b * RATE)]
             for t, st, en in zip(ts, starts, ends):
                 t["start"] = round(offset + st - a - (0.12 if st > s0 else st - a), 2)
-                t["f0"] = pitch(x, st, en, db, ref + SILENT_DB)
+                t["f0"] = pitch(x, st, en, db, floor)
                 t["secs"] = en - st
-                spans.append((offset + st - a, offset + en - a, t["who"]))
+                spans.append((offset + st - a, offset + en - a, t["who"], i))
             pieces.append(piece)
             offset += len(piece) / RATE
+            print(f"part {i}: voices at {tt['voices'][0]:.0f} and {tt['voices'][1]:.0f} Hz")
             for n, t in enumerate(ts, 1):
                 rate = len(strip_tags(t["voiced"])) / t["secs"]
                 print(f"{n:>4} {i:>4} {t['who'].title():<7} {t['start']:>7.2f} {t['secs']:>6.1f} {rate:>7.1f} {t['f0']:>6.0f}")
@@ -265,28 +343,41 @@ def main() -> None:
         if odd:
             print(f"check by ear: turns {odd} are much faster or slower than the rest")
 
-        # level the voices: the analyst's turns to the host's loudness (EBU R128, as heard)
-        def level(who: str) -> float:
-            return lufs(ff, np.concatenate([y[int(s * RATE) : int(e * RATE)] for s, e, w in spans if w == who]))
+        # level the voices (EBU R128 loudness, as heard): ElevenLabs makes the analyst quieter than
+        # the host, by a different amount in each part. In every part, the host's turns and the
+        # analyst's turns are each brought to one level, midway between the two voices' overall
+        # levels (the whole file is normalised afterwards, so only the balance matters).
+        def level(sel: list[tuple[float, float, str, int]]) -> float:
+            return lufs(ff, np.concatenate([y[int(s * RATE) : int(e * RATE)] for s, e, *_ in sel]))
 
-        host_lufs = level("HOST")
-        ana_lufs = level("ANALYST") if any(w == "ANALYST" for *_, w in spans) else host_lufs
-        print(f"loudness while speaking: host {host_lufs:.1f} LUFS, analyst {ana_lufs:.1f} LUFS")
-        gain = host_lufs - ana_lufs
-        if abs(gain) > MAX_GAIN:
-            raise SystemExit(f"voices differ by {gain:.1f} dB; refusing to level by more than {MAX_GAIN} dB")
+        overall = {w: level([sp for sp in spans if sp[2] == w]) for w in ("HOST", "ANALYST") if any(sp[2] == w for sp in spans)}
+        target = sum(overall.values()) / len(overall)
+        gains: dict[tuple[int, str], float] = {}
+        print(f"loudness while speaking (LUFS): host {overall.get('HOST', math.nan):.1f}, analyst {overall.get('ANALYST', math.nan):.1f}; each part's voices brought to {target:.1f}")
+        for i in recorded:
+            part_lu = {}
+            for who in ("HOST", "ANALYST"):
+                sel = [sp for sp in spans if sp[3] == i and sp[2] == who]
+                if sel:
+                    part_lu[who] = level(sel)
+                    gains[(i, who)] = target - part_lu[who]
+            gap = part_lu.get("HOST", math.nan) - part_lu.get("ANALYST", math.nan)
+            if abs(gap) > MAX_GAP:
+                raise SystemExit(f"part {i}: the voices differ by {gap:.1f} dB; more than {MAX_GAP} dB suggests wrong turn times")
+            print(f"  part {i}: " + ", ".join(f"{w.lower()} {lu:.1f} ({target - lu:+.1f} dB)" for w, lu in part_lu.items()) + f"; gap {gap:.1f} dB")
         g = np.ones(len(y), np.float32)
         ramp = int(0.01 * RATE)
-        for s, e, w in spans:
-            if w == "ANALYST":
-                a, b = int(s * RATE), int(e * RATE)
-                g[a:b] = 10 ** (gain / 20)
-                g[a : a + ramp] = np.linspace(1, 10 ** (gain / 20), ramp)[: len(g[a : a + ramp])]
-                g[max(a, b - ramp) : b] = np.linspace(10 ** (gain / 20), 1, ramp)[: len(g[max(a, b - ramp) : b])]
+        for s, e, who, i in spans:
+            k = 10 ** (gains[(i, who)] / 20)
+            a, b = int(s * RATE), int(e * RATE)
+            g[a:b] = k
+            g[a : a + ramp] = np.linspace(1, k, ramp)[: len(g[a : a + ramp])]
+            g[max(a, b - ramp) : b] = np.linspace(k, 1, ramp)[: len(g[max(a, b - ramp) : b])]
         y = y * g
-        print(f"analyst raised by {gain:+.1f} dB to the host's level")
 
-        loudnorm(ff, y, OUT_AUDIO)
+        print(f"({time.time() - started:.0f} s) levelled; normalising")
+        out_i, out_tp, limited = normalise(ff, y, OUT_AUDIO)
+        print(f"whole file: {out_i:.1f} LUFS, true peak {out_tp:.1f} dBTP; limiter active (> 1 dB) in {100 * limited:.1f}% of 10 ms frames")
         n = len(y) // BINS
         rms = np.sqrt(np.mean(y[: n * BINS].reshape(BINS, n) ** 2, axis=1))
         peaks = [int(v) for v in np.clip(np.round(100 * rms / np.percentile(rms, 98)), 0, 100)]

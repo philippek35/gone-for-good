@@ -107,6 +107,12 @@ DELIVERY: list[tuple[str, str, str]] = [
 # differ. sha256 of the part file as it was generated.
 FROZEN = {
     "part-01.txt": "82953ce627d7bdba63585fc53b67a328e5ee7c57dc709df6495f8f43b2395981",  # voiced 3 Dec 2026
+    "part-02.txt": "ce59f2ee1e47eb033d701897bf2647ba2a78741d3c72e432d4b548bdce794af1",  # voiced 3 Dec 2026
+    "part-03.txt": "60ed915bd54f664e6fe1859cc6921f6a2e62c55758b2e122398cee47043833bf",  # voiced 3 Dec 2026
+    "part-04.txt": "6fc80db6de2e8ccd973ab0ba273f6991e87c66a36444437f36e1fc3b0f65c4d3",  # voiced 3 Dec 2026
+    "part-05.txt": "7ad7161a8f2e0375cad1a0d50ed18cfa2336044c23e88169e44f51eb0b113901",  # voiced 3 Dec 2026
+    "part-06.txt": "4d172044aaff2ef41b94309b51a8b58a0ef326e6859ea56ab61acf7836e37aad",  # voiced 3 Dec 2026
+    "part-07.txt": "c9c4ce033c3a979c324e47d79d8c0c86f1c48c184c4dd7ecbf3aa11e88fff482",  # voiced 3 Dec 2026
 }
 
 SPEAKER = {"HOST": "Speaker 1", "ANALYST": "Speaker 2"}

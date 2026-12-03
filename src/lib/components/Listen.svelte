@@ -1,8 +1,8 @@
 <!--
-  The audio companion under the standfirst, kept small: a round play button with "Listen · 1:41
+  The audio companion under the standfirst, kept small: a round play button with "Listen · 10:03
   min". Once started, the label gives way to a thin timeline (drag it with finger or cursor, or use
   the arrow keys) with the time played and the time left. "Transcript" opens the full text in a
-  sheet (Transcript.svelte). Data and audio come from podcast/build_audio.py.
+  sheet (Transcript.svelte); on phones under 420 px it shows as an icon while playing, so the row fits. Data and audio come from podcast/build_audio.py.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -183,7 +183,11 @@
 		aria-expanded={player.open}
 		onclick={() => (player.open = true)}
 	>
-		Transcript
+		<!-- on narrow screens, while the timeline shows, the button keeps only its icon -->
+		<svg class="txbtn__i" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M3 4h10M3 8h10M3 12h6" />
+		</svg>
+		<span class="txbtn__l">Transcript</span>
 	</button>
 </div>
 {#if pod.test}
@@ -390,6 +394,15 @@
 	.txbtn:active {
 		transform: scale(0.96);
 	}
+	.txbtn__i {
+		display: none;
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+	}
 	@media (hover: hover) and (pointer: fine) {
 		.txbtn:hover {
 			border-color: var(--ink);
@@ -401,6 +414,28 @@
 		}
 		.parts {
 			display: none;
+		}
+		.track {
+			min-width: 4.5rem;
+		}
+		.live .txbtn {
+			display: grid;
+			place-items: center;
+			width: 2.5rem;
+			height: 2.5rem;
+			padding: 0;
+			border-radius: 50%;
+		}
+		.live .txbtn__i {
+			display: block;
+		}
+		.live .txbtn__l {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 	}
 	.test {

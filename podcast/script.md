@@ -8,6 +8,10 @@ measured, the analyst was 6.3 LU quieter than the host, and `build_audio.py` eve
 Shortened on 3 Dec (evening) so parts 2–7 fit the free credits left this month (8,066 characters to voice,
 8,277 credits left). Sections 1–2 (part 1, already voiced) are unchanged; the build script refuses any
 change to them. What was cut is listed in `factcheck.md`.
+All of it voiced on 3 Dec (late evening): parts 2–7, two takes each (Eleven v4, same voices, text checked
+character for character against `elevenlabs/part-NN.txt` before each generation); take 1 of each kept as
+`audio/raw/part-NN.mp3`, the second takes are in the ElevenLabs history only. Credits left: 1,934 of 10,000.
+Joined by `build_audio.py`: 10:03, both voices level within each part, the whole at -18 LUFS.
 Format: a host and an analyst, about 10 minutes (about 1,540 spoken words). Both voices are AI-generated; the
 episode says so in its first minute. Every number is in `src/lib/data/site.json` and on the
 website; every claim about the paper was checked against its text (see `factcheck.md`, claim

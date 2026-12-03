@@ -87,9 +87,18 @@ The audio companion (under the standfirst; transcript in a sheet) is made from `
 2. Voice each part in ElevenLabs (Text to Dialogue, Eleven v4) and save it unchanged as
    `podcast/audio/raw/part-NN.mp3`.
 3. `python podcast/build_audio.py` (needs numpy and ffmpeg; `pip install imageio-ffmpeg` provides one) joins the
-   recorded parts into `static/podcast/companion.mp3`, brings the analyst's voice to the host's loudness, sets the
-   whole to -16 LUFS and writes `src/lib/data/podcast.json`: chapters, turns with their start times (found from the
-   pauses and checked by each voice's pitch) and the audio's length. Chapters not yet recorded show as such.
+   recorded parts into `static/podcast/companion.mp3` and writes `src/lib/data/podcast.json`: chapters, turns with
+   their start times and the audio's length. Chapters not yet recorded show as such.
+   - Turn times: each part is cut into stretches of speech at its pauses; each stretch's pitch says which voice it
+     is (host about 210 Hz, analyst about 110 Hz); the stretches are then matched to the script's turns in order,
+     each turn's length fitting its share of the text. The script stops if a turn's pitch is on the wrong side and
+     prints "check by ear" for a turn spoken much faster or slower than the rest.
+   - Loudness: in each part both voices are brought to the midpoint of the two voices' overall loudness (the
+     script stops if they were more than 12 dB apart in a part, which would suggest wrong turn times). One gain then
+     brings the whole file to -18 LUFS, with a look-ahead limiter taking off the short peaks above -2 dBFS; there
+     is no slow gain riding, so the voices stay level. -18 rather than the -16 LUFS many podcast apps use because the
+     analyst's voice has sharp peaks for its loudness: at -16 the limiter would act on about 9% of 10 ms frames
+     instead of 5%.
 
 ## How numbers reach the page
 

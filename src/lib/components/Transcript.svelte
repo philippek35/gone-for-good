@@ -62,17 +62,26 @@
 		setRate(RATES[(RATES.indexOf(player.rate) + 1) % RATES.length]);
 	}
 
-	// follow the voice while the reader follows: if they scrolled the text away, it stays put
+	// open at the turn being heard, then follow the voice while the reader follows: if they
+	// scrolled the text away, it stays put
 	let prevTurn = -1;
+	let shown = false;
 	$effect(() => {
 		const i = cur;
 		const open = player.open;
 		untrack(() => {
 			if (!scroller || !open) {
 				prevTurn = i;
+				shown = false;
 				return;
 			}
 			const now = scroller.querySelector<HTMLElement>(`[data-i="${i}"]`);
+			if (!shown) {
+				shown = true;
+				prevTurn = i;
+				if (now && player.started) scroller.scrollTop = now.offsetTop - 48;
+				return;
+			}
 			const before = scroller.querySelector<HTMLElement>(`[data-i="${prevTurn}"]`);
 			if (now && i !== prevTurn && player.playing && (!before || visible(before))) {
 				scroller.scrollTo({
@@ -362,6 +371,8 @@
 		fill: currentColor;
 	}
 	.ctl__t {
+		flex: none;
+		white-space: nowrap;
 		color: var(--ink-2);
 	}
 	.ctl__ch {
