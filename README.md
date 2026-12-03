@@ -1,4 +1,4 @@
-# Gone for Good, re-checked
+# Gone for Good: a replication
 
 A one-page website that presents our replication of
 

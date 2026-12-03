@@ -319,6 +319,12 @@ def main():
         "sources": {"paper": PAPER, "group_repo": GROUP_REPO, "group_commit": COMMIT},
         "county": county_specs, "survey": survey, "extension": ext_rows,
         "deciles": deciles, "national2016": nat, "numbers": registry,
+        # every printed table cell next to our replication's value (lead graphic)
+        "comparison": [
+            {"t": r["table"], "col": r["column"], "row": r["row"], "pub": r["published"],
+             "grp": r["group"], "same": r["status"] == "match", "detail": r["detail"]}
+            for r in cmp
+        ],
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "site.json").write_text(json.dumps(site, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -369,6 +375,7 @@ def write_numbers_md(registry, site):
         "| Intervals in the county chart | estimate ± 1.96 × SE | our arithmetic on published values | verified (arithmetic) |",
         "| Survey table | `site.json` survey (Table 3) | published + group notebook cell 9 | coefficients verified; SEs differ (D1), both shown |",
         "| Extension chart | `site.json` extension | group notebook cell 18 + local re-estimate | verified (identical to 4 dp) |",
+        "| Lead graphic (every table number) | `site.json` comparison | `pipeline/comparison.csv`: printed cells vs group notebook | verified (same file as `cmp_match`) |",
         "| Imaginary county | made-up numbers | illustration | n/a |",
     ]
     (ROOT / "NUMBERS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

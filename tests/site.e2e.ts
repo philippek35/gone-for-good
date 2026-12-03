@@ -202,8 +202,114 @@ for (const width of WIDTHS) {
 				.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
 			await expect(page.locator('.bs .panel.split')).toBeVisible();
 		});
+
+		test('lead graphic: pointer, touch and keyboard', async ({ page }) => {
+			await open(page);
+			const field = page.locator('.sc__field');
+			const read = page.locator('.sc__read');
+			await field.scrollIntoViewIfNeeded();
+			const box = (await field.boundingBox())!;
+			// The first square sits in the top-left corner.
+			if (touch) await page.touchscreen.tap(box.x + 5, box.y + 5);
+			else {
+				await page.mouse.click(box.x + 5, box.y + 5);
+				await page.mouse.move(0, 0);
+			}
+			await expect(read).toContainText('Table 1');
+			await expect(read).toContainText('Paper');
+			// Keyboard: End jumps to the last number; Escape lets go.
+			await field.focus();
+			await page.keyboard.press('End');
+			await expect(read).toContainText('Table 7');
+			await page.keyboard.press('Escape');
+			await expect(read).toContainText('come out the same');
+		});
+
+		test('numbers in the text light up their figure', async ({ page }) => {
+			await open(page);
+			// Move Table 2 away from the model the text quotes, then tap the number.
+			await press(option(page, '#counties', '2008'), touch);
+			const num = page.locator('#counties .n--link[data-k="t2c4_nonwhite_b"]');
+			await press(num, touch);
+			await expect(num).toHaveClass(/pinned/);
+			await expect(page.locator('input[name="ct-election"]:checked')).toHaveValue('2016');
+			await expect(page.locator('#counties tr.hot')).toContainText('Non-white');
+			await page.keyboard.press('Escape');
+			await expect(num).not.toHaveClass(/pinned/);
+			// Table 3: a tapped p-value switches to the standard errors it comes from.
+			await press(page.locator('#survey .n--link[data-k="t3c3_p_cluster"]'), touch);
+			await expect(page.locator('input[name="sv-se"]:checked')).toHaveValue('cluster');
+		});
+
+		test('exam questions: checks, progress and starting again', async ({ page }) => {
+			await open(page);
+			await page.evaluate(() => localStorage.clear());
+			await open(page);
+			const progress = page.locator('.qp__text');
+			await expect(progress).toContainText('0 of 9');
+
+			// 1b: a numeric check. Wrong sign first, then the right interval with a comma decimal.
+			const nc = page.locator('#test .nc').first();
+			const [lo, hi] = [nc.locator('input').nth(0), nc.locator('input').nth(1)];
+			await lo.fill('0.299');
+			await hi.fill('0.169');
+			await press(nc.getByRole('button', { name: 'Check' }), touch);
+			await expect(nc.locator('.nc__fb')).toContainText('Check the sign');
+			await lo.fill('−0,299');
+			await hi.fill('-0.169');
+			await hi.press('Enter');
+			await expect(nc.locator('.nc__fb')).toContainText('Right.');
+
+			// 2b: a choice. Wrong, then right.
+			const cc = page.locator('#test .cc').first();
+			await press(cc.locator('label').first(), touch);
+			await expect(cc.locator('.cc__fb')).toContainText('Not quite.');
+			await press(cc.locator('label').nth(1), touch);
+			await expect(cc.locator('.cc__fb')).toContainText('Right.');
+
+			// 1a: a self-marked part.
+			await press(page.getByRole('button', { name: /^Part a:?\s*Done$/ }).first(), touch);
+			await expect(progress).toContainText('3 of 9');
+
+			// Kept in this browser, and cleared by Start again.
+			await open(page);
+			await expect(progress).toContainText('3 of 9');
+			await press(page.getByRole('button', { name: 'Start again' }), touch);
+			await expect(progress).toContainText('0 of 9');
+			await expect(page.locator('#test .nc input').first()).toHaveValue('');
+		});
 	});
 }
+
+test.describe('gestures by mouse', () => {
+	test.use({ viewport: { width: 1440, height: 900 } });
+
+	async function drag(page: Page, from: Locator, to: Locator) {
+		await from.scrollIntoViewIfNeeded();
+		const a = (await from.boundingBox())!;
+		const b = (await to.boundingBox())!;
+		await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+		await page.mouse.down();
+		await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 10 });
+		await page.mouse.up();
+	}
+
+	test('dragging across the map and along a switch', async ({ page }) => {
+		await open(page);
+		// Map: sweep from Washington to Minnesota; the last state passed over is chosen,
+		// and the compare drawer (opened by a plain click) stays shut.
+		await drag(page, page.locator('[data-state="WA"]'), page.locator('[data-state="MN"]'));
+		await expect(page.locator('[data-state="MN"]')).toHaveAttribute('aria-pressed', 'true');
+		await expect(page.locator('.tm details').first()).not.toHaveAttribute('open', '');
+		// Switch: slide the thumb from the first option to the last.
+		await drag(
+			page,
+			option(page, '#where', 'All layoffs'),
+			option(page, '#where', 'Change in Democratic share')
+		);
+		await expect(page.locator('input[name="tm-var"]:checked')).toHaveValue('dem_change');
+	});
+});
 
 test.describe('reduced motion', () => {
 	test.use({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });

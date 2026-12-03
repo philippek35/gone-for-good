@@ -10,61 +10,14 @@
 	import Segmented from './Segmented.svelte';
 	import { states, type StateRow } from '#lib/data.ts';
 	import { fmt, fmtInt } from '#lib/format.ts';
+	import { GRID, inkOn, isMoveKey, nextTile } from '#lib/grid.ts';
+	import { pick } from '#lib/pick.svelte.ts';
+	import { drawIn } from '#lib/drawin.ts';
+	import { tick } from '#lib/haptics.ts';
 
 	type Metric = 'layoffs_all' | 'layoffs_white' | 'layoffs_nonwhite' | 'dem_change';
 	type Year = '2008' | '2012' | '2016';
 
-	const GRID: Record<string, [number, number]> = {
-		ME: [10, 0],
-		WI: [5, 1],
-		VT: [9, 1],
-		NH: [10, 1],
-		WA: [0, 2],
-		ID: [1, 2],
-		MT: [2, 2],
-		ND: [3, 2],
-		MN: [4, 2],
-		IL: [5, 2],
-		MI: [6, 2],
-		NY: [8, 2],
-		MA: [9, 2],
-		OR: [0, 3],
-		NV: [1, 3],
-		WY: [2, 3],
-		SD: [3, 3],
-		IA: [4, 3],
-		IN: [5, 3],
-		OH: [6, 3],
-		PA: [7, 3],
-		NJ: [8, 3],
-		CT: [9, 3],
-		RI: [10, 3],
-		CA: [0, 4],
-		UT: [1, 4],
-		CO: [2, 4],
-		NE: [3, 4],
-		MO: [4, 4],
-		KY: [5, 4],
-		WV: [6, 4],
-		VA: [7, 4],
-		MD: [8, 4],
-		DE: [9, 4],
-		AZ: [1, 5],
-		NM: [2, 5],
-		KS: [3, 5],
-		AR: [4, 5],
-		TN: [5, 5],
-		NC: [6, 5],
-		SC: [7, 5],
-		DC: [8, 5],
-		OK: [3, 6],
-		LA: [4, 6],
-		MS: [5, 6],
-		AL: [6, 6],
-		GA: [7, 6],
-		TX: [3, 7],
-		FL: [8, 7]
-	};
 	const MEASURES: Record<Metric, string> = {
 		layoffs_all: 'Manufacturing layoffs',
 		layoffs_white: 'Manufacturing layoffs of white workers',
@@ -87,8 +40,12 @@
 
 	let metric = $state<Metric>('layoffs_all');
 	let year = $state<Year>('2016');
-	let selected = $state('MI');
 	let compareWith = $state(NATIONAL);
+	// The selected state is shared with the cover map.
+	const selected = $derived(pick.code);
+	$effect(() => {
+		if (compareWith === pick.code) compareWith = NATIONAL;
+	});
 	let width = $state(600);
 	let compareOpen = $state(false);
 	let tip = $state<{ x: number; y: number; s: StateRow } | null>(null);
@@ -150,11 +107,7 @@
 
 	function ink(fill: string) {
 		const c = rgb(fill);
-		const lin = [c.r, c.g, c.b].map((v) => {
-			const s = v / 255;
-			return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-		});
-		return lin[0] * 0.2126 + lin[1] * 0.7152 + lin[2] * 0.0722 > 0.179 ? '#070b0e' : '#fff';
+		return inkOn(c.r, c.g, c.b);
 	}
 	const valueText = (v: number | null | undefined, d = 1) =>
 		Number.isFinite(v) ? fmt(v as number, d) : 'No data';
@@ -164,41 +117,57 @@
 		Number.isFinite(s[metric]) ? ink(scale(s[metric] as number)) : '#fff';
 
 	function choose(code: string) {
+		if (swept) {
+			// the click that ends a slide across the map: the slide already chose
+			swept = false;
+			return;
+		}
 		if (compareWith === code) compareWith = NATIONAL;
-		selected = code;
+		pick.code = code;
 		compareOpen = true;
 		tip = null;
 	}
 
+	// Slide a finger (or drag with the button held) across the map: each tile passed over
+	// becomes the selected state, with a light tick under the finger on phones.
+	let down = $state(false);
+	let swept = false;
+	let startCode: string | null = null;
+	function stateAt(e: PointerEvent) {
+		const el = document.elementFromPoint(e.clientX, e.clientY);
+		return (el?.closest('[data-state]') as SVGGElement | null)?.dataset.state ?? null;
+	}
+	function sweepStart(e: PointerEvent) {
+		if (e.button !== 0) return;
+		down = true;
+		swept = false;
+		startCode = stateAt(e);
+	}
+	function sweep(e: PointerEvent) {
+		if (!down) return;
+		const code = stateAt(e);
+		if (!code || code === pick.code) return;
+		// jitter inside the tile first pressed is still a click
+		if (!swept && code === startCode) return;
+		swept = true;
+		if (compareWith === code) compareWith = NATIONAL;
+		pick.code = code;
+		if (e.pointerType === 'touch') tick();
+	}
+	function sweepEnd() {
+		down = false;
+	}
+
+	const codes = catalog.map((c) => c.postal);
 	function navigate(event: KeyboardEvent, s: StateRow) {
 		if (event.key === 'Enter' || event.key === ' ') {
 			event.preventDefault();
 			choose(s.postal);
 			return;
 		}
-		const moves: Record<string, [number, number]> = {
-			ArrowLeft: [-1, 0],
-			ArrowRight: [1, 0],
-			ArrowUp: [0, -1],
-			ArrowDown: [0, 1]
-		};
-		if (!moves[event.key] && event.key !== 'Home' && event.key !== 'End') return;
+		if (!isMoveKey(event.key)) return;
 		event.preventDefault();
-		const [col, row] = GRID[s.postal];
-		let next: string | undefined;
-		if (moves[event.key]) {
-			const [dx, dy] = moves[event.key];
-			next = catalog
-				.map((c) => {
-					const a = GRID[c.postal][0] - col;
-					const b = GRID[c.postal][1] - row;
-					return { code: c.postal, ahead: dx * a + dy * b, across: Math.abs(dx * b - dy * a) };
-				})
-				.filter((c) => c.ahead > 0)
-				.sort((a, b) => a.across - b.across || a.ahead - b.ahead)[0]?.code;
-		} else {
-			next = (event.key === 'Home' ? catalog[0] : catalog[catalog.length - 1]).postal;
-		}
+		const next = nextTile(s.postal, event.key, codes);
 		if (next) svgEl?.querySelector<SVGGElement>(`[data-state="${next}"]`)?.focus();
 	}
 
@@ -273,6 +242,13 @@
 					viewBox="0 0 441 321"
 					role="group"
 					aria-label="State tiles. Arrow keys move between states. Enter or Space selects a state."
+					class:sweeping={down}
+					use:drawIn
+					onpointerdown={sweepStart}
+					onpointermove={sweep}
+					onpointerup={sweepEnd}
+					onpointercancel={sweepEnd}
+					onpointerleave={sweepEnd}
 				>
 					<defs>
 						<pattern id="tile-missing" patternUnits="userSpaceOnUse" width="7" height="7">
@@ -298,51 +274,54 @@
 								? ' ' + unit
 								: ''}, {fmtInt(s.n_valid[metric])} counties with data"
 							transform="translate({GRID[s.postal][0] * STEP + 2},{GRID[s.postal][1] * STEP + 2})"
+							style="--c:{GRID[s.postal][0] + GRID[s.postal][1] * 0.35}"
 							onclick={() => choose(s.postal)}
 							onkeydown={(e) => navigate(e, s)}
 							onpointerenter={(e) => showTip(e, s)}
 							onpointermove={(e) => showTip(e, s)}
 							onpointerleave={() => (tip = null)}
 						>
-							<rect class="tile-bg" width={BOX} height={BOX} rx="2" fill={fillOf(s)} />
-							<rect
-								class="tile-ring"
-								x="-0.6"
-								y="-0.6"
-								width={BOX + 1.2}
-								height={BOX + 1.2}
-								rx="2.5"
-							/>
-							<!-- One text element, so the visible text reads "AL 9.2" (matches the accessible name). -->
-							<text text-anchor="middle" fill={inkOf(s)}>
-								<tspan
-									class="tile__code"
-									x={BOX / 2}
-									y={small ? 23.5 : 17}
-									font-size={small ? 15 : 12.5}
-								>
-									{s.postal}
-								</tspan>{#if !small}{' '}<tspan
-										class="tile__val"
+							<g class="tile__in">
+								<rect class="tile-bg" width={BOX} height={BOX} rx="2" fill={fillOf(s)} />
+								<rect
+									class="tile-ring"
+									x="-0.6"
+									y="-0.6"
+									width={BOX + 1.2}
+									height={BOX + 1.2}
+									rx="2.5"
+								/>
+								<!-- One text element, so the visible text reads "AL 9.2" (matches the accessible name). -->
+								<text text-anchor="middle" fill={inkOf(s)}>
+									<tspan
+										class="tile__code"
 										x={BOX / 2}
-										y="29"
-										font-size="9.4"
+										y={small ? 23.5 : 17}
+										font-size={small ? 15 : 12.5}
 									>
-										{Number.isFinite(s[metric]) ? fmt(s[metric] as number, 1) : '—'}
-									</tspan>{/if}
-							</text>
+										{s.postal}
+									</tspan>{#if !small}{' '}<tspan
+											class="tile__val"
+											x={BOX / 2}
+											y="29"
+											font-size="9.4"
+										>
+											{Number.isFinite(s[metric]) ? fmt(s[metric] as number, 1) : '—'}
+										</tspan>{/if}
+								</text>
+							</g>
 						</g>
 					{/each}
-					{#each rows.filter((s) => s.postal === selected) as s (s.postal)}
-						<rect
-							class="sel-ring"
-							x={GRID[s.postal][0] * STEP + 1.4}
-							y={GRID[s.postal][1] * STEP + 1.4}
-							width={BOX + 1.2}
-							height={BOX + 1.2}
-							rx="2.5"
-						/>
-					{/each}
+					<!-- one frame that glides from tile to tile as the selection moves -->
+					<rect
+						class="sel-ring"
+						width={BOX + 1.2}
+						height={BOX + 1.2}
+						rx="2.5"
+						style="transform: translate({GRID[selected][0] * STEP + 1.4}px, {GRID[selected][1] *
+							STEP +
+							1.4}px)"
+					/>
 				</svg>
 				{#if tip}
 					<div class="tip" style="left:{tip.x}px; top:{tip.y}px" aria-hidden="true">
@@ -384,7 +363,10 @@
 							: metric === 'layoffs_nonwhite'
 								? ' of non-white workers'
 								: ''} over {period} for every 100 workers. Every county counts once, rural or big city.
-						Select another tile to read its number.
+						<span class="fine">Click a tile, or drag across the map, to read another state.</span>
+						<span class="coarse">
+							Tap a tile, or slide a finger across the map, to read another state.
+						</span>
 					{/if}
 				{/if}
 			</p>
@@ -419,7 +401,7 @@
 			<div class="compare__controls">
 				<label>
 					Selected state
-					<select bind:value={selected} onchange={() => choose(selected)}>
+					<select value={selected} onchange={(e) => choose(e.currentTarget.value)}>
 						{#each catalog as s (s.postal)}<option value={s.postal}>{s.name}</option>{/each}
 					</select>
 				</label>
@@ -560,9 +542,28 @@
 		overflow: visible;
 		font-family: var(--f-sans);
 	}
+	.tm__svg svg {
+		touch-action: pan-y;
+		-webkit-user-select: none;
+		user-select: none;
+	}
 	.tile {
 		cursor: pointer;
 		outline: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+	/* while sliding, the tiles do not press in; the frame does the talking */
+	.sweeping .tile:active .tile__in {
+		transform: none;
+	}
+	/* press feedback: the tile gives a little under the pointer */
+	.tile__in {
+		transform-box: fill-box;
+		transform-origin: center;
+		transition: transform var(--dur-press) var(--ease-out);
+	}
+	.tile:active .tile__in {
+		transform: scale(0.92);
 	}
 	.tile-bg {
 		stroke: var(--paper);
@@ -596,6 +597,23 @@
 		stroke: var(--ink);
 		stroke-width: 2.8px;
 		pointer-events: none;
+		transition: transform var(--dur-ui) var(--ease-out);
+	}
+	/* first view: the tiles settle in from west to east */
+	svg:global(.pre) .tile__in {
+		opacity: 0;
+		transform: translateY(8px) scale(0.86);
+	}
+	svg:global(.pre) .sel-ring {
+		opacity: 0;
+	}
+	svg:global(.drawing) .tile__in {
+		transition:
+			transform 560ms var(--ease-out) calc(var(--c) * 32ms),
+			opacity 360ms var(--ease-out) calc(var(--c) * 32ms);
+	}
+	svg:global(.drawing) .sel-ring {
+		transition: opacity 300ms var(--ease-out) 520ms;
 	}
 	.tip {
 		position: absolute;

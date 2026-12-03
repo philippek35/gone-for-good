@@ -241,3 +241,21 @@ button {
 		background: #fff;
 	}
 }
+
+/* Hints written twice: for a mouse or trackpad (.fine) and for a finger (.coarse). */
+.coarse {
+	display: none;
+}
+@media (pointer: coarse) {
+	.coarse {
+		display: inline;
+	}
+	.fine {
+		display: none;
+	}
+}
+
+::selection {
+	background: var(--amber-soft);
+	color: var(--ink);
+}

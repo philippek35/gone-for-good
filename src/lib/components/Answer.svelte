@@ -22,7 +22,8 @@
 		list-style: none;
 		font-size: 0.86rem;
 		font-weight: 650;
-		padding: 0.35rem 0.75rem 0.35rem 0.55rem;
+		min-height: 2.15rem;
+		padding: 0.3rem 0.8rem 0.3rem 0.6rem;
 		border: 1.5px solid var(--ink);
 		border-radius: 999px;
 		transition: transform var(--dur-press) var(--ease-out);

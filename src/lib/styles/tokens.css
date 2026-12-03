@@ -2,14 +2,14 @@
    Newsreader is added for long-form reading. */
 :root {
 	/* paper and ink */
-	--paper: #f4f5f3;
-	--paper-2: #eceeeb;
-	--ground: #e4e6e3;
+	--paper: #f6f4ef;
+	--paper-2: #edeae3;
+	--ground: #e5e1d8;
 	--ink: #16222b;
 	--ink-2: #3f4c56;
 	--ink-3: #5a6670;
-	--rule: #c3c8c5;
-	--rule-strong: #8f989d;
+	--rule: #cdc8be;
+	--rule-strong: #948d82;
 
 	/* meaning colours (marks); *-ink variants are for text and pass 4.5:1 on paper */
 	--amber: #f0b400;
@@ -23,6 +23,14 @@
 	--c-rep: #c23b2e;
 	--c-rep-ink: #a3291d;
 	--focus: #1f5fbf;
+
+	/* cards (exam questions, summary) */
+	--card: #fdfcf9;
+	--shadow-card: 0 1px 2px rgba(22, 34, 43, 0.06), 0 10px 30px -18px rgba(22, 34, 43, 0.35);
+	--ok: #1d7a45;
+	--ok-soft: #dcefe2;
+	--bad: #b3361f;
+	--bad-soft: #f8e1db;
 
 	/* type */
 	--f-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
@@ -44,6 +52,22 @@
 	/* motion (Emil Kowalski's curves) */
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	/* a small, quickly settled overshoot (about 3%) for things the reader moves by hand */
+	--ease-spring: linear(
+		0,
+		0.009,
+		0.035 2.1%,
+		0.141 4.4%,
+		0.723 15.5%,
+		0.938 21.6%,
+		1.017 26.9%,
+		1.035 30.6%,
+		1.032 35.7%,
+		1.008 48.4%,
+		0.999 60.4%,
+		1
+	);
+	--dur-spring: 480ms;
 	--dur-press: 160ms;
 	--dur-ui: 220ms;
 	--dur-state: 320ms;
@@ -55,5 +79,7 @@
 		--dur-ui: 120ms;
 		--dur-state: 120ms;
 		--dur-explain: 160ms;
+		--ease-spring: cubic-bezier(0.23, 1, 0.32, 1);
+		--dur-spring: 120ms;
 	}
 }

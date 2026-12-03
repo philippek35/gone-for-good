@@ -1387,5 +1387,4192 @@
    "status": "verified",
    "note": ""
   }
- }
+ },
+ "comparison": [
+  {
+   "t": "T1",
+   "col": "White",
+   "row": "Employed",
+   "pub": "9,887,194",
+   "grp": "9,887,194",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Black",
+   "row": "Employed",
+   "pub": "1,197,335",
+   "grp": "1,197,335",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Native American",
+   "row": "Employed",
+   "pub": "106,496",
+   "grp": "106,496",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Asian",
+   "row": "Employed",
+   "pub": "772,880",
+   "grp": "772,880",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Pacific Islander",
+   "row": "Employed",
+   "pub": "27,029",
+   "grp": "27,029",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Two or more race groups",
+   "row": "Employed",
+   "pub": "161,081",
+   "grp": "161,081",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Hispanic or Latino",
+   "row": "Employed",
+   "pub": "1,779,685",
+   "grp": "1,779,685",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "White",
+   "row": "Employed share",
+   "pub": "0.814",
+   "grp": "0.814",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Black",
+   "row": "Employed share",
+   "pub": "0.099",
+   "grp": "0.099",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Native American",
+   "row": "Employed share",
+   "pub": "0.009",
+   "grp": "0.009",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Asian",
+   "row": "Employed share",
+   "pub": "0.064",
+   "grp": "0.064",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Pacific Islander",
+   "row": "Employed share",
+   "pub": "0.002",
+   "grp": "0.002",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Two or more race groups",
+   "row": "Employed share",
+   "pub": "0.013",
+   "grp": "0.013",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Hispanic or Latino",
+   "row": "Employed share",
+   "pub": "0.146",
+   "grp": "0.146",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "White",
+   "row": "Job losses",
+   "pub": "253,064",
+   "grp": "253,064",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Black",
+   "row": "Job losses",
+   "pub": "43,544",
+   "grp": "43,544",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Native American",
+   "row": "Job losses",
+   "pub": "7,098",
+   "grp": "7,098",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Asian",
+   "row": "Job losses",
+   "pub": "24,842",
+   "grp": "24,842",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Pacific Islander",
+   "row": "Job losses",
+   "pub": "1,784",
+   "grp": "1,784",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Two or more race groups",
+   "row": "Job losses",
+   "pub": "10,173",
+   "grp": "10,173",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Hispanic or Latino",
+   "row": "Job losses",
+   "pub": "68,439",
+   "grp": "68,439",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "White",
+   "row": "Job losses share",
+   "pub": "0.743",
+   "grp": "0.743",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Black",
+   "row": "Job losses share",
+   "pub": "0.128",
+   "grp": "0.128",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Native American",
+   "row": "Job losses share",
+   "pub": "0.021",
+   "grp": "0.021",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Asian",
+   "row": "Job losses share",
+   "pub": "0.073",
+   "grp": "0.073",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Pacific Islander",
+   "row": "Job losses share",
+   "pub": "0.005",
+   "grp": "0.005",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Two or more race groups",
+   "row": "Job losses share",
+   "pub": "0.030",
+   "grp": "0.030",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T1",
+   "col": "Hispanic or Latino",
+   "row": "Job losses share",
+   "pub": "0.201",
+   "grp": "0.201",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "Observations",
+   "pub": "3,068",
+   "grp": "3,068",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "Observations",
+   "pub": "3,066",
+   "grp": "3,066",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "Observations",
+   "pub": "3,065",
+   "grp": "3,065",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "Observations",
+   "pub": "2,767",
+   "grp": "2,767",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "Observations",
+   "pub": "2,766",
+   "grp": "2,766",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "Observations",
+   "pub": "2,765",
+   "grp": "2,765",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "R-squared",
+   "pub": "0.500",
+   "grp": "0.500",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "R-squared",
+   "pub": "0.539",
+   "grp": "0.539",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "R-squared",
+   "pub": "0.539",
+   "grp": "0.539",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "R-squared",
+   "pub": "0.564",
+   "grp": "0.564",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "R-squared",
+   "pub": "0.589",
+   "grp": "0.589",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "R-squared",
+   "pub": "0.589",
+   "grp": "0.589",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "Underidentification test",
+   "pub": "323.11***",
+   "grp": "323.11***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "Underidentification test",
+   "pub": "318.80***",
+   "grp": "318.80***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "Underidentification test",
+   "pub": "294.13***",
+   "grp": "294.13***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "Underidentification test",
+   "pub": "267.80***",
+   "grp": "267.80***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "Underidentification test",
+   "pub": "237.76***",
+   "grp": "237.76***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "Underidentification test",
+   "pub": "239.53***",
+   "grp": "239.53***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "Weak identification test",
+   "pub": "535.22***",
+   "grp": "535.22",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "Weak identification test",
+   "pub": "526.16***",
+   "grp": "526.16",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "Weak identification test",
+   "pub": "468.62***",
+   "grp": "468.62",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "Weak identification test",
+   "pub": "234.47***",
+   "grp": "234.46",
+   "same": false,
+   "detail": "value 234.46 vs published 234.47*** (diff -0.01)"
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "Weak identification test",
+   "pub": "205.82***",
+   "grp": "205.82",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "Weak identification test",
+   "pub": "195.23***",
+   "grp": "195.23",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "White population share",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "White population share",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "Service layoffs",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "Service layoffs",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "Service layoffs",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "Service layoffs",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "Service layoffs",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "Service layoffs",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "State fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "State fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "State fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "State fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "State fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "State fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "White",
+   "pub": "0.18***",
+   "grp": "0.18***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "White",
+   "pub": "-0.32**",
+   "grp": "-0.32***",
+   "same": false,
+   "detail": "stars '***' vs published '**'"
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "White",
+   "pub": "-0.33**",
+   "grp": "-0.33***",
+   "same": false,
+   "detail": "stars '***' vs published '**'"
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "White",
+   "pub": "0.20***",
+   "grp": "0.20***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "White (SE)",
+   "pub": "(0.030)",
+   "grp": "(0.042)",
+   "same": false,
+   "detail": "value (0.042) vs published (0.030) (diff +0.012)"
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "White (SE)",
+   "pub": "(0.074)",
+   "grp": "(0.093)",
+   "same": false,
+   "detail": "value (0.093) vs published (0.074) (diff +0.019)"
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "White (SE)",
+   "pub": "(0.074)",
+   "grp": "(0.091)",
+   "same": false,
+   "detail": "value (0.091) vs published (0.074) (diff +0.017)"
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "White (SE)",
+   "pub": "(0.031)",
+   "grp": "(0.036)",
+   "same": false,
+   "detail": "value (0.036) vs published (0.031) (diff +0.005)"
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "-0.64***",
+   "grp": "-0.64***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "-0.67**",
+   "grp": "-0.67**",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "-0.51*",
+   "grp": "-0.51*",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "0.71**",
+   "grp": "0.71**",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(0.213)",
+   "grp": "(0.230)",
+   "same": false,
+   "detail": "value (0.230) vs published (0.213) (diff +0.017)"
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(0.244)",
+   "grp": "(0.267)",
+   "same": false,
+   "detail": "value (0.267) vs published (0.244) (diff +0.023)"
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(0.257)",
+   "grp": "(0.281)",
+   "same": false,
+   "detail": "value (0.281) vs published (0.257) (diff +0.024)"
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(0.222)",
+   "grp": "(0.305)",
+   "same": false,
+   "detail": "value (0.305) vs published (0.222) (diff +0.083)"
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "Number of counties",
+   "pub": "2,233",
+   "grp": "2,233",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "Number of counties",
+   "pub": "2,232",
+   "grp": "2,232",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "Number of counties",
+   "pub": "2,231",
+   "grp": "2,231",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "Number of counties",
+   "pub": "2,232",
+   "grp": "2,233",
+   "same": false,
+   "detail": "value 2,233 vs published 2,232 (diff +1)"
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "Observations",
+   "pub": "63,605",
+   "grp": "63,605",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "Observations",
+   "pub": "63,591",
+   "grp": "63,591",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "Observations",
+   "pub": "63,582",
+   "grp": "63,582",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "Observations",
+   "pub": "63,605",
+   "grp": "63,605",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "R-squared",
+   "pub": "0.165",
+   "grp": "0.165",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "R-squared",
+   "pub": "0.166",
+   "grp": "0.166",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "R-squared",
+   "pub": "0.166",
+   "grp": "0.166",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "R-squared",
+   "pub": "0.151",
+   "grp": "0.151",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "Underidentification test",
+   "pub": "206.04***",
+   "grp": "206.04***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "Underidentification test",
+   "pub": "139.70***",
+   "grp": "139.70***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "Underidentification test",
+   "pub": "134.69***",
+   "grp": "134.69***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "Underidentification test",
+   "pub": "206.04***",
+   "grp": "206.04***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "Weak identification test",
+   "pub": "1256.65***",
+   "grp": "1256.65",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "Weak identification test",
+   "pub": "936.48***",
+   "grp": "936.48",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "Weak identification test",
+   "pub": "834.65***",
+   "grp": "834.65",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "Weak identification test",
+   "pub": "1256.65***",
+   "grp": "1256.65",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "Demography controls",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "Demography controls",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "White population share",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "White population share",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "Service layoffs",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "Service layoffs",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "Service layoffs",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "Service layoffs",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(1)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(2)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(3)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T3",
+   "col": "(4)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Black",
+   "pub": "-0.62***",
+   "grp": "-0.62***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Black",
+   "pub": "-0.09",
+   "grp": "-0.09",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Black",
+   "pub": "-0.08",
+   "grp": "-0.08",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Black",
+   "pub": "-0.75***",
+   "grp": "-0.75***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Black (SE)",
+   "pub": "(0.050)",
+   "grp": "(0.050)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Black (SE)",
+   "pub": "(0.142)",
+   "grp": "(0.142)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Black (SE)",
+   "pub": "(0.141)",
+   "grp": "(0.141)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Black (SE)",
+   "pub": "(0.047)",
+   "grp": "(0.047)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Hispanic",
+   "pub": "-0.33***",
+   "grp": "-0.33***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Hispanic",
+   "pub": "0.06",
+   "grp": "0.06",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Hispanic",
+   "pub": "0.07",
+   "grp": "0.07",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Hispanic",
+   "pub": "-0.59***",
+   "grp": "-0.59***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Hispanic (SE)",
+   "pub": "(0.053)",
+   "grp": "(0.053)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Hispanic (SE)",
+   "pub": "(0.130)",
+   "grp": "(0.130)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Hispanic (SE)",
+   "pub": "(0.129)",
+   "grp": "(0.129)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Hispanic (SE)",
+   "pub": "(0.048)",
+   "grp": "(0.048)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Asian",
+   "pub": "-0.30***",
+   "grp": "-0.30***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Asian",
+   "pub": "-0.21",
+   "grp": "-0.21",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Asian",
+   "pub": "-0.20",
+   "grp": "-0.20",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Asian",
+   "pub": "-0.40***",
+   "grp": "-0.40***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Asian (SE)",
+   "pub": "(0.080)",
+   "grp": "(0.080)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Asian (SE)",
+   "pub": "(0.204)",
+   "grp": "(0.204)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Asian (SE)",
+   "pub": "(0.201)",
+   "grp": "(0.201)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Asian (SE)",
+   "pub": "(0.079)",
+   "grp": "(0.079)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Native",
+   "pub": "-0.22",
+   "grp": "-0.22",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Native",
+   "pub": "-0.07",
+   "grp": "-0.07",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Native",
+   "pub": "0.03",
+   "grp": "0.03",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Native",
+   "pub": "-0.35**",
+   "grp": "-0.35**",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Native (SE)",
+   "pub": "(0.139)",
+   "grp": "(0.139)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Native (SE)",
+   "pub": "(0.293)",
+   "grp": "(0.293)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Native (SE)",
+   "pub": "(0.297)",
+   "grp": "(0.297)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Native (SE)",
+   "pub": "(0.153)",
+   "grp": "(0.153)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Mixed",
+   "pub": "-0.29***",
+   "grp": "-0.29***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Mixed",
+   "pub": "0.06",
+   "grp": "0.06",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Mixed",
+   "pub": "0.06",
+   "grp": "0.06",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Mixed",
+   "pub": "-0.33***",
+   "grp": "-0.33***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Mixed (SE)",
+   "pub": "(0.092)",
+   "grp": "(0.092)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Mixed (SE)",
+   "pub": "(0.217)",
+   "grp": "(0.217)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Mixed (SE)",
+   "pub": "(0.215)",
+   "grp": "(0.215)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Mixed (SE)",
+   "pub": "(0.090)",
+   "grp": "(0.090)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Other",
+   "pub": "-0.24**",
+   "grp": "-0.24**",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Other",
+   "pub": "-0.08",
+   "grp": "-0.08",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Other",
+   "pub": "-0.09",
+   "grp": "-0.09",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Other",
+   "pub": "-0.34**",
+   "grp": "-0.34**",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Other (SE)",
+   "pub": "(0.108)",
+   "grp": "(0.108)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Other (SE)",
+   "pub": "(0.241)",
+   "grp": "(0.241)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Other (SE)",
+   "pub": "(0.238)",
+   "grp": "(0.238)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Other (SE)",
+   "pub": "(0.133)",
+   "grp": "(0.133)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Middle Eastern",
+   "pub": "-0.54*",
+   "grp": "-0.54*",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Middle Eastern",
+   "pub": "-0.29",
+   "grp": "-0.29",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Middle Eastern",
+   "pub": "-0.13",
+   "grp": "-0.13",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Middle Eastern",
+   "pub": "-0.31",
+   "grp": "-0.31",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Middle Eastern (SE)",
+   "pub": "(0.319)",
+   "grp": "(0.319)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Middle Eastern (SE)",
+   "pub": "(0.744)",
+   "grp": "(0.744)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Middle Eastern (SE)",
+   "pub": "(0.744)",
+   "grp": "(0.744)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Middle Eastern (SE)",
+   "pub": "(0.320)",
+   "grp": "(0.320)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Black × Manufacturing Layoffs",
+   "pub": "2.48***",
+   "grp": "2.48***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Black × Manufacturing Layoffs",
+   "pub": "1.80***",
+   "grp": "1.80***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Black × Manufacturing Layoffs",
+   "pub": "1.70***",
+   "grp": "1.70***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Black × Manufacturing Layoffs",
+   "pub": "-0.22",
+   "grp": "-0.22",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Black × Manufacturing Layoffs (SE)",
+   "pub": "(0.317)",
+   "grp": "(0.317)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Black × Manufacturing Layoffs (SE)",
+   "pub": "(0.376)",
+   "grp": "(0.376)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Black × Manufacturing Layoffs (SE)",
+   "pub": "(0.399)",
+   "grp": "(0.399)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Black × Manufacturing Layoffs (SE)",
+   "pub": "(0.443)",
+   "grp": "(0.443)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Hispanic × Manufacturing Layoffs",
+   "pub": "0.74*",
+   "grp": "0.74*",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Hispanic × Manufacturing Layoffs",
+   "pub": "0.33",
+   "grp": "0.33",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Hispanic × Manufacturing Layoffs",
+   "pub": "0.24",
+   "grp": "0.24",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Hispanic × Manufacturing Layoffs",
+   "pub": "-1.17***",
+   "grp": "-1.17***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Hispanic × Manufacturing Layoffs (SE)",
+   "pub": "(0.382)",
+   "grp": "(0.382)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Hispanic × Manufacturing Layoffs (SE)",
+   "pub": "(0.410)",
+   "grp": "(0.410)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Hispanic × Manufacturing Layoffs (SE)",
+   "pub": "(0.449)",
+   "grp": "(0.449)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Hispanic × Manufacturing Layoffs (SE)",
+   "pub": "(0.442)",
+   "grp": "(0.442)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Asian × Manufacturing Layoffs",
+   "pub": "0.40",
+   "grp": "0.40",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Asian × Manufacturing Layoffs",
+   "pub": "-0.05",
+   "grp": "-0.05",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Asian × Manufacturing Layoffs",
+   "pub": "-0.31",
+   "grp": "-0.31",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Asian × Manufacturing Layoffs",
+   "pub": "-1.06",
+   "grp": "-1.06",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Asian × Manufacturing Layoffs (SE)",
+   "pub": "(0.587)",
+   "grp": "(0.587)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Asian × Manufacturing Layoffs (SE)",
+   "pub": "(0.626)",
+   "grp": "(0.626)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Asian × Manufacturing Layoffs (SE)",
+   "pub": "(0.658)",
+   "grp": "(0.658)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Asian × Manufacturing Layoffs (SE)",
+   "pub": "(0.834)",
+   "grp": "(0.834)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Native × Manufacturing Layoffs",
+   "pub": "-0.42",
+   "grp": "-0.42",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Native × Manufacturing Layoffs",
+   "pub": "-1.47*",
+   "grp": "-1.47*",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Native × Manufacturing Layoffs",
+   "pub": "-1.04",
+   "grp": "-1.04",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Native × Manufacturing Layoffs",
+   "pub": "0.26",
+   "grp": "0.26",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Native × Manufacturing Layoffs (SE)",
+   "pub": "(0.689)",
+   "grp": "(0.689)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Native × Manufacturing Layoffs (SE)",
+   "pub": "(0.787)",
+   "grp": "(0.787)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Native × Manufacturing Layoffs (SE)",
+   "pub": "(0.794)",
+   "grp": "(0.794)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Native × Manufacturing Layoffs (SE)",
+   "pub": "(1.004)",
+   "grp": "(1.004)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Mixed × Manufacturing Layoffs",
+   "pub": "-0.32",
+   "grp": "-0.32",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Mixed × Manufacturing Layoffs",
+   "pub": "-0.59",
+   "grp": "-0.59",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Mixed × Manufacturing Layoffs",
+   "pub": "-0.88",
+   "grp": "-0.88",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Mixed × Manufacturing Layoffs",
+   "pub": "-0.76",
+   "grp": "-0.76",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Mixed × Manufacturing Layoffs (SE)",
+   "pub": "(0.621)",
+   "grp": "(0.621)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Mixed × Manufacturing Layoffs (SE)",
+   "pub": "(0.710)",
+   "grp": "(0.710)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Mixed × Manufacturing Layoffs (SE)",
+   "pub": "(0.737)",
+   "grp": "(0.737)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Mixed × Manufacturing Layoffs (SE)",
+   "pub": "(0.644)",
+   "grp": "(0.644)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Other × Manufacturing Layoffs",
+   "pub": "0.81",
+   "grp": "0.81",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Other × Manufacturing Layoffs",
+   "pub": "1.04",
+   "grp": "1.04",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Other × Manufacturing Layoffs",
+   "pub": "0.70",
+   "grp": "0.70",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Other × Manufacturing Layoffs",
+   "pub": "0.56",
+   "grp": "0.56",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Other × Manufacturing Layoffs (SE)",
+   "pub": "(0.651)",
+   "grp": "(0.651)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Other × Manufacturing Layoffs (SE)",
+   "pub": "(0.745)",
+   "grp": "(0.745)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Other × Manufacturing Layoffs (SE)",
+   "pub": "(0.781)",
+   "grp": "(0.781)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Other × Manufacturing Layoffs (SE)",
+   "pub": "(0.860)",
+   "grp": "(0.860)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Middle Eastern × Manufacturing Layoffs",
+   "pub": "-0.07",
+   "grp": "-0.07",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Middle Eastern × Manufacturing Layoffs",
+   "pub": "-1.50",
+   "grp": "-1.50",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Middle Eastern × Manufacturing Layoffs",
+   "pub": "-1.96",
+   "grp": "-1.96",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Middle Eastern × Manufacturing Layoffs",
+   "pub": "-2.57*",
+   "grp": "-2.57*",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Middle Eastern × Manufacturing Layoffs (SE)",
+   "pub": "(1.218)",
+   "grp": "(1.218)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Middle Eastern × Manufacturing Layoffs (SE)",
+   "pub": "(1.470)",
+   "grp": "(1.470)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Middle Eastern × Manufacturing Layoffs (SE)",
+   "pub": "(1.395)",
+   "grp": "(1.395)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Middle Eastern × Manufacturing Layoffs (SE)",
+   "pub": "(1.408)",
+   "grp": "(1.408)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Number of counties",
+   "pub": "2,233",
+   "grp": "2,233",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Number of counties",
+   "pub": "2,232",
+   "grp": "2,232",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Number of counties",
+   "pub": "2,231",
+   "grp": "2,231",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Number of counties",
+   "pub": "2,232",
+   "grp": "2,233",
+   "same": false,
+   "detail": "value 2,233 vs published 2,232 (diff +1)"
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Observations",
+   "pub": "63,591",
+   "grp": "63,605",
+   "same": false,
+   "detail": "value 63,605 vs published 63,591 (diff +14)"
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Observations",
+   "pub": "63,591",
+   "grp": "63,591",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Observations",
+   "pub": "63,582",
+   "grp": "63,582",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Observations",
+   "pub": "63,591",
+   "grp": "63,605",
+   "same": false,
+   "detail": "value 63,605 vs published 63,591 (diff +14)"
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "R-squared",
+   "pub": "0.098",
+   "grp": "0.098",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "R-squared",
+   "pub": "0.100",
+   "grp": "0.100",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "R-squared",
+   "pub": "0.100",
+   "grp": "0.100",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "R-squared",
+   "pub": "0.094",
+   "grp": "0.094",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Underidentification test",
+   "pub": "98.57***",
+   "grp": "98.57***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Underidentification test",
+   "pub": "70.21***",
+   "grp": "70.21***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Underidentification test",
+   "pub": "68.85***",
+   "grp": "68.85***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Underidentification test",
+   "pub": "98.57***",
+   "grp": "98.57***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Weak identification test",
+   "pub": "34.86***",
+   "grp": "34.86",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Weak identification test",
+   "pub": "23.16***",
+   "grp": "23.16",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Weak identification test",
+   "pub": "22.83***",
+   "grp": "22.83",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Weak identification test",
+   "pub": "34.86***",
+   "grp": "34.86",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Demography controls",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Demography controls",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "White population share",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "White population share",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "Service layoffs",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "Service layoffs",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "Service layoffs",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "Service layoffs",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(1)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(2)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(3)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T4",
+   "col": "(4)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(1)",
+   "row": "White",
+   "pub": "0.13",
+   "grp": "0.13",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(2)",
+   "row": "White",
+   "pub": "0.07",
+   "grp": "0.07",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(3)",
+   "row": "White",
+   "pub": "0.15",
+   "grp": "0.15",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(4)",
+   "row": "White",
+   "pub": "-0.05",
+   "grp": "-0.05",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(1)",
+   "row": "White (SE)",
+   "pub": "(0.088)",
+   "grp": "(0.088)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(2)",
+   "row": "White (SE)",
+   "pub": "(0.098)",
+   "grp": "(0.098)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(3)",
+   "row": "White (SE)",
+   "pub": "(0.103)",
+   "grp": "(0.103)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(4)",
+   "row": "White (SE)",
+   "pub": "(0.084)",
+   "grp": "(0.084)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(1)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "-3.73***",
+   "grp": "-3.73***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(2)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "-2.83*",
+   "grp": "-2.83*",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(3)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "-3.97**",
+   "grp": "-3.97**",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(4)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "0.79",
+   "grp": "0.79",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(1)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(1.435)",
+   "grp": "(1.435)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(2)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(1.678)",
+   "grp": "(1.678)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(3)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(1.693)",
+   "grp": "(1.693)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(4)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(1.404)",
+   "grp": "(1.404)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(1)",
+   "row": "Observations",
+   "pub": "1,686",
+   "grp": "1,686",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(2)",
+   "row": "Observations",
+   "pub": "1,685",
+   "grp": "1,685",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(3)",
+   "row": "Observations",
+   "pub": "1,449",
+   "grp": "1,449",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(4)",
+   "row": "Observations",
+   "pub": "1,686",
+   "grp": "1,686",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(1)",
+   "row": "R-squared",
+   "pub": "0.119",
+   "grp": "0.119",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(2)",
+   "row": "R-squared",
+   "pub": "0.168",
+   "grp": "0.168",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(3)",
+   "row": "R-squared",
+   "pub": "0.044",
+   "grp": "0.044",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(4)",
+   "row": "R-squared",
+   "pub": "0.085",
+   "grp": "0.085",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(1)",
+   "row": "Underidentification test",
+   "pub": "115.60***",
+   "grp": "115.60***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(2)",
+   "row": "Underidentification test",
+   "pub": "114.45***",
+   "grp": "114.45***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(3)",
+   "row": "Underidentification test",
+   "pub": "96.12***",
+   "grp": "96.12***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(4)",
+   "row": "Underidentification test",
+   "pub": "115.60***",
+   "grp": "115.60***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(1)",
+   "row": "Weak identification test",
+   "pub": "277.09***",
+   "grp": "277.10",
+   "same": false,
+   "detail": "value 277.10 vs published 277.09*** (diff +0.01)"
+  },
+  {
+   "t": "T5",
+   "col": "(2)",
+   "row": "Weak identification test",
+   "pub": "273.14***",
+   "grp": "273.14",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(3)",
+   "row": "Weak identification test",
+   "pub": "186.55***",
+   "grp": "186.55",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(4)",
+   "row": "Weak identification test",
+   "pub": "277.10***",
+   "grp": "277.10",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(1)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(2)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(3)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(4)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(1)",
+   "row": "District fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(2)",
+   "row": "District fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(3)",
+   "row": "District fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T5",
+   "col": "(4)",
+   "row": "District fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "Number of counties",
+   "pub": "3,055",
+   "grp": "3,055",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "Number of counties",
+   "pub": "2,753",
+   "grp": "2,753",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "Number of counties",
+   "pub": "2,700",
+   "grp": "2,700",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "Number of counties",
+   "pub": "2,763",
+   "grp": "2,763",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "Observations",
+   "pub": "9,120",
+   "grp": "9,120",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "Observations",
+   "pub": "8,103",
+   "grp": "8,103",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "Observations",
+   "pub": "2,700",
+   "grp": "2,700",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "Observations",
+   "pub": "2,763",
+   "grp": "2,763",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "R-squared",
+   "pub": "0.009",
+   "grp": "0.009",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "R-squared",
+   "pub": "0.010",
+   "grp": "0.010",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "R-squared",
+   "pub": "0.087",
+   "grp": "0.087",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "R-squared",
+   "pub": "0.073",
+   "grp": "0.073",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "Underidentification test",
+   "pub": "155.10***",
+   "grp": "155.10***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "Underidentification test",
+   "pub": "176.83***",
+   "grp": "176.83***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "Underidentification test",
+   "pub": "285.28***",
+   "grp": "285.28***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "Underidentification test",
+   "pub": "363.32***",
+   "grp": "363.32***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "Weak identification test",
+   "pub": "78.46***",
+   "grp": "78.46",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "Weak identification test",
+   "pub": "67.72***",
+   "grp": "67.72",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "Weak identification test",
+   "pub": "509.26***",
+   "grp": "509.26",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "Weak identification test",
+   "pub": "526.29***",
+   "grp": "526.29",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "White population share",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "White population share",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "State fixed effects",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "State fixed effects",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "State fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "State fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "County fixed effects",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "County fixed effects",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "State-election fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "State-election fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "State-election fixed effects",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "State-election fixed effects",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "White",
+   "pub": "-0.38***",
+   "grp": "-0.38***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "White",
+   "pub": "0.00",
+   "grp": "0.00",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "White",
+   "pub": "0.21***",
+   "grp": "0.21***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "White (SE)",
+   "pub": "(0.053)",
+   "grp": "(0.053)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "White (SE)",
+   "pub": "(0.058)",
+   "grp": "(0.058)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "White (SE)",
+   "pub": "(0.041)",
+   "grp": "(0.041)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "-0.49***",
+   "grp": "-0.49***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "-0.41",
+   "grp": "-0.41",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "White × Manufacturing Layoffs",
+   "pub": "-0.39*",
+   "grp": "-0.39*",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(0.176)",
+   "grp": "(0.176)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(0.281)",
+   "grp": "(0.281)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "White × Manufacturing Layoffs (SE)",
+   "pub": "(0.225)",
+   "grp": "(0.225)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "Number of counties",
+   "pub": "2,545",
+   "grp": "2,545",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "Number of counties",
+   "pub": "1,968",
+   "grp": "1,968",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "Number of counties",
+   "pub": "2,200",
+   "grp": "2,200",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "Observations",
+   "pub": "146,117",
+   "grp": "146,117",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "Observations",
+   "pub": "30,500",
+   "grp": "30,500",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "Observations",
+   "pub": "52,055",
+   "grp": "52,055",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "R-squared",
+   "pub": "0.153",
+   "grp": "0.153",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "R-squared",
+   "pub": "0.139",
+   "grp": "0.139",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "R-squared",
+   "pub": "0.161",
+   "grp": "0.161",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "Underidentification test",
+   "pub": "170.74***",
+   "grp": "170.74***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "Underidentification test",
+   "pub": "148.39***",
+   "grp": "148.39***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "Underidentification test",
+   "pub": "194.15***",
+   "grp": "194.14***",
+   "same": false,
+   "detail": "value 194.14*** vs published 194.15*** (diff -0.01)"
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "Weak identification test",
+   "pub": "1422.80***",
+   "grp": "1422.80",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "Weak identification test",
+   "pub": "439.85***",
+   "grp": "439.85",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "Weak identification test",
+   "pub": "1236.30***",
+   "grp": "1236.30",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "Unemployment control",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "Individual controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "Demography controls",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "Demography controls",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "Demography controls",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "White population share",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "White population share",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "White population share",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "County fixed effects",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "County fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(1)",
+   "row": "County-election fixed effects",
+   "pub": "Yes",
+   "grp": "Yes",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(2)",
+   "row": "County-election fixed effects",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T7",
+   "col": "(3)",
+   "row": "County-election fixed effects",
+   "pub": "No",
+   "grp": "No",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "Manufacturing Layoffs",
+   "pub": "-0.066***",
+   "grp": "-0.066***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(1)",
+   "row": "Manufacturing Layoffs (SE)",
+   "pub": "(0.019)",
+   "grp": "(0.019)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "Manufacturing Layoffs",
+   "pub": "-0.044**",
+   "grp": "-0.044**",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(2)",
+   "row": "Manufacturing Layoffs (SE)",
+   "pub": "(0.018)",
+   "grp": "(0.018)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "Manufacturing Layoffs",
+   "pub": "-0.043**",
+   "grp": "-0.043**",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(3)",
+   "row": "Manufacturing Layoffs (SE)",
+   "pub": "(0.019)",
+   "grp": "(0.019)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "White Manufacturing Layoffs",
+   "pub": "-0.234***",
+   "grp": "-0.234***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "White Manufacturing Layoffs (SE)",
+   "pub": "(0.033)",
+   "grp": "(0.033)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "White Manufacturing Layoffs",
+   "pub": "-0.145***",
+   "grp": "-0.145***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "White Manufacturing Layoffs (SE)",
+   "pub": "(0.035)",
+   "grp": "(0.035)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "White Manufacturing Layoffs",
+   "pub": "-0.151***",
+   "grp": "-0.151***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "White Manufacturing Layoffs (SE)",
+   "pub": "(0.036)",
+   "grp": "(0.036)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "Non-white Manufacturing Layoffs",
+   "pub": "0.185***",
+   "grp": "0.185***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(4)",
+   "row": "Non-white Manufacturing Layoffs (SE)",
+   "pub": "(0.034)",
+   "grp": "(0.034)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "Non-white Manufacturing Layoffs",
+   "pub": "0.131***",
+   "grp": "0.131***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(5)",
+   "row": "Non-white Manufacturing Layoffs (SE)",
+   "pub": "(0.032)",
+   "grp": "(0.032)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "Non-white Manufacturing Layoffs",
+   "pub": "0.132***",
+   "grp": "0.132***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T2",
+   "col": "(6)",
+   "row": "Non-white Manufacturing Layoffs (SE)",
+   "pub": "(0.032)",
+   "grp": "(0.032)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "Manufacturing Layoffs",
+   "pub": "0.154***",
+   "grp": "0.154***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "Manufacturing Layoffs (SE)",
+   "pub": "(0.037)",
+   "grp": "(0.037)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "White Manufacturing Layoffs",
+   "pub": "0.264***",
+   "grp": "0.264***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "White Manufacturing Layoffs (SE)",
+   "pub": "(0.054)",
+   "grp": "(0.054)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "White Manufacturing Layoffs",
+   "pub": "-0.018",
+   "grp": "-0.018",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "White Manufacturing Layoffs (SE)",
+   "pub": "(0.024)",
+   "grp": "(0.024)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "White Manufacturing Layoffs",
+   "pub": "-0.102***",
+   "grp": "-0.102***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "White Manufacturing Layoffs (SE)",
+   "pub": "(0.019)",
+   "grp": "(0.019)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "Non-white Manufacturing Layoffs",
+   "pub": "-0.144***",
+   "grp": "-0.144***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "Non-white Manufacturing Layoffs (SE)",
+   "pub": "(0.035)",
+   "grp": "(0.035)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "Non-white Manufacturing Layoffs",
+   "pub": "0.092***",
+   "grp": "0.092***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(3)",
+   "row": "Non-white Manufacturing Layoffs (SE)",
+   "pub": "(0.022)",
+   "grp": "(0.022)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "Non-white Manufacturing Layoffs",
+   "pub": "0.103***",
+   "grp": "0.103***",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(4)",
+   "row": "Non-white Manufacturing Layoffs (SE)",
+   "pub": "(0.017)",
+   "grp": "(0.017)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "Manufacturing Layoffs × Dem. incumbent",
+   "pub": "-0.044**",
+   "grp": "-0.044**",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(1)",
+   "row": "Manufacturing Layoffs × Dem. incumbent (SE)",
+   "pub": "(0.020)",
+   "grp": "(0.020)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "White Manufacturing Layoffs × Dem. incumbent",
+   "pub": "-0.072**",
+   "grp": "-0.072**",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "White Manufacturing Layoffs × Dem. incumbent (SE)",
+   "pub": "(0.036)",
+   "grp": "(0.036)",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "Non-white Manufacturing Layoffs × Dem. incumbent",
+   "pub": "0.026",
+   "grp": "0.026",
+   "same": true,
+   "detail": ""
+  },
+  {
+   "t": "T6",
+   "col": "(2)",
+   "row": "Non-white Manufacturing Layoffs × Dem. incumbent (SE)",
+   "pub": "(0.023)",
+   "grp": "(0.023)",
+   "same": true,
+   "detail": ""
+  }
+ ]
 }

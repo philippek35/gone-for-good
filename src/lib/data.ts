@@ -107,6 +107,18 @@ export const deciles = site.deciles as unknown as Record<
 	{ n: number; bins: Bin[] }
 >;
 export const numbers = site.numbers as unknown as Record<string, NumberEntry>;
+
+/** One printed table cell next to our replication's value (pipeline/comparison.csv). */
+export interface Cell {
+	t: string;
+	col: string;
+	row: string;
+	pub: string;
+	grp: string;
+	same: boolean;
+	detail: string;
+}
+export const comparison = site.comparison as unknown as Cell[];
 export const states = statesJson as unknown as StatesData;
 
 /** Display string for a registry key. Fails the build on an unknown key. */

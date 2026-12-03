@@ -7,10 +7,13 @@
 	import { survey } from '#lib/data.ts';
 	import { fmt, fmtInt } from '#lib/format.ts';
 	import { dur, easeOut } from '#lib/motion.ts';
+	import { drawIn } from '#lib/drawin.ts';
+	import { hl, pinnedHere } from '#lib/link.svelte.ts';
 
 	type SE = 'printed' | 'cluster';
 	let se = $state<SE>('printed');
 	let width = $state(640);
+	let root: HTMLDivElement | undefined = $state();
 
 	const LABELS = [
 		'(1) Basic controls',
@@ -56,9 +59,20 @@
 	);
 	const ticks = [-1, -0.5, 0, 0.5, 1];
 	const sig = (p: number) => (p < 0.05 ? 'Yes' : 'No');
+
+	// numbers in the text about column 3 light up its row (and the standard error they quote)
+	const COL3 = ['t3c3_int_b', 't3c3_b_full', 't3c3_p_printed', 't3c3_p_cluster'];
+	const hotRow = $derived(hl.key && COL3.includes(hl.key) ? 2 : null);
+	const hotSe = $derived(
+		hl.key === 't3c3_p_printed' ? 'printed' : hl.key === 't3c3_p_cluster' ? 'cluster' : null
+	);
+	// a p-value tapped in this section's text switches the table to the errors it comes from
+	$effect(() => {
+		if (hotSe && pinnedHere(root)) se = hotSe;
+	});
 </script>
 
-<div class="sv">
+<div class="sv" bind:this={root}>
 	<Segmented
 		legend="Standard errors"
 		name="sv-se"
@@ -70,7 +84,7 @@
 	/>
 
 	<div class="plot" bind:clientWidth={width}>
-		<svg viewBox="0 0 {Math.max(width, 280)} {H}" aria-hidden="true">
+		<svg viewBox="0 0 {Math.max(width, 280)} {H}" aria-hidden="true" use:drawIn>
 			{#each ticks as t (t)}
 				<line class="grid" class:zero={t === 0} x1={x(t)} x2={x(t)} y1="6" y2={H - 34} />
 				<text class="tick" x={x(t)} y={H - 14} text-anchor="middle">
@@ -94,7 +108,13 @@
 				{:else}
 					<text class="lab halo" x="0" y={yy - 10}>{r.label}</text>
 				{/if}
-				<g class="m" class:turnout={r.turnout} class:crosses>
+				<g
+					class="m"
+					class:turnout={r.turnout}
+					class:crosses
+					class:hot={hotRow === i}
+					style="--i:{i}"
+				>
 					<line class="ci" x1={x(b - h)} x2={x(b + h)} y1={yy + dy} y2={yy + dy} />
 					<line class="cap" x1={x(b - h)} x2={x(b - h)} y1={yy - 6 + dy} y2={yy + 6 + dy} />
 					<line class="cap" x1={x(b + h)} x2={x(b + h)} y1={yy - 6 + dy} y2={yy + 6 + dy} />
@@ -125,17 +145,17 @@
 				</tr>
 			</thead>
 			<tbody>
-				{#each rows as r (r.col)}
-					<tr>
+				{#each rows as r, i (r.col)}
+					<tr class:hot={hotRow === i}>
 						<th scope="row">{r.col}<span class="long">{r.label.slice(3)}</span></th>
 						<td><b>{fmt(r.b2, 2)}</b></td>
-						<td class:hl={se === 'printed'}>
+						<td class:hl={se === 'printed'} class:hot={hotRow === i && hotSe === 'printed'}>
 							({fmt(r.sePrinted, 3)})
 							<span class="p">{sig(r.printed.p)} at 5%</span><span class="p">
 								p = {fmt(r.printed.p, 3)}
 							</span>
 						</td>
-						<td class:hl={se === 'cluster'}>
+						<td class:hl={se === 'cluster'} class:hot={hotRow === i && hotSe === 'cluster'}>
 							({fmt(r.seCluster, 3)})
 							<span class="p">{sig(r.cluster.p)} at 5%</span><span class="p">
 								p = {fmt(r.cluster.p, 3)}
@@ -202,6 +222,41 @@
 		stroke-width: 3;
 		stroke-linecap: round;
 		opacity: 0.6;
+		transform-box: fill-box;
+		transform-origin: center;
+		transition: stroke-width var(--dur-ui) var(--ease-out);
+	}
+	.m.hot .ci {
+		stroke-width: 5;
+		opacity: 0.85;
+	}
+	.m.hot circle {
+		stroke: var(--amber-soft);
+		stroke-width: 4;
+	}
+	tr.hot th,
+	tr.hot td {
+		background: color-mix(in srgb, var(--amber-soft) 45%, transparent);
+	}
+	td.hot {
+		box-shadow: inset 0 0 0 2px var(--c-white);
+	}
+	/* first view: each interval opens out from its estimate */
+	svg:global(.pre) .ci {
+		transform: scaleX(0);
+	}
+	svg:global(.pre) .cap {
+		opacity: 0;
+	}
+	svg:global(.pre) circle {
+		opacity: 0;
+	}
+	svg:global(.drawing) .ci {
+		transition: transform 700ms var(--ease-out) calc(var(--i) * 90ms);
+	}
+	svg:global(.drawing) .cap,
+	svg:global(.drawing) circle {
+		transition: opacity 260ms var(--ease-out) calc(var(--i) * 90ms);
 	}
 	.cap {
 		stroke: currentColor;

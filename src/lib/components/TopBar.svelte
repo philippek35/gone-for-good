@@ -1,4 +1,4 @@
-<!-- Thin top bar: site name, the section being read, and the contents menu. -->
+<!-- Thin top bar: site name, the section being read, reading progress and the contents menu. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { DRAFT } from '#lib/config.ts';
@@ -7,6 +7,8 @@
 	let current = $state('');
 	let scrolled = $state(false);
 	let open = $state(false);
+	let barEl: HTMLElement | undefined = $state();
+	let progEl: HTMLSpanElement | undefined = $state();
 
 	onMount(() => {
 		const io = new IntersectionObserver(
@@ -18,9 +20,21 @@
 			{ rootMargin: '-20% 0px -75% 0px' }
 		);
 		document.querySelectorAll<HTMLElement>('section[data-title]').forEach((s) => io.observe(s));
-		const onScroll = () => (scrolled = window.scrollY > 40);
-		onScroll();
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			const y = window.scrollY;
+			const max = document.documentElement.scrollHeight - window.innerHeight;
+			scrolled = y > 40;
+			// Written straight to the element: no re-render on every scroll event.
+			if (progEl) progEl.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+		};
+		const onScroll = () => {
+			if (!frame) frame = requestAnimationFrame(update);
+		};
+		update();
 		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
 		const onKey = (e: KeyboardEvent) => {
 			if (e.key === 'Escape') open = false;
 		};
@@ -31,15 +45,17 @@
 		document.addEventListener('pointerdown', onDoc);
 		return () => {
 			io.disconnect();
+			cancelAnimationFrame(frame);
 			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
 			window.removeEventListener('keydown', onKey);
 			document.removeEventListener('pointerdown', onDoc);
 		};
 	});
 </script>
 
-<header class="bar" class:scrolled>
-	<a class="bar__home" href="#top">Gone for Good, re-checked</a>
+<header class="bar" class:scrolled bind:this={barEl}>
+	<a class="bar__home" href="#top">Gone for Good</a>
 	<span class="bar__now" aria-hidden="true">
 		{#key current}<span class="bar__now-in">{current}</span>{/key}
 	</span>
@@ -52,18 +68,19 @@
 			aria-controls="toc"
 			onclick={() => (open = !open)}
 		>
-			Contents
+			<span class="bar__burger" aria-hidden="true"><i></i><i></i></span>Contents
 		</button>
 		<ol id="toc" class="toc" class:open>
 			{#each sections as s, i (s.id)}
 				<li>
-					<a href="#{s.id}" onclick={() => (open = false)}>
+					<a href="#{s.id}" class:is-now={s.title === current} onclick={() => (open = false)}>
 						<span>{String(i + 1).padStart(2, '0')}</span>{s.title}
 					</a>
 				</li>
 			{/each}
 		</ol>
 	</nav>
+	<span class="bar__prog" bind:this={progEl} aria-hidden="true"></span>
 </header>
 
 <style>
@@ -78,18 +95,23 @@
 		padding-inline: var(--gutter);
 		font-family: var(--f-sans);
 		font-size: 0.85rem;
+		color: var(--ink);
 		background: color-mix(in srgb, var(--paper) 92%, transparent);
 		backdrop-filter: blur(8px);
 		-webkit-backdrop-filter: blur(8px);
 		border-bottom: 1px solid transparent;
-		transition: border-color var(--dur-ui) var(--ease-out);
+		transition:
+			border-color var(--dur-ui) var(--ease-out),
+			background-color var(--dur-state) var(--ease-out),
+			color var(--dur-state) var(--ease-out);
 	}
 	.bar.scrolled {
 		border-bottom-color: var(--rule);
 	}
 	.bar__home {
 		font: 800 1.12rem/1 var(--f-display);
-		letter-spacing: 0.01em;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
 		text-decoration: none;
 		white-space: nowrap;
 	}
@@ -146,17 +168,69 @@
 		position: relative;
 	}
 	.bar__btn {
-		border: 1.5px solid var(--ink);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2.1rem;
+		border: 1.5px solid currentColor;
 		border-radius: 999px;
 		background: transparent;
-		padding: 0.35rem 0.8rem;
+		padding: 0.3rem 0.85rem 0.3rem 0.7rem;
 		font-size: 0.82rem;
 		font-weight: 650;
 		cursor: pointer;
-		transition: transform var(--dur-press) var(--ease-out);
+		touch-action: manipulation;
+		transition:
+			transform var(--dur-press) var(--ease-out),
+			background-color var(--dur-ui) var(--ease-out),
+			color var(--dur-ui) var(--ease-out);
 	}
 	.bar__btn:active {
-		transform: scale(0.97);
+		transform: scale(0.96);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.bar__btn:hover {
+			background: var(--ink);
+			color: var(--paper);
+			border-color: var(--ink);
+		}
+	}
+	/* two lines that close into an x */
+	.bar__burger {
+		position: relative;
+		width: 0.85rem;
+		height: 0.6rem;
+	}
+	.bar__burger i {
+		position: absolute;
+		left: 0;
+		width: 100%;
+		height: 1.5px;
+		background: currentColor;
+		transition: transform var(--dur-ui) var(--ease-out);
+	}
+	.bar__burger i:first-child {
+		top: 0.08rem;
+	}
+	.bar__burger i:last-child {
+		bottom: 0.08rem;
+	}
+	[aria-expanded='true'] .bar__burger i:first-child {
+		transform: translateY(0.18rem) rotate(45deg);
+	}
+	[aria-expanded='true'] .bar__burger i:last-child {
+		transform: translateY(-0.18rem) rotate(-45deg);
+	}
+	.bar__prog {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -1px;
+		height: 2px;
+		background: var(--amber);
+		transform: scaleX(0);
+		transform-origin: left;
+		pointer-events: none;
 	}
 	.toc {
 		position: absolute;
@@ -166,9 +240,10 @@
 		margin: 0;
 		padding: 0.5rem;
 		list-style: none;
+		color: var(--ink);
 		background: var(--paper);
 		border: 1px solid var(--rule-strong);
-		border-radius: 8px;
+		border-radius: 10px;
 		box-shadow: 0 18px 40px -24px rgba(22, 34, 43, 0.5);
 		transform-origin: top right;
 		opacity: 0;
@@ -191,7 +266,7 @@
 		display: flex;
 		gap: 0.7rem;
 		padding: 0.45rem 0.55rem;
-		border-radius: 5px;
+		border-radius: 6px;
 		text-decoration: none;
 		line-height: 1.3;
 	}
@@ -199,6 +274,10 @@
 		font: 800 0.95rem/1.3 var(--f-display);
 		color: var(--amber-deep);
 		min-width: 1.4rem;
+	}
+	.toc a.is-now {
+		background: var(--paper-2);
+		font-weight: 650;
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.toc a:hover {

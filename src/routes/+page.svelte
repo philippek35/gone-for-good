@@ -9,8 +9,13 @@
 	import Figure from '#lib/components/Figure.svelte';
 	import N from '#lib/components/N.svelte';
 	import Note from '#lib/components/Note.svelte';
-	import Answer from '#lib/components/Answer.svelte';
+	import Question from '#lib/components/Question.svelte';
+	import Part from '#lib/components/Part.svelte';
+	import NumCheck from '#lib/components/NumCheck.svelte';
+	import ChoiceCheck from '#lib/components/ChoiceCheck.svelte';
+	import QuizProgress from '#lib/components/QuizProgress.svelte';
 	import TileMap from '#lib/components/TileMap.svelte';
+	import Scorecard from '#lib/components/Scorecard.svelte';
 	import DecileChart from '#lib/components/DecileChart.svelte';
 	import MethodDiagram from '#lib/components/MethodDiagram.svelte';
 	import CountyTable from '#lib/components/CountyTable.svelte';
@@ -27,7 +32,8 @@
 		TEAM_NAME,
 		USE_TEAM_NAME
 	} from '#lib/config.ts';
-	import { n, states } from '#lib/data.ts';
+	import { n, v, states } from '#lib/data.ts';
+	import { drawIn } from '#lib/drawin.ts';
 
 	const byline = USE_TEAM_NAME
 		? TEAM_NAME
@@ -56,7 +62,7 @@
 </script>
 
 <svelte:head>
-	<title>Gone for Good, re-checked: factory layoffs and the 2016 white vote</title>
+	<title>Gone for Good: factory layoffs and the 2016 white vote, a replication</title>
 	<meta
 		name="description"
 		content="A replication of Baccini and Weymouth (2021): what manufacturing layoffs did to the 2016 US presidential vote, re-run from the authors' files, with interactive charts and exam-style questions."
@@ -77,11 +83,10 @@
 
 <main id="main">
 	<header class="mast" id="top">
-		<div class="col-wide mast__inner">
+		<div class="col-wide">
 			<p class="mast__rail">
-				<span class="mast__kicker">
-					A replication <span aria-hidden="true">·</span> Political economy
-				</span>
+				<span class="mast__kicker">A replication</span>
+				<span class="mast__topic">Political economy · Econometrics</span>
 				<span class="mast__date">{PUBLISHED}</span>
 			</p>
 			<h1>Factory layoffs and the white vote, re-examined</h1>
@@ -106,6 +111,9 @@
 					</p>
 				</div>
 			</div>
+		</div>
+		<div class="lead col-wide">
+			<Scorecard />
 		</div>
 	</header>
 
@@ -168,11 +176,10 @@
 					</li>
 				</ol>
 				<p class="brief__score">
-					<span class="big num"><N k="cmp_match" /></span>
-					<span>
-						of <N k="cmp_total" /> numbers in the paper’s seven tables reproduced exactly by our group’s
-						code
-					</span>
+					Of the <N k="cmp_total" /> numbers in the paper’s seven tables, our group’s code reproduces
+					<N k="cmp_match" /> exactly. Most of the rest are the survey standard errors discussed in section
+					08; the others are sample counts that differ slightly and test statistics that differ in the
+					last digit.
 				</p>
 			</div>
 		</div>
@@ -186,7 +193,7 @@
 		title="Factory layoffs hit the industrial Midwest and the South hardest"
 	>
 		<div class="col prose">
-			<p>
+			<p class="lede">
 				The paper measures deindustrialization with a simple count: manufacturing layoffs in a
 				county over the four years before an election, divided by the number of people working in
 				the county in an earlier year. A value of 6 means six layoffs for every 100 workers. Census
@@ -231,7 +238,8 @@
 				Sort the counties by their layoffs and cut them into ten equal groups. In 2016 the
 				Democratic share fell almost everywhere, but it fell further where layoffs were high: by <N
 					k="desc_dec_low_y"
-				/> points in the least-hit tenth and <N k="desc_dec_high_y" /> points in the most-hit tenth.
+					link
+				/> points in the least-hit tenth and <N k="desc_dec_high_y" link /> points in the most-hit tenth.
 			</p>
 			<p>
 				Sorting by white workers’ layoffs makes the slope steeper. Sorting by non-white workers’
@@ -363,9 +371,9 @@
 		<div class="col prose">
 			<p>
 				In the paper’s main county model for 2016, one more layoff of a white worker per 100 workers
-				goes with a change in the Democratic share of <N k="t2c4_white_b" /> percentage points. One more
-				layoff of a non-white worker goes with a change of +<N k="t2c4_nonwhite_b" /> points. Both models
-				compare counties within the same state, using <Note term="state fixed effects">
+				goes with a change in the Democratic share of <N k="t2c4_white_b" link /> percentage points. One
+				more layoff of a non-white worker goes with a change of +<N k="t2c4_nonwhite_b" link /> points.
+				Both models compare counties within the same state, using <Note term="state fixed effects">
 					Each state gets its own intercept, so a county is compared only with other counties in the
 					same state.
 				</Note>.
@@ -411,13 +419,15 @@
 			<p>
 				Adding the white share of each county’s population moves the white-layoffs coefficient from <N
 					k="t2c4_white_b"
+					link
 				/> to
-				<N k="t2c5_white_b" />, a drop of <N k="t2_drop_pct" /> (our arithmetic). The paper’s text describes
-				the drop as roughly 25%; its own table gives the larger figure.
+				<N k="t2c5_white_b" link />, a drop of <N k="t2_drop_pct" /> (our arithmetic). The paper’s text
+				describes the drop as roughly 25%; its own table gives the larger figure.
 			</p>
 			<p>
-				The estimate is <N k="t6c4_white_b" /> in 2012, less than half the 2016 size, and <N
+				The estimate is <N k="t6c4_white_b" link /> in 2012, less than half the 2016 size, and <N
 					k="t6c3_white_b"
+					link
 				/> in 2008, when a Republican held the White House. The authors read this as voters punishing
 				Democratic incumbents, more strongly when Trump’s campaign made the loss of factory jobs a theme.
 			</p>
@@ -492,10 +502,14 @@
 				</Note>, and ask whether the gap between them is wider where layoffs were higher.
 			</p>
 			<p>
-				It is. In the paper’s fullest model (column 3) the estimate is <N k="t3c3_int_b" />: one
-				more layoff per 100 workers goes with white respondents being about half a percentage point
-				less likely than non-white respondents to vote for Clinton.
+				It is. In the paper’s fullest model (column 3) the estimate is <N k="t3c3_int_b" link />:
+				one more layoff per 100 workers goes with white respondents being about half a percentage
+				point less likely than non-white respondents to vote for Clinton.
 			</p>
+			<!-- a pull quote repeats words from the page (section 01), so screen readers skip it -->
+			<aside class="pull" aria-hidden="true" use:drawIn>
+				<p>Same estimates, larger uncertainty.</p>
+			</aside>
 			<p>
 				Our replication gives the same estimates. The standard errors are another matter. The table
 				note and the authors’ code both <Note term="cluster">
@@ -506,9 +520,10 @@
 				than the printed ones; the printed numbers match standard errors computed without clustering.
 				In column 3 the estimate is significant at 5% with the printed error (p = <N
 					k="t3c3_p_printed"
-				/>) and not with the clustered one (p = <N k="t3c3_p_cluster" />). The paper’s significance
-				stars follow the clustered errors. We do not know why the printed numbers differ. Switch
-				between the two below.
+					link
+				/>) and not with the clustered one (p = <N k="t3c3_p_cluster" link />). The paper’s
+				significance stars follow the clustered errors. We do not know why the printed numbers
+				differ. Switch between the two below.
 			</p>
 		</div>
 		<Figure
@@ -567,8 +582,8 @@
 				sample except California, the reference (<N k="ext_state_terms" /> terms). Now only counties within
 				the same state are compared. On the same <N k="ext_n" /> respondents in <N
 					k="ext_counties"
-				/> counties, the estimate falls from <N k="ext_base_b" /> to <N k="ext_sw_b" />, with a 95%
-				interval from <N k="ext_sw_lo" /> to <N k="ext_sw_hi" />.
+				/> counties, the estimate falls from <N k="ext_base_b" link /> to <N k="ext_sw_b" link />,
+				with a 95% interval from <N k="ext_sw_lo" /> to <N k="ext_sw_hi" />.
 			</p>
 			<p>
 				The paper’s survey result seems to come mostly from differences between states, not between
@@ -660,190 +675,304 @@
 		title="Three exam-style questions, from warm-up to stretch"
 	>
 		<div class="col qs">
-			<article class="q">
-				<p class="q__level">Question 1 · Warm-up</p>
-				<h3>Reading the county estimate</h3>
-				<p>
-					Table 2, column 4 of the paper reports a coefficient of <N k="t2c4_white_b" /> (standard error
-					<N k="t2c4_white_se" />) on white workers’ manufacturing layoffs and +<N
-						k="t2c4_nonwhite_b"
-					/> on non-white workers’ layoffs. Layoffs and the outcome, the change in the Democratic two-party
-					vote share from 2012 to 2016, are both measured as shares between 0 and 1. The model has <N
-						k="t2c4_n"
-					/> counties and state fixed effects.
-				</p>
-				<ol class="parts" type="a">
-					<li>
-						Interpret <N k="t2c4_white_b" /> in one sentence, with units.
-						<Answer>
-							<p>
-								A county with one more white-worker manufacturing layoff per 100 workers (0.01) in
-								2012–2015 is estimated to have a change in the Democratic vote share 0.234 × 0.01 =
-								0.00234 lower, that is, 0.23 percentage points, comparing counties in the same state
-								with the same controls. It is a 2SLS estimate, so it uses only the variation in
-								layoffs predicted by the instrument.
-							</p>
-						</Answer>
-					</li>
-					<li>
-						Build a 95% confidence interval for this coefficient. Is it significant at 5%?
-						<Answer>
-							<p>
-								<N k="t2c4_white_b" /> ± 1.96 × <N k="t2c4_white_se" /> = [<N k="q_t2c4_lo" />, <N
-									k="q_t2c4_hi"
-								/>]. The interval excludes zero (t ≈ <N k="q_t2c4_t" />), so the coefficient is
-								significant at 5%, and at 1%.
-							</p>
-						</Answer>
-					</li>
-					<li>
-						In Figure 2 the most-hit tenth of counties averaged <N k="desc_dec_high_x" /> layoffs per
-						100 workers and the least-hit tenth <N k="desc_dec_low_x" />. A classmate multiplies
-						0.234 by the difference, <N k="q_dec_gap" />, and concludes that layoffs explain a <N
-							k="q_naive"
-						/>-point swing. Give two reasons why this reading is not valid.
-						<Answer>
-							<p>
-								Any two of: (1) Figure 2 sorts counties by <em>all</em> workers’ layoffs, but 0.234
-								is the coefficient on
-								<em>white</em> workers’ layoffs, a different variable. (2) The estimate is a linear approximation
-								from 2SLS; the top tenth contains extreme values (up to about 94 layoffs per 100 workers),
-								far from where most counties are, so extrapolating is risky. (3) 2SLS weights counties
-								by how strongly their layoffs respond to the instrument; it is not the effect for every
-								county. (4) The causal reading still rests on the untestable exclusion restriction (question
-								2).
-							</p>
-						</Answer>
-					</li>
-				</ol>
-			</article>
+			<QuizProgress />
 
-			<article class="q">
-				<p class="q__level">Question 2 · Core</p>
-				<h3>Why an instrument, and what could go wrong</h3>
-				<p>
-					The paper instruments each county’s layoffs <i>L</i><sub>c</sub> with a shift-share
-					prediction <i>Z</i><sub>c</sub>: the county’s 2011 manufacturing share of employment times
-					national manufacturing layoffs per worker in 2012–2015, leaving the county out.
-				</p>
-				<ol class="parts" type="a">
-					<li>
-						Write down the first and the second stage for a model with one endogenous regressor,
-						controls
-						<i>X</i><sub>c</sub> and state fixed effects.
-						<Answer>
-							<p>
-								First stage: <i>L</i><sub>c</sub> = π<sub>0</sub> + π<sub>1</sub><i>Z</i><sub>
-									c
-								</sub>
-								+
-								<i>X</i><sub>c</sub>′γ + δ<sub>s</sub> + <i>u</i><sub>c</sub>.
-							</p>
-							<p>
-								Second stage: ΔDem<sub>c</sub> = β<sub>0</sub> + β<sub>1</sub><i>L̂</i><sub>c</sub> +
-								<i>X</i><sub>c</sub>′ζ + δ<sub>s</sub> + ε<sub>c</sub>, where <i>L̂</i><sub>c</sub> is
-								the fitted value from the first stage. (In column 4, white and non-white layoffs each
-								have their own instrument and first stage.)
-							</p>
-						</Answer>
-					</li>
-					<li>
-						Suppose counties with many factory jobs in 2011 were already drifting away from the
-						Democrats for reasons unrelated to later layoffs. Which assumption fails, and in which
-						direction is the 2SLS estimate biased?
-						<Answer>
-							<p>
-								The exclusion restriction (the instrument must be uncorrelated with ε). Here Cov(<i>
-									Z
-								</i>, ε) &lt; 0: a higher factory share goes with a more negative Democratic trend.
-								The first stage is positive, Cov(<i>Z</i>,
-								<i>L</i>) &gt; 0. Since plim β̂<sub>IV</sub> = β + Cov(<i>Z</i>, ε) / Cov(<i>Z</i>,
-								<i>L</i>), the estimate is biased downwards: too negative, so it overstates how much
-								layoffs hurt the Democrats.
-							</p>
-						</Answer>
-					</li>
-					<li>
-						The first-stage F statistic is about <N k="t2c4_kpf" />. What does this rule out, and
-						what does it not?
-						<Answer>
-							<p>
-								It rules out a weak instrument: predicted layoffs strongly track actual layoffs, so
-								weak-instrument bias and unreliable inference are not a concern (relevance holds).
-								It says nothing about exogeneity. A strong but invalid instrument still gives a
-								biased estimate, and the bias in (b) does not shrink as the first stage gets
-								stronger.
-							</p>
-						</Answer>
-					</li>
-				</ol>
-			</article>
+			<Question
+				n={1}
+				level="Warm-up"
+				title="Reading the county estimate"
+				parts={['1a', '1b', '1c']}
+			>
+				{#snippet stem()}
+					<p>
+						Table 2, column 4 of the paper reports a coefficient of <N k="t2c4_white_b" /> (standard error
+						<N k="t2c4_white_se" />) on white workers’ manufacturing layoffs and +<N
+							k="t2c4_nonwhite_b"
+						/> on non-white workers’ layoffs. Layoffs and the outcome, the change in the Democratic two-party
+						vote share from 2012 to 2016, are both measured as shares between 0 and 1. The model has <N
+							k="t2c4_n"
+						/> counties and state fixed effects.
+					</p>
+				{/snippet}
+				<Part id="1a" letter="a">
+					Interpret <N k="t2c4_white_b" /> in one sentence, with units. Write your sentence down, then
+					compare it with ours.
+					{#snippet answer()}
+						<p>
+							A county with one more white-worker manufacturing layoff per 100 workers (0.01) in
+							2012–2015 is estimated to have a change in the Democratic vote share 0.234 × 0.01 =
+							0.00234 lower, that is, 0.23 percentage points, comparing counties in the same state
+							with the same controls. It is a 2SLS estimate, so it uses only the variation in
+							layoffs predicted by the instrument.
+						</p>
+					{/snippet}
+				</Part>
+				<Part id="1b" letter="b">
+					Build a 95% confidence interval for this coefficient. Is it significant at 5%?
+					{#snippet task()}
+						<NumCheck
+							id="1b"
+							interval
+							fields={[
+								{ label: 'Lower bound', answer: v('q_t2c4_lo'), tol: 0.002 },
+								{ label: 'Upper bound', answer: v('q_t2c4_hi'), tol: 0.002 }
+							]}
+							hint="Estimate ± 1.96 × standard error."
+							success="The interval excludes zero, so the coefficient is significant at 5%."
+						/>
+					{/snippet}
+					{#snippet answer()}
+						<p>
+							<N k="t2c4_white_b" /> ± 1.96 × <N k="t2c4_white_se" /> = [<N k="q_t2c4_lo" />, <N
+								k="q_t2c4_hi"
+							/>]. The interval excludes zero (t ≈ <N k="q_t2c4_t" />), so the coefficient is
+							significant at 5%, and at 1%.
+						</p>
+					{/snippet}
+				</Part>
+				<Part id="1c" letter="c">
+					In Figure 2 the most-hit tenth of counties averaged <N k="desc_dec_high_x" /> layoffs per 100
+					workers and the least-hit tenth <N k="desc_dec_low_x" />. A classmate multiplies 0.234 by
+					the difference, <N k="q_dec_gap" />, and concludes that layoffs explain a <N
+						k="q_naive"
+					/>-point swing. Give two reasons why this reading is not valid.
+					{#snippet answer()}
+						<p>
+							Any two of: (1) Figure 2 sorts counties by <em>all</em> workers’ layoffs, but 0.234 is
+							the coefficient on <em>white</em> workers’ layoffs, a different variable. (2) The estimate
+							is a linear approximation from 2SLS; the top tenth contains extreme values (up to about
+							94 layoffs per 100 workers), far from where most counties are, so extrapolating is risky.
+							(3) 2SLS weights counties by how strongly their layoffs respond to the instrument; it is
+							not the effect for every county. (4) The causal reading still rests on the untestable exclusion
+							restriction (question 2).
+						</p>
+					{/snippet}
+				</Part>
+			</Question>
 
-			<article class="q">
-				<p class="q__level">Question 3 · Stretch</p>
-				<h3>Survey design, clustering and our extension</h3>
-				<p>
-					Table 3, column 3 estimates Pr(vote Clinton)<sub>ic</sub> = β<sub>1</sub>White<sub>i</sub>
-					+ β<sub>2</sub>(Layoffs<sub>c</sub> × White<sub>i</sub>) + controls + δ<sub>c</sub> + ε<sub>
-						ic
-					</sub>
-					for <N k="t3c3_n" /> respondents in <N k="t3c3_counties" /> counties, with county fixed effects
-					δ<sub>c</sub>. The estimate of β<sub>2</sub> is <N k="t3c3_b_full" />.
-				</p>
-				<ol class="parts" type="a">
-					<li>
-						Why is there no coefficient on Layoffs<sub>c</sub> by itself, and what exactly does β<sub>
-							2
+			<Question
+				n={2}
+				level="Core"
+				title="Why an instrument, and what could go wrong"
+				parts={['2a', '2b', '2c']}
+			>
+				{#snippet stem()}
+					<p>
+						The paper instruments each county’s layoffs <i>L</i><sub>c</sub> with a shift-share
+						prediction <i>Z</i><sub>c</sub>: the county’s 2011 manufacturing share of employment
+						times national manufacturing layoffs per worker in 2012–2015, leaving the county out.
+					</p>
+				{/snippet}
+				<Part id="2a" letter="a">
+					Write down the first and the second stage for a model with one endogenous regressor,
+					controls <i>X</i><sub>c</sub> and state fixed effects.
+					{#snippet answer()}
+						<p>
+							First stage: <i>L</i><sub>c</sub> = π<sub>0</sub> + π<sub>1</sub><i>Z</i><sub>c</sub>
+							+ <i>X</i><sub>c</sub>′γ + δ<sub>s</sub> + <i>u</i><sub>c</sub>.
+						</p>
+						<p>
+							Second stage: ΔDem<sub>c</sub> = β<sub>0</sub> + β<sub>1</sub><i>L̂</i><sub>c</sub> +
+							<i>X</i><sub>c</sub>′ζ + δ<sub>s</sub> + ε<sub>c</sub>, where <i>L̂</i><sub>c</sub> is the
+							fitted value from the first stage. (In column 4, white and non-white layoffs each have their
+							own instrument and first stage.)
+						</p>
+					{/snippet}
+				</Part>
+				<Part id="2b" letter="b">
+					Suppose counties with many factory jobs in 2011 were already drifting away from the
+					Democrats for reasons unrelated to later layoffs. Which assumption fails, and in which
+					direction is the 2SLS estimate biased?
+					{#snippet task()}
+						<ChoiceCheck
+							id="2b"
+							legend="In which direction is the estimate biased?"
+							options={[
+								{
+									label: 'Towards zero: it understates how much layoffs hurt the Democrats',
+									why: 'That would need the instrument to go with a more pro-Democratic trend. Here a higher factory share goes with a more negative one.'
+								},
+								{
+									label:
+										'Downwards: more negative, so it overstates how much layoffs hurt the Democrats',
+									correct: true,
+									why: 'plim β̂ = β + Cov(Z, ε) / Cov(Z, L). Cov(Z, ε) is negative and the first stage is positive, so the bias is negative.'
+								},
+								{
+									label: 'Not biased: the instrument is strong, so the estimate is fine',
+									why: 'Strength and validity are separate. A strong instrument that is correlated with ε still gives a biased estimate.'
+								}
+							]}
+						/>
+					{/snippet}
+					{#snippet answer()}
+						<p>
+							The exclusion restriction (the instrument must be uncorrelated with ε). Here Cov(<i>
+								Z
+							</i>, ε) &lt; 0: a higher factory share goes with a more negative Democratic trend.
+							The first stage is positive, Cov(<i>Z</i>, <i>L</i>) &gt; 0. Since plim β̂<sub>IV</sub>
+							= β + Cov(<i>Z</i>, ε) / Cov(<i>Z</i>, <i>L</i>), the estimate is biased downwards:
+							too negative, so it overstates how much layoffs hurt the Democrats.
+						</p>
+					{/snippet}
+				</Part>
+				<Part id="2c" letter="c">
+					The first-stage F statistic is about <N k="t2c4_kpf" />. What does this rule out, and what
+					does it not?
+					{#snippet task()}
+						<ChoiceCheck
+							id="2c"
+							legend="An F of about {n('t2c4_kpf')} rules out:"
+							options={[
+								{
+									label: 'A weak instrument',
+									correct: true,
+									why: 'Predicted layoffs track actual layoffs closely, so weak-instrument bias and unreliable inference are not a concern. It says nothing about whether the instrument is valid.'
+								},
+								{
+									label: 'A violation of the exclusion restriction',
+									why: 'The first stage measures relevance only. No first-stage statistic can show that the instrument is unrelated to ε.'
+								},
+								{
+									label: 'Both: a weak instrument and a violation of the exclusion restriction',
+									why: 'Only the first half. With one instrument per layoff variable, the exclusion restriction cannot be tested at all.'
+								}
+							]}
+						/>
+					{/snippet}
+					{#snippet answer()}
+						<p>
+							It rules out a weak instrument: predicted layoffs strongly track actual layoffs, so
+							weak-instrument bias and unreliable inference are not a concern (relevance holds). It
+							says nothing about exogeneity. A strong but invalid instrument still gives a biased
+							estimate, and the bias in (b) does not shrink as the first stage gets stronger.
+						</p>
+					{/snippet}
+				</Part>
+			</Question>
+
+			<Question
+				n={3}
+				level="Stretch"
+				title="Survey design, clustering and our extension"
+				parts={['3a', '3b', '3c']}
+			>
+				{#snippet stem()}
+					<p>
+						Table 3, column 3 estimates Pr(vote Clinton)<sub>ic</sub> = β<sub>1</sub>White<sub>
+							i
 						</sub>
-						compare?
-						<Answer>
-							<p>
-								Layoffs are the same for everyone in a county, so the county fixed effects absorb
-								them. β<sub>2</sub> is identified from the gap between white and non-white respondents
-								within each county, and measures how that gap changes with county layoffs: a difference
-								in differences across groups and counties.
-							</p>
-						</Answer>
-					</li>
-					<li>
-						The printed standard error of β<sub>2</sub> is <N k="t3c3_int_se_pub" />; with errors
-						clustered by county it is
-						<N k="t3c3_int_se_grp" />. Explain why clustering matters here and what happens to a 5%
-						test.
-						<Answer>
-							<p>
-								Respondents in one county share the same layoffs and county-level shocks, so their
-								errors are correlated. Ignoring that treats them as independent pieces of
-								information and understates the uncertainty. With the printed error, z ≈ <N
-									k="t3c3_z_printed"
-								/> and p ≈ <N k="t3c3_p_printed" />: significant at 5%. With the clustered error, z
-								≈ <N k="t3c3_z_cluster" /> and p ≈ <N k="t3c3_p_cluster" />: not significant at 5%,
-								only at 10%.
-							</p>
-						</Answer>
-					</li>
-					<li>
-						Our extension adds a White × state term for every state except one. β<sub>2</sub> falls
-						to <N k="ext_sw_b" />
-						(95% interval <N k="ext_sw_lo" /> to <N k="ext_sw_hi" />). Interpret this, and give one
-						reason why it does not prove the effect is zero.
-						<Answer>
-							<p>
-								With White × state terms, β<sub>2</sub> is identified only from differences between counties
-								in the same state. The drop means the original estimate came mostly from states with more
-								layoffs also having wider white–non-white voting gaps for other reasons.
-							</p>
-							<p>
-								Not proof of zero: (1) the interval is wide and contains the original <N
-									k="ext_base_b"
-								/>; (2) if layoffs widened racial gaps statewide, the state terms absorb part of the
-								effect (they would be “bad controls”); (3) failing to reject zero is not evidence
-								that the effect is zero.
-							</p>
-						</Answer>
-					</li>
-				</ol>
-			</article>
+						+ β<sub>2</sub>(Layoffs<sub>c</sub> × White<sub>i</sub>) + controls + δ<sub>c</sub> + ε<sub>
+							ic
+						</sub>
+						for <N k="t3c3_n" /> respondents in <N k="t3c3_counties" /> counties, with county fixed effects
+						δ<sub>c</sub>. The estimate of β<sub>2</sub> is <N k="t3c3_b_full" />.
+					</p>
+				{/snippet}
+				<Part id="3a" letter="a">
+					Why is there no coefficient on Layoffs<sub>c</sub> by itself, and what exactly does β<sub>
+						2
+					</sub>
+					compare?
+					{#snippet task()}
+						<ChoiceCheck
+							id="3a"
+							legend="β₂ compares:"
+							options={[
+								{
+									label: 'Respondents in hard-hit counties with respondents in other counties',
+									why: 'That comparison is absorbed by the county fixed effects: everyone in a county has the same layoffs.'
+								},
+								{
+									label: 'White with non-white respondents in the same county',
+									why: 'That average gap is β₁. β₂ asks how the gap changes with county layoffs.'
+								},
+								{
+									label:
+										'The white–non-white gap in hard-hit counties with the same gap in other counties',
+									correct: true,
+									why: 'The county fixed effects remove everything respondents in a county share. What is left is the white–non-white gap within each county, and β₂ measures how it changes with layoffs.'
+								}
+							]}
+						/>
+					{/snippet}
+					{#snippet answer()}
+						<p>
+							Layoffs are the same for everyone in a county, so the county fixed effects absorb
+							them. β<sub>2</sub> is identified from the gap between white and non-white respondents within
+							each county, and measures how that gap changes with county layoffs: a difference in differences
+							across groups and counties.
+						</p>
+					{/snippet}
+				</Part>
+				<Part id="3b" letter="b">
+					The printed standard error of β<sub>2</sub> is <N k="t3c3_int_se_pub" />; with errors
+					clustered by county it is <N k="t3c3_int_se_grp" />. Compute z and the two-sided p-value
+					with the clustered error. Then explain why clustering matters here and what happens to a
+					5% test.
+					{#snippet task()}
+						<NumCheck
+							id="3b"
+							fields={[
+								{ label: 'z (clustered)', answer: v('t3c3_z_cluster'), tol: 0.015 },
+								{ label: 'p-value', answer: v('t3c3_p_cluster'), tol: 0.003 }
+							]}
+							hint="z = estimate ÷ standard error; p = 2 × Φ(−|z|)."
+							success="Above 0.05: with clustered errors the estimate is not significant at 5%."
+						/>
+					{/snippet}
+					{#snippet answer()}
+						<p>
+							Respondents in one county share the same layoffs and county-level shocks, so their
+							errors are correlated. Ignoring that treats them as independent pieces of information
+							and understates the uncertainty. With the printed error, z ≈ <N k="t3c3_z_printed" /> and
+							p ≈ <N k="t3c3_p_printed" />: significant at 5%. With the clustered error, z ≈ <N
+								k="t3c3_z_cluster"
+							/> and p ≈ <N k="t3c3_p_cluster" />: not significant at 5%, only at 10%.
+						</p>
+					{/snippet}
+				</Part>
+				<Part id="3c" letter="c">
+					Our extension adds a White × state term for every state except one. β<sub>2</sub> falls to
+					<N k="ext_sw_b" /> (95% interval <N k="ext_sw_lo" /> to <N k="ext_sw_hi" />). Interpret
+					this, and give one reason why it does not prove the effect is zero.
+					{#snippet task()}
+						<ChoiceCheck
+							id="3c"
+							legend="The fall from {n('ext_base_b')} to {n('ext_sw_b')} suggests:"
+							options={[
+								{
+									label: 'Layoffs had no effect on how white people voted',
+									why: 'The interval is wide and still contains the original estimate. Failing to reject zero is not evidence that the effect is zero.'
+								},
+								{
+									label: 'The paper’s estimate came mostly from differences between states',
+									correct: true,
+									why: 'Within a state, hard-hit counties show about the same white–non-white gap as the others. But if layoffs widened the gap across a whole state, the state terms absorb part of the effect.'
+								},
+								{
+									label: 'The extension uses fewer respondents, so it is noisier',
+									why: `It uses the same ${n('ext_n')} respondents in the same counties. Only the comparison changes.`
+								}
+							]}
+						/>
+					{/snippet}
+					{#snippet answer()}
+						<p>
+							With White × state terms, β<sub>2</sub> is identified only from differences between counties
+							in the same state. The drop means the original estimate came mostly from states with more
+							layoffs also having wider white–non-white voting gaps for other reasons.
+						</p>
+						<p>
+							Not proof of zero: (1) the interval is wide and contains the original <N
+								k="ext_base_b"
+							/>; (2) if layoffs widened racial gaps statewide, the state terms absorb part of the
+							effect (they would be “bad controls”); (3) failing to reject zero is not evidence that
+							the effect is zero.
+						</p>
+					{/snippet}
+				</Part>
+			</Question>
 		</div>
 	</Section>
 
@@ -919,7 +1048,7 @@
 
 <footer class="foot">
 	<div class="col">
-		<p>Gone for Good, re-checked · {PUBLISHED}</p>
+		<p>Gone for Good · a replication · {PUBLISHED}</p>
 		<p><a href="#top">Back to top</a></p>
 	</div>
 </footer>
@@ -953,12 +1082,13 @@
 
 	/* masthead */
 	.mast {
-		padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(1rem, 3vw, 2rem);
+		padding: clamp(1.6rem, 4.5vw, 3.6rem) 0 0;
 	}
 	.mast__rail {
 		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.3rem 1.2rem;
 		padding: 0.55rem 0;
 		border-top: 3px solid var(--ink);
 		border-bottom: 1px solid var(--ink);
@@ -969,17 +1099,24 @@
 	}
 	.mast__kicker {
 		color: var(--amber-deep);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+	.mast__topic {
+		font-weight: 550;
+		color: var(--ink-2);
 	}
 	.mast__date {
+		margin-left: auto;
 		font-weight: 500;
 		color: var(--ink-3);
 	}
 	h1 {
 		font-family: var(--f-serif);
-		font-size: clamp(2.75rem, 1.1rem + 6.4vw, 7.4rem);
+		font-size: clamp(2.75rem, 1.1rem + 6.1vw, 7rem);
 		font-weight: 500;
 		line-height: 0.95;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.032em;
 		font-variation-settings: 'opsz' 72;
 		max-width: 15ch;
 		text-wrap: balance;
@@ -987,7 +1124,7 @@
 	.mast__grid {
 		display: grid;
 		gap: 1.6rem;
-		margin-top: clamp(1.6rem, 4vw, 2.8rem);
+		margin-top: clamp(1.6rem, 4vw, 2.6rem);
 		padding-top: 1.2rem;
 		border-top: 1px solid var(--rule-strong);
 	}
@@ -1026,6 +1163,11 @@
 		line-height: 1.5;
 		color: var(--ink-3);
 	}
+	.lead {
+		margin-top: clamp(2.2rem, 5vw, 3.6rem);
+		padding-top: 1rem;
+		border-top: 2px solid var(--ink);
+	}
 
 	/* summary box */
 	.brief {
@@ -1050,8 +1192,9 @@
 		border: 1px solid var(--rule);
 	}
 	.brief__ours {
-		background: var(--ink);
-		color: var(--paper);
+		background: var(--card);
+		border: 1.5px solid var(--ink);
+		box-shadow: var(--shadow-card);
 	}
 	.brief__label {
 		font-size: var(--fs-label);
@@ -1061,9 +1204,6 @@
 	}
 	.brief__label:first-child {
 		margin-top: 0;
-	}
-	.brief__ours .brief__label {
-		color: var(--amber);
 	}
 	.brief__q {
 		font-family: var(--f-serif);
@@ -1085,23 +1225,37 @@
 	.nw {
 		color: var(--c-nonwhite-ink);
 	}
-	.brief__checks b {
-		color: #fff;
+	.brief__checks {
+		list-style: none;
+		padding: 0;
+		counter-reset: chk;
+	}
+	.brief__checks li {
+		counter-increment: chk;
+		position: relative;
+		padding-left: 2.1rem;
+	}
+	.brief__checks li::before {
+		content: counter(chk);
+		position: absolute;
+		left: 0;
+		top: 0.05rem;
+		display: grid;
+		place-items: center;
+		width: 1.45rem;
+		height: 1.45rem;
+		border-radius: 50%;
+		background: var(--ink);
+		color: var(--paper);
+		font: 800 0.85rem/1 var(--f-display);
 	}
 	.brief__score {
-		display: flex;
-		align-items: center;
-		gap: 0.9rem;
-		margin-top: 1.4rem;
-		padding-top: 1rem;
-		border-top: 1px solid rgba(244, 245, 243, 0.25);
-		font-size: 0.86rem;
-		line-height: 1.4;
-		color: #c9d0d3;
-	}
-	.big {
-		font: 800 3.4rem/0.9 var(--f-display);
-		color: var(--amber);
+		margin-top: 1.3rem;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--rule);
+		font-size: 0.84rem;
+		line-height: 1.5;
+		color: var(--ink-2);
 	}
 
 	/* limits */
@@ -1127,7 +1281,6 @@
 		color: var(--amber-deep);
 	}
 	.limits h3,
-	.q h3,
 	.sources h3 {
 		font-family: var(--f-sans);
 		font-size: 1.05rem;
@@ -1142,35 +1295,16 @@
 	}
 
 	/* questions */
+	/* the question cards are wider than the reading column but share its left edge */
 	.qs {
 		display: grid;
 		gap: 2.2rem;
+		width: min(44rem, 100% - 2 * var(--gutter));
 	}
-	.q {
-		padding: clamp(1.1rem, 3vw, 1.7rem);
-		border: 1.5px solid var(--ink);
-		border-radius: 10px;
-	}
-	.q__level {
-		font-family: var(--f-sans);
-		font-size: var(--fs-label);
-		font-weight: 700;
-		color: var(--amber-deep);
-		margin-bottom: 0.3rem;
-	}
-	.parts {
-		margin: 1rem 0 0;
-		padding-left: 1.4rem;
-	}
-	.parts > li {
-		padding-left: 0.2rem;
-	}
-	.parts > li + li {
-		margin-top: 1.1rem;
-	}
-	.parts > li::marker {
-		font-family: var(--f-sans);
-		font-weight: 700;
+	@media (min-width: 1180px) {
+		.qs {
+			transform: translateX(-3rem);
+		}
 	}
 
 	/* sources */
@@ -1207,8 +1341,69 @@
 		padding: 0.05em 0.3em;
 		border-radius: 3px;
 	}
-	.assume td {
+	.assume td,
+	.assume thead th {
 		text-align: left;
+	}
+	/* words, not figures: ordinary (proportional) digits read better */
+	.assume td {
+		font-variant-numeric: lining-nums proportional-nums;
+	}
+
+	/* the article body opens with a drop cap, three lines deep */
+	.lede::first-letter {
+		float: left;
+		margin: 0.07em 0.04em -0.05em -0.02em;
+		font-family: var(--f-serif);
+		font-size: 3.55em;
+		font-weight: 600;
+		line-height: 0.83;
+		font-variation-settings: 'opsz' 72;
+		color: var(--ink);
+	}
+	/* where the browser can size a drop cap to the lines itself, let it */
+	@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+		.lede::first-letter {
+			float: none;
+			margin: 0 0.06em 0 0;
+			font-size: 1em;
+			line-height: 1;
+			-webkit-initial-letter: 2;
+			initial-letter: 2;
+		}
+	}
+
+	/* pull quote: large serif between two rules; the top rule draws in on first view */
+	.pull {
+		position: relative;
+		margin-block: 2.4rem;
+		padding: 1.1rem 0 1.2rem;
+		border-bottom: 1px solid var(--rule-strong);
+	}
+	.pull::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		height: 3px;
+		background: var(--amber);
+		transform-origin: left;
+	}
+	.pull:global(.pre)::before {
+		transform: scaleX(0);
+	}
+	.pull:global(.drawing)::before {
+		transition: transform 900ms var(--ease-out);
+	}
+	.pull p {
+		font-family: var(--f-serif);
+		font-size: clamp(1.75rem, 1.2rem + 2vw, 2.6rem);
+		font-weight: 500;
+		line-height: 1.12;
+		letter-spacing: -0.01em;
+		font-variation-settings: 'opsz' 72;
+		text-wrap: balance;
 	}
 	.assume th,
 	.assume td {

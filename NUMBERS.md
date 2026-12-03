@@ -12,66 +12,66 @@ Status `verified` = our replication equals the printed value at the paper's deci
 | Key | Shown as | Source | File and locator | Where on site | Status |
 |---|---|---|---|---|---|
 | `t2c1_all_b` | −0.066 | published + our replication | paper T2 col (1), 'Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa | not used yet | verified |
-| `t2c4_white_b` | −0.234 | published + our replication | paper T2 col (4), 'White Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:365<br>src/routes/+page.svelte:412<br>src/routes/+page.svelte:666<br>src/routes/+page.svelte:676<br>src/routes/+page.svelte:691 | verified |
-| `t2c4_white_se` | 0.033 | published + our replication | paper T2 col (4), 'White Manufacturing Layoffs (SE)', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:667<br>src/routes/+page.svelte:691 | verified |
-| `t2c4_nonwhite_b` | 0.185 | published + our replication | paper T2 col (4), 'Non-white Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:366<br>src/routes/+page.svelte:668 | verified |
-| `t2c5_white_b` | −0.145 | published + our replication | paper T2 col (5), 'White Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:414 | verified |
+| `t2c4_white_b` | −0.234 | published + our replication | paper T2 col (4), 'White Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:374<br>src/routes/+page.svelte:421<br>src/routes/+page.svelte:688<br>src/routes/+page.svelte:698<br>src/routes/+page.svelte:726 | verified |
+| `t2c4_white_se` | 0.033 | published + our replication | paper T2 col (4), 'White Manufacturing Layoffs (SE)', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:689<br>src/routes/+page.svelte:726 | verified |
+| `t2c4_nonwhite_b` | 0.185 | published + our replication | paper T2 col (4), 'Non-white Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:375<br>src/routes/+page.svelte:690 | verified |
+| `t2c5_white_b` | −0.145 | published + our replication | paper T2 col (5), 'White Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:424 | verified |
 | `t2c6_white_b` | −0.151 | published + our replication | paper T2 col (6), 'White Manufacturing Layoffs', printed p. 558; group notebook cell 8 @ 2b601aa | not used yet | verified |
-| `t6c4_white_b` | −0.102 | published + our replication | paper T6 col (4), 'White Manufacturing Layoffs', printed p. 563; group notebook cell 12 @ 2b601aa | src/routes/+page.svelte:418 | verified |
-| `t6c3_white_b` | −0.018 | published + our replication | paper T6 col (3), 'White Manufacturing Layoffs', printed p. 563; group notebook cell 12 @ 2b601aa | src/routes/+page.svelte:419 | verified |
-| `t2c1_n` | 3,068 | published + our replication | paper T2 col (1), 'Observations', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:128 | verified |
-| `t2c4_n` | 2,767 | published + our replication | paper T2 col (4), 'Observations', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:671 | verified |
-| `t2c4_kpf` | 234 | published | paper T2 col (4) weak identification test 234.47***, printed p. 558; group 234.46 (DISCREPANCIES D4) | src/lib/components/MethodDiagram.svelte:48<br>src/routes/+page.svelte:329<br>src/routes/+page.svelte:766 | verified |
-| `t2_drop_pct` | 38% | our arithmetic on published values | (0.234 - 0.145) / 0.234, Table 2 cols 4-5 | src/routes/+page.svelte:414 | verified |
+| `t6c4_white_b` | −0.102 | published + our replication | paper T6 col (4), 'White Manufacturing Layoffs', printed p. 563; group notebook cell 12 @ 2b601aa | src/routes/+page.svelte:428 | verified |
+| `t6c3_white_b` | −0.018 | published + our replication | paper T6 col (3), 'White Manufacturing Layoffs', printed p. 563; group notebook cell 12 @ 2b601aa | src/routes/+page.svelte:429 | verified |
+| `t2c1_n` | 3,068 | published + our replication | paper T2 col (1), 'Observations', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:136 | verified |
+| `t2c4_n` | 2,767 | published + our replication | paper T2 col (4), 'Observations', printed p. 558; group notebook cell 8 @ 2b601aa | src/routes/+page.svelte:693 | verified |
+| `t2c4_kpf` | 234 | published | paper T2 col (4) weak identification test 234.47***, printed p. 558; group 234.46 (DISCREPANCIES D4) | src/lib/components/MethodDiagram.svelte:48<br>src/routes/+page.svelte:338<br>src/routes/+page.svelte:820<br>src/routes/+page.svelte:825 | verified |
+| `t2_drop_pct` | 38% | our arithmetic on published values | (0.234 - 0.145) / 0.234, Table 2 cols 4-5 | src/routes/+page.svelte:424 | verified |
 | `t3c1_int_b` | −0.64 | published + our replication | paper T3 col (1), 'White × Manufacturing Layoffs', printed p. 559; group notebook cell 9 @ 2b601aa | not used yet | verified |
 | `t3c2_int_b` | −0.67 | published + our replication | paper T3 col (2), 'White × Manufacturing Layoffs', printed p. 559; group notebook cell 9 @ 2b601aa | not used yet | verified |
-| `t3c3_int_b` | −0.51 | published + our replication | paper T3 col (3), 'White × Manufacturing Layoffs', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:494 | verified |
+| `t3c3_int_b` | −0.51 | published + our replication | paper T3 col (3), 'White × Manufacturing Layoffs', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:505 | verified |
 | `t3c4_int_b` | 0.71 | published + our replication | paper T3 col (4), 'White × Manufacturing Layoffs', printed p. 559; group notebook cell 9 @ 2b601aa | not used yet | verified |
-| `t3c3_int_se_pub` | 0.257 | published | paper T3 col (3), 'White × Manufacturing Layoffs (SE)', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:808 | printed value; our replication differs (see DISCREPANCIES) |
-| `t3c3_int_se_grp` | 0.281 | group | paper T3 col (3), 'White × Manufacturing Layoffs (SE)', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:810 | our replication; differs from the printed value (see DISCREPANCIES) |
-| `t3c1_n` | 63,605 | published + our replication | paper T3 col (1), 'Observations', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:129<br>src/routes/+page.svelte:483 | verified |
-| `t3c3_n` | 63,582 | published + our replication | paper T3 col (3), 'Observations', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:789 | verified |
-| `t3c3_counties` | 2,231 | published + our replication | paper T3 col (3), 'Number of counties', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:789 | verified |
-| `t4c1_black_int` | 2.48 | published + our replication | paper T4 col (1), 'Black × Manufacturing Layoffs', printed p. 560; group notebook cell 10 @ 2b601aa | src/routes/+page.svelte:539 | verified |
+| `t3c3_int_se_pub` | 0.257 | published | paper T3 col (3), 'White × Manufacturing Layoffs (SE)', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:909 | printed value; our replication differs (see DISCREPANCIES) |
+| `t3c3_int_se_grp` | 0.281 | group | paper T3 col (3), 'White × Manufacturing Layoffs (SE)', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:910 | our replication; differs from the printed value (see DISCREPANCIES) |
+| `t3c1_n` | 63,605 | published + our replication | paper T3 col (1), 'Observations', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:137<br>src/routes/+page.svelte:494 | verified |
+| `t3c3_n` | 63,582 | published + our replication | paper T3 col (3), 'Observations', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:868 | verified |
+| `t3c3_counties` | 2,231 | published + our replication | paper T3 col (3), 'Number of counties', printed p. 559; group notebook cell 9 @ 2b601aa | src/routes/+page.svelte:868 | verified |
+| `t4c1_black_int` | 2.48 | published + our replication | paper T4 col (1), 'Black × Manufacturing Layoffs', printed p. 560; group notebook cell 10 @ 2b601aa | src/routes/+page.svelte:555 | verified |
 | `t4c3_black_int` | 1.70 | published + our replication | paper T4 col (3), 'Black × Manufacturing Layoffs', printed p. 560; group notebook cell 10 @ 2b601aa | not used yet | verified |
-| `t5c1_int` | −3.73 | published + our replication | paper T5 col (1), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa | src/routes/+page.svelte:542 | verified |
+| `t5c1_int` | −3.73 | published + our replication | paper T5 col (1), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa | src/routes/+page.svelte:558 | verified |
 | `t5c2_int` | −2.83 | published + our replication | paper T5 col (2), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa | not used yet | verified |
-| `t5c3_int` | −3.97 | published + our replication | paper T5 col (3), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa | src/routes/+page.svelte:543 | verified |
-| `t5c4_int` | 0.79 | published + our replication | paper T5 col (4), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa | src/routes/+page.svelte:544 | verified |
+| `t5c3_int` | −3.97 | published + our replication | paper T5 col (3), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa | src/routes/+page.svelte:559 | verified |
+| `t5c4_int` | 0.79 | published + our replication | paper T5 col (4), 'White × Manufacturing Layoffs', printed p. 561; group notebook cell 11 @ 2b601aa | src/routes/+page.svelte:560 | verified |
 | `t1_white_emp_share` | 0.814 | published + our replication | paper T1 col White, 'Employed share', printed p. 556; group notebook cell 7 @ 2b601aa | not used yet | verified |
 | `t1_white_loss_share` | 0.743 | published + our replication | paper T1 col White, 'Job losses share', printed p. 556; group notebook cell 7 @ 2b601aa | not used yet | verified |
-| `t3c3_p_printed` | 0.046 | our arithmetic: printed SE (= non-clustered robust) | build_data.py results_voters.json table3 col 3 robust_dof it_white p (normal) | src/routes/+page.svelte:507<br>src/routes/+page.svelte:818 | verified |
-| `t3c3_p_cluster` | 0.068 | our replication: county-clustered SE | build_data.py results_voters.json table3 col 3 cluster it_white p (normal); group t-based 0.0682 | src/routes/+page.svelte:163<br>src/routes/+page.svelte:508<br>src/routes/+page.svelte:819 | verified |
-| `t3c3_z_printed` | −2.00 | our arithmetic | b / printed SE, Table 3 col 3 (full precision) | src/routes/+page.svelte:817 | verified |
-| `t3c3_z_cluster` | −1.82 | our arithmetic | b / clustered SE, Table 3 col 3 (full precision) | src/routes/+page.svelte:819 | verified |
-| `t3c3_b_full` | −0.513 | our replication | build_data.py results_voters.json table3 col 3 it_white b (= group -0.5130) | src/routes/+page.svelte:790 | verified |
-| `q_t2c4_lo` | −0.299 | our arithmetic on published values | -0.234 - 1.96 x 0.033 | src/routes/+page.svelte:691 | verified |
-| `q_t2c4_hi` | −0.169 | our arithmetic on published values | -0.234 + 1.96 x 0.033 | src/routes/+page.svelte:692 | verified |
-| `q_t2c4_t` | −7.1 | our arithmetic on published values | -0.234 / 0.033 | src/routes/+page.svelte:693 | verified |
-| `q_dec_gap` | 17.0 | our arithmetic on descriptive values | 17.4 - 0.4 (decile means, rounded) | src/routes/+page.svelte:701 | verified |
-| `q_naive` | 3.98 | our arithmetic (the classmate's, deliberately wrong) | 0.234 x 17.0 | src/routes/+page.svelte:702 | verified |
-| `ext_base_b` | −0.513 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:167<br>src/routes/+page.svelte:569<br>src/routes/+page.svelte:837 | verified |
+| `t3c3_p_printed` | 0.046 | our arithmetic: printed SE (= non-clustered robust) | build_data.py results_voters.json table3 col 3 robust_dof it_white p (normal) | src/routes/+page.svelte:522<br>src/routes/+page.svelte:929 | verified |
+| `t3c3_p_cluster` | 0.068 | our replication: county-clustered SE | build_data.py results_voters.json table3 col 3 cluster it_white p (normal); group t-based 0.0682 | src/routes/+page.svelte:171<br>src/routes/+page.svelte:524<br>src/routes/+page.svelte:931 | verified |
+| `t3c3_z_printed` | −2.00 | our arithmetic | b / printed SE, Table 3 col 3 (full precision) | src/routes/+page.svelte:928 | verified |
+| `t3c3_z_cluster` | −1.82 | our arithmetic | b / clustered SE, Table 3 col 3 (full precision) | src/routes/+page.svelte:930 | verified |
+| `t3c3_b_full` | −0.513 | our replication | build_data.py results_voters.json table3 col 3 it_white b (= group -0.5130) | src/routes/+page.svelte:869 | verified |
+| `q_t2c4_lo` | −0.299 | our arithmetic on published values | -0.234 - 1.96 x 0.033 | src/routes/+page.svelte:726 | verified |
+| `q_t2c4_hi` | −0.169 | our arithmetic on published values | -0.234 + 1.96 x 0.033 | src/routes/+page.svelte:727 | verified |
+| `q_t2c4_t` | −7.1 | our arithmetic on published values | -0.234 / 0.033 | src/routes/+page.svelte:728 | verified |
+| `q_dec_gap` | 17.0 | our arithmetic on descriptive values | 17.4 - 0.4 (decile means, rounded) | src/routes/+page.svelte:736 | verified |
+| `q_naive` | 3.98 | our arithmetic (the classmate's, deliberately wrong) | 0.234 x 17.0 | src/routes/+page.svelte:737 | verified |
+| `ext_base_b` | −0.513 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:175<br>src/routes/+page.svelte:585<br>src/routes/+page.svelte:942<br>src/routes/+page.svelte:968 | verified |
 | `ext_base_se` | 0.281 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | not used yet | verified |
 | `ext_base_p` | 0.068 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | not used yet | verified |
 | `ext_base_lo` | −1.064 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | not used yet | verified |
 | `ext_base_hi` | 0.038 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | not used yet | verified |
-| `ext_sw_b` | −0.049 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:167<br>src/routes/+page.svelte:569<br>src/routes/+page.svelte:826 | verified |
+| `ext_sw_b` | −0.049 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:175<br>src/routes/+page.svelte:585<br>src/routes/+page.svelte:937<br>src/routes/+page.svelte:942 | verified |
 | `ext_sw_se` | 0.283 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | not used yet | verified |
 | `ext_sw_p` | 0.862 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | not used yet | verified |
-| `ext_sw_lo` | −0.603 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:570<br>src/routes/+page.svelte:827 | verified |
-| `ext_sw_hi` | 0.505 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:570<br>src/routes/+page.svelte:827 | verified |
-| `ext_n` | 63,582 | our replication | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:567 | verified |
-| `ext_counties` | 2,231 | our replication | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:568 | verified |
-| `ext_state_terms` | 47 | our replication | pipeline/extension_check.csv state_terms (48 states in sample minus California) | src/routes/+page.svelte:566 | verified |
-| `desc_nat_layoffs_2016` | 6.3 | descriptive (our script) | build_data.py -> states.json years.2016.national.layoffs_all (county average) | src/routes/+page.svelte:197 | verified |
+| `ext_sw_lo` | −0.603 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:586<br>src/routes/+page.svelte:937 | verified |
+| `ext_sw_hi` | 0.505 | our replication (group + local check) | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:586<br>src/routes/+page.svelte:937 | verified |
+| `ext_n` | 63,582 | our replication | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:583<br>src/routes/+page.svelte:955 | verified |
+| `ext_counties` | 2,231 | our replication | group notebook cell 18 @ 2b601aa (4 dp); digits shown from the full-precision re-estimate in pipeline/extension_check.csv (identical to 4 dp) | src/routes/+page.svelte:584 | verified |
+| `ext_state_terms` | 47 | our replication | pipeline/extension_check.csv state_terms (48 states in sample minus California) | src/routes/+page.svelte:582 | verified |
+| `desc_nat_layoffs_2016` | 6.3 | descriptive (our script) | build_data.py -> states.json years.2016.national.layoffs_all (county average) | src/routes/+page.svelte:204 | verified |
 | `desc_nat_counties_2016` | 3,068 | descriptive (our script) | states.json years.2016.national.n_valid.layoffs_all | not used yet | verified |
 | `desc_nat_swing_2016` | −5.9 | descriptive (our script) | states.json years.2016.national.dem_change (county average) | not used yet | verified |
-| `desc_dec_low_y` | −5.3 | descriptive (our script) | binscatter.json 2016|all|raw|all bins[10][0].y | src/routes/+page.svelte:233 | verified |
-| `desc_dec_high_y` | −8.0 | descriptive (our script) | binscatter.json 2016|all|raw|all bins[10][9].y | src/routes/+page.svelte:234 | verified |
-| `desc_dec_low_x` | 0.4 | descriptive (our script) | binscatter.json 2016|all|raw|all bins[10][0].x | src/routes/+page.svelte:700 | verified |
-| `desc_dec_high_x` | 17.4 | descriptive (our script) | binscatter.json 2016|all|raw|all bins[10][9].x | src/routes/+page.svelte:699 | verified |
-| `cmp_match` | 448 | our check | pipeline/comparison.csv status == match | src/routes/+page.svelte:171 | verified |
-| `cmp_total` | 465 | our check | pipeline/comparison.csv rows | src/routes/+page.svelte:173 | verified |
+| `desc_dec_low_y` | −5.3 | descriptive (our script) | binscatter.json 2016|all|raw|all bins[10][0].y | src/routes/+page.svelte:240 | verified |
+| `desc_dec_high_y` | −8.0 | descriptive (our script) | binscatter.json 2016|all|raw|all bins[10][9].y | src/routes/+page.svelte:242 | verified |
+| `desc_dec_low_x` | 0.4 | descriptive (our script) | binscatter.json 2016|all|raw|all bins[10][0].x | src/routes/+page.svelte:735 | verified |
+| `desc_dec_high_x` | 17.4 | descriptive (our script) | binscatter.json 2016|all|raw|all bins[10][9].x | src/routes/+page.svelte:734 | verified |
+| `cmp_match` | 448 | our check | pipeline/comparison.csv status == match | src/routes/+page.svelte:180 | verified |
+| `cmp_total` | 465 | our check | pipeline/comparison.csv rows | src/routes/+page.svelte:179 | verified |
 
 ## Figures and tables
 
@@ -83,4 +83,5 @@ Status `verified` = our replication equals the printed value at the paper's deci
 | Intervals in the county chart | estimate ± 1.96 × SE | our arithmetic on published values | verified (arithmetic) |
 | Survey table | `site.json` survey (Table 3) | published + group notebook cell 9 | coefficients verified; SEs differ (D1), both shown |
 | Extension chart | `site.json` extension | group notebook cell 18 + local re-estimate | verified (identical to 4 dp) |
+| Lead graphic (every table number) | `site.json` comparison | `pipeline/comparison.csv`: printed cells vs group notebook | verified (same file as `cmp_match`) |
 | Imaginary county | made-up numbers | illustration | n/a |
