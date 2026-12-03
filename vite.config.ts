@@ -5,6 +5,8 @@ import { defineConfig } from 'vite';
 // GitHub Pages serves a project site under /<repository-name>/.
 // The deploy workflow sets BASE_PATH; locally it is empty.
 const base = (process.env.BASE_PATH ?? '') as '' | `/${string}`;
+// OUT_DIR builds somewhere other than build/ (to test or package without replacing the existing build).
+const out = process.env.OUT_DIR ?? 'build';
 
 export default defineConfig({
 	plugins: [
@@ -14,7 +16,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter({ fallback: undefined, strict: true }),
+			adapter: adapter({ pages: out, assets: out, fallback: undefined, strict: true }),
 			paths: { base }
 		})
 	]
