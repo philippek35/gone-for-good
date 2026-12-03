@@ -77,6 +77,20 @@ pip install -r pipeline/requirements.txt
 
 On Windows, run step 7 with `python -X utf8` so the console can print minus signs.
 
+## Rebuild the podcast
+
+The audio companion (under the standfirst; transcript in a sheet) is made from `podcast/script.md`:
+
+1. `python podcast/build_elevenlabs.py` writes the parts to voice (`podcast/elevenlabs/part-NN.txt`, each under
+   2,000 characters, numbers in words, delivery tags) and `podcast/transcript.txt`. A part that has been voiced is
+   frozen: the script refuses to change its text.
+2. Voice each part in ElevenLabs (Text to Dialogue, Eleven v4) and save it unchanged as
+   `podcast/audio/raw/part-NN.mp3`.
+3. `python podcast/build_audio.py` (needs numpy and ffmpeg; `pip install imageio-ffmpeg` provides one) joins the
+   recorded parts into `static/podcast/companion.mp3`, brings the analyst's voice to the host's loudness, sets the
+   whole to -16 LUFS and writes `src/lib/data/podcast.json`: chapters, turns with their start times (found from the
+   pauses and checked by each voice's pitch) and the audio's length. Chapters not yet recorded show as such.
+
 ## How numbers reach the page
 
 Text never contains a typed-in result. Each number in the article is written as `<N k="key" />`, which looks up

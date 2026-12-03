@@ -1,6 +1,15 @@
 <!-- Section opening: number, claim headline, standfirst. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import {
+		pod,
+		player,
+		chapterAt,
+		chapterEnd,
+		clock,
+		toggle,
+		playChapter
+	} from '#lib/podcast.svelte.ts';
 
 	let {
 		id,
@@ -9,6 +18,15 @@
 		title,
 		children
 	}: { id: string; n: string; kicker: string; title: string; children: Snippet } = $props();
+
+	// the podcast chapter that talks about this section, if it is recorded
+	const chap = $derived(pod.chapters.findIndex((c) => c.anchor === id && c.start !== null));
+	const len = $derived(chap < 0 ? 0 : chapterEnd(chap) - (pod.chapters[chap].start ?? 0));
+	const here = $derived(chap >= 0 && player.started && chapterAt(player.t) === chap);
+	function hear() {
+		if (here) toggle();
+		else playChapter(chap);
+	}
 
 	// The section number is a link to the section; clicking it also copies that address.
 	let copied = $state(false);
@@ -31,6 +49,31 @@
 			<a class="sec__n" href="#{id}" onclick={copy} title="Copy a link to this section">
 				{n}<span class="visually-hidden">: link to this section</span>
 			</a>{kicker}
+			{#if chap >= 0}
+				<button
+					type="button"
+					class="sec__listen"
+					class:hide={copied}
+					class:on={here && player.playing}
+					onclick={hear}
+				>
+					{#if here && player.playing}
+						<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Playing<span
+							class="visually-hidden"
+						>
+							, press to pause
+						</span>
+					{:else}
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"
+							/>
+						</svg>Listen <span class="num">{clock(len)}</span><span class="visually-hidden">
+							, the audio about this section
+						</span>
+					{/if}
+				</button>
+			{/if}
 			<span class="sec__copied" class:on={copied} role="status">
 				{copied ? 'Link copied' : ''}
 			</span>
@@ -110,6 +153,87 @@
 	.sec__copied.on {
 		opacity: 1;
 		transform: none;
+	}
+	/* "Listen" to the podcast chapter about this section */
+	.sec__listen {
+		margin-left: auto;
+		align-self: center;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		min-height: 1.9rem;
+		padding: 0.2rem 0.4rem;
+		margin-right: -0.4rem;
+		border: 0;
+		border-radius: 4px;
+		background: transparent;
+		color: var(--ink-2);
+		font-size: 0.78rem;
+		font-weight: 600;
+		cursor: pointer;
+		touch-action: manipulation;
+		transition:
+			opacity var(--dur-ui) var(--ease-out),
+			transform var(--dur-press) var(--ease-out),
+			background-color var(--dur-ui) var(--ease-out);
+	}
+	.sec__listen:active {
+		transform: scale(0.96);
+	}
+	.sec__listen.hide {
+		opacity: 0;
+	}
+	.sec__listen svg {
+		width: 0.8rem;
+		height: 0.8rem;
+		fill: currentColor;
+	}
+	.sec__listen .num {
+		color: var(--ink-3);
+		font-weight: 550;
+	}
+	.sec__listen.on {
+		color: var(--ink);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.sec__listen:hover {
+			color: var(--ink);
+			background: var(--paper-2);
+		}
+	}
+	/* three small bars that move while this part is playing */
+	.eq {
+		display: inline-flex;
+		align-items: flex-end;
+		gap: 2px;
+		height: 0.75rem;
+	}
+	.eq i {
+		width: 2.5px;
+		height: 100%;
+		background: currentColor;
+		transform-origin: 50% 100%;
+		animation: eq 0.9s var(--ease-in-out) infinite alternate;
+	}
+	.eq i:nth-child(2) {
+		animation-delay: -0.3s;
+	}
+	.eq i:nth-child(3) {
+		animation-delay: -0.6s;
+	}
+	@keyframes eq {
+		from {
+			transform: scaleY(0.3);
+		}
+		to {
+			transform: scaleY(1);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.eq i {
+			animation: none;
+			transform: scaleY(0.7);
+		}
 	}
 	h2 {
 		font-family: var(--f-serif);

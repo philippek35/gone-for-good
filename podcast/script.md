@@ -2,8 +2,9 @@
 
 Status: **draft for group review**, 3 Dec 2026. Voice test of part 1 only (3 Dec): Eleven v4 on the free
 plan, stock voices Jessica (host) and Brian (analyst), two takes (the first runs 1:41) for 1,723 credits;
-kept in the ElevenLabs history, not downloaded. The rest is not generated. Note from the test: the male
-voice is slightly quieter; level it when the parts are joined.
+kept in the ElevenLabs history. The rest is not generated. Note from the test: the male voice is slightly
+quieter; level it when the parts are joined. Take 1 (1:41) downloaded on 3 Dec as `audio/raw/part-01.mp3`;
+measured, the analyst was 6.3 LU quieter than the host, and `build_audio.py` evens this out.
 Shortened on 3 Dec (evening) so parts 2–7 fit the free credits left this month (8,066 characters to voice,
 8,277 credits left). Sections 1–2 (part 1, already voiced) are unchanged; the build script refuses any
 change to them. What was cut is listed in `factcheck.md`.

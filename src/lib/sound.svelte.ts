@@ -4,7 +4,8 @@
 // answer, one falling note for a wrong one. `pitch` lets a chart play its data: a scrub over
 // lower values sounds lower. The choice is kept in this browser only.
 
-export const sound = $state({ on: false });
+// `hush`: the podcast is playing, so hover and scrub clicks stay quiet over the voices.
+export const sound = $state({ on: false, hush: false });
 
 const KEY = 'gfg-sound';
 let ac: AudioContext | null = null;
@@ -59,7 +60,7 @@ export function loadSound() {
 // sweep across the map stays quiet, a stop on one state gives one click at that state's pitch.
 let pending = 0;
 export function settle(kind: SoundKind = 'tick', pitch = 1, wait = 90) {
-	if (!sound.on || typeof window === 'undefined') return;
+	if (!sound.on || sound.hush || typeof window === 'undefined') return;
 	clearTimeout(pending);
 	pending = window.setTimeout(() => play(kind, pitch), wait);
 }

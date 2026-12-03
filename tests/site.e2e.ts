@@ -384,6 +384,53 @@ test.describe('sound', () => {
 	});
 });
 
+test.describe('podcast', () => {
+	for (const width of [390, 1440] as const) {
+		const touch = width < 768;
+		test.describe(`${width}px`, () => {
+			test.use({ viewport: { width, height: touch ? 844 : 900 }, hasTouch: touch });
+
+			test('listen, keys on the timeline, transcript and the docked player', async ({ page }) => {
+				await open(page);
+				const row = page.locator('.listen');
+				await expect(row.locator('.go')).toContainText(/Listen · \d:\d\d min/);
+				await press(row.locator('.go'), touch);
+				await expect(row.getByRole('button', { name: 'Pause' })).toBeVisible();
+				const played = row.locator('.time').first();
+				await expect.poll(() => played.textContent(), { timeout: 10_000 }).not.toBe('0:00');
+
+				// keys on the timeline: on to the next chapter, then back to the start
+				await row.getByRole('slider', { name: 'Position in the audio' }).focus();
+				// (the audio keeps playing, so allow a few seconds of drift on a busy machine)
+				await page.keyboard.press('PageUp');
+				await expect(played).toHaveText(/^0:(4[89]|5\d)$/);
+				await page.keyboard.press('Home');
+				await expect(played).toHaveText(/^0:0\d$/);
+
+				// the transcript opens in a sheet, lights the turn being heard and plays from a chapter
+				await press(row.getByRole('button', { name: 'Transcript' }), touch);
+				const sheet = page.getByRole('dialog', { name: 'Transcript' });
+				await expect(sheet).toBeVisible();
+				await expect(sheet.locator('.turn.now')).toHaveCount(1);
+				await press(sheet.getByRole('button', { name: /^Play chapter 2 from/ }), touch);
+				await expect(sheet.locator('.ctl__ch')).toHaveText('The question');
+				await expect(sheet.locator('.ctl__t')).toHaveText(/^0:(4[89]|5\d) \//);
+				await page.keyboard.press('Escape');
+				await expect(sheet).toBeHidden();
+				await expect(row.getByRole('button', { name: 'Transcript' })).toBeFocused();
+
+				// a small player docks at the bottom once the Listen row has scrolled away
+				await page.locator('#where').scrollIntoViewIfNeeded();
+				const dock = page.getByRole('region', { name: 'Audio companion' });
+				await expect(dock).toBeVisible();
+				await press(dock.getByRole('button', { name: 'Stop and close the player' }), touch);
+				await expect(dock).toBeHidden();
+				expect(await horizontalOverflow(page)).toBe(0);
+			});
+		});
+	}
+});
+
 test.describe('reduced motion', () => {
 	test.use({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
 

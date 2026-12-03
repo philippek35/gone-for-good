@@ -23,6 +23,9 @@
 	import BallotStory from '#lib/components/BallotStory.svelte';
 	import SurveyTable from '#lib/components/SurveyTable.svelte';
 	import ExtensionChart from '#lib/components/ExtensionChart.svelte';
+	import Listen from '#lib/components/Listen.svelte';
+	import Dock from '#lib/components/Dock.svelte';
+	import Transcript from '#lib/components/Transcript.svelte';
 	import {
 		AUTHORS,
 		COURSE,
@@ -91,13 +94,16 @@
 			</p>
 			<h1>Factory layoffs and the white vote, <span class="nobr">re-examined</span></h1>
 			<div class="mast__grid">
-				<p class="mast__dek">
-					In 2021 Leonardo Baccini and Stephen Weymouth reported that where factories shed jobs,
-					white voters turned away from the Democrats. We re-ran their analysis from their own
-					files. Our code reproduces every county estimate in the paper. The survey result is less
-					certain than printed, and it shrinks towards zero once each state gets its own racial
-					voting gap.
-				</p>
+				<div class="mast__main">
+					<p class="mast__dek">
+						In 2021 Leonardo Baccini and Stephen Weymouth reported that where factories shed jobs,
+						white voters turned away from the Democrats. We re-ran their analysis from their own
+						files. Our code reproduces every county estimate in the paper. The survey result is less
+						certain than printed, and it shrinks towards zero once each state gets its own racial
+						voting gap.
+					</p>
+					<Listen />
+				</div>
 				<div class="mast__side">
 					<p class="mast__by">By {byline}</p>
 					<p class="mast__meta">{COURSE}</p>
@@ -1045,6 +1051,9 @@
 	</Section>
 </main>
 
+<Dock sections={SECTIONS} />
+<Transcript sections={SECTIONS} />
+
 <footer class="foot">
 	<div class="col">
 		<p>Gone for Good · a replication · {PUBLISHED}</p>
@@ -1139,6 +1148,10 @@
 			padding-left: 1.4rem;
 			border-left: 1px solid var(--rule);
 		}
+	}
+	.mast__main {
+		min-width: 0;
+		max-width: 40rem;
 	}
 	.mast__dek {
 		font-size: clamp(1.15rem, 1.02rem + 0.55vw, 1.42rem);
