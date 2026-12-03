@@ -1,23 +1,19 @@
-Speaker 1: [intrigued] Go on.
+Speaker 1: [curious] And the group didn't stop there.
 
-Speaker 2: Every estimate comes with a standard error, a measure of how uncertain it is. In this survey, people in the same county share the same layoffs and the same local shocks, so their answers aren't independent pieces of information. The standard fix is to cluster the standard errors by county. The paper's table note says it does exactly that, and so does the authors' own code.
+Speaker 2: No. The survey model compares voters within counties, but it compares those counties across the whole country. And the gap between how white and non-white Americans vote differs a lot from state to state, for reasons like regional political history.
 
-Speaker 1: [curious] But?
+Speaker 1: So if the states that lost the most factory jobs also happened to have wide racial voting gaps...
 
-Speaker 2: But when the group computed clustered standard errors, they came out larger than the printed ones. For this estimate, zero point two eight one instead of zero point two five seven. The printed numbers match what you get without clustering.
+Speaker 2: [jumping in] ...the estimate could be picking up a regional pattern rather than an effect of layoffs. So the group gave every state its own white versus non-white gap. Now only counties within the same state are compared.
 
-Speaker 1: Does that difference matter?
+Speaker 1: [expectant] And?
 
-Speaker 2: [emphatic] It matters right at the line people care about. With the printed error, the p value is zero point oh four six, just under the usual five percent threshold. With the clustered error it's zero point oh six eight: no longer significant at five percent, only at ten.
+Speaker 2: The estimate falls from minus zero point five one to... minus zero point oh five. Almost zero.
 
-Speaker 1: [surprised] So the main survey result goes from "significant" to "not quite".
+Speaker 1: [skeptical] So layoffs had no effect after all?
 
-Speaker 2: At five percent, yes. And one small detail fits: the paper prints a single star next to this estimate. By the usual convention, one star means significant at ten percent but not at five, which matches the clustered errors, not the printed ones.
+Speaker 2: [firmly] No, and it's important not to jump there. First, the uncertainty is wide: the ninety-five percent interval runs from about minus zero point six to plus zero point five one, and it still contains the paper's original estimate. Second, if layoffs widened the racial gap across a whole state, the state terms would soak up part of the very effect you're looking for.
 
-Speaker 1: So... what happened?
+Speaker 1: [warmly] Okay, let's zoom out. What should a listener take away?
 
-Speaker 2: [sighs] The group doesn't know, and doesn't guess. The website shows both versions side by side, so you can switch between them yourself.
-
-Speaker 1: Does anything else in the survey part hold up?
-
-Speaker 2: Two related results replicate exactly. Compared with white respondents, Black respondents in hard-hit counties were more likely to vote for Clinton. And in a second survey, white respondents in harder-hit areas were gloomier about the national economy and about the chance to get ahead, but no different about their own finances. The authors read that as a grimmer view of the country's economic path and of people's chances, rather than a pocketbook worry.
+Speaker 2: Three things. One: the county results replicate exactly. Where white workers lost factory jobs, the Democrats lost more ground in twenty sixteen. Two: the method's key assumption, that factory towns weren't already drifting away for other reasons, can only be argued, not tested. Three: the survey result, the one about white voters as individuals, is less certain than printed, and it shrinks a lot once each state gets its own gap.

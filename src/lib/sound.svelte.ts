@@ -26,6 +26,10 @@ function context(): AudioContext | null {
 	return ac;
 }
 
+// when the mouse or pen last really moved; a hover sound needs a move, so content scrolling
+// under a still pointer stays silent
+let lastMove = -1e9;
+
 let installed = false;
 /** Read the saved choice; browsers start audio only after a press, so wake it on the first one. */
 export function loadSound() {
@@ -41,6 +45,19 @@ export function loadSound() {
 	};
 	document.addEventListener('pointerdown', wake, { passive: true });
 	document.addEventListener('keydown', wake);
+	document.addEventListener(
+		'pointermove',
+		(e) => {
+			if (e.pointerType !== 'touch') lastMove = performance.now();
+		},
+		{ passive: true }
+	);
+}
+
+/** A sound for pointing at a data mark: only when the pointer itself has just moved. */
+export function hover(kind: SoundKind = 'tick', pitch = 1) {
+	if (performance.now() - lastMove > 150) return;
+	play(kind, pitch);
 }
 
 export function setSound(on: boolean) {
@@ -60,8 +77,10 @@ export function play(kind: SoundKind = 'tick', pitch = 1) {
 	const now = a.currentTime;
 	// a fast scrub would otherwise rattle
 	if (kind === 'tick') {
-		if (now - lastTick < 0.028) return;
-		lastTick = now;
+		// wall-clock time: the audio clock stands still until the first press wakes it
+		const ms = performance.now();
+		if (ms - lastTick < 28) return;
+		lastTick = ms;
 	}
 	const p = Math.min(2, Math.max(0.5, pitch));
 	const t = now + 0.004;

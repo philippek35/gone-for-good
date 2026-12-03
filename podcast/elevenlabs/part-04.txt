@@ -1,19 +1,19 @@
-Speaker 1: What do they find, county by county?
-
-Speaker 2: In the main model, which compares counties within the same state: for each additional layoff of a white worker per hundred workers, the Democratic share fell by just under a quarter of a percentage point more. The estimate is minus zero point two three four. For non-white workers' layoffs it goes the other way: plus zero point one eight five.
-
-Speaker 1: [intrigued] Opposite signs.
-
-Speaker 2: Opposite signs. And this is where the replication comes in. The group rewrote the authors' code in Python and ran it on the authors' data. Every coefficient and every standard error in the paper's county tables came out the same.
-
-Speaker 1: [surprised] Every one?
-
-Speaker 2: Every one in the county tables. Across all seven tables of the paper, four hundred and forty-eight of four hundred and sixty-five numbers match exactly. Most of the rest are survey standard errors, and we'll come to those.
-
 Speaker 1: Is the county result stable?
 
-Speaker 2: Mostly, with two things worth knowing. First, when the model also holds fixed the white share of each county's population, the estimate for white workers' layoffs falls from minus zero point two three four to minus zero point one four five. That's a drop of thirty-eight percent. The paper's text calls it "roughly twenty-five percent"; its own table gives the larger figure.
+Speaker 2: Mostly, with two things worth knowing. First, when the model also holds fixed the white share of each county's population, the estimate falls from minus zero point two three four to minus zero point one four five. That's a drop of thirty-eight percent. The paper's text calls it "roughly twenty-five percent"; its own table gives the larger figure. [gently] Small, but it's the kind of thing a replication is for. Second, timing. In twenty twelve the estimate is minus zero point one oh two, less than half the twenty sixteen size. In two thousand eight, when a Republican held the White House, it's close to zero: minus zero point oh one eight. The authors read this as voters punishing the party in power, most of all in twenty sixteen.
 
-Speaker 1: [skeptical] A small thing.
+Speaker 1: But all of this compares counties. It doesn't tell us who actually changed their vote.
 
-Speaker 2: [gently] Small, but it's the kind of thing a replication is for. Second, timing. In twenty twelve the estimate is minus zero point one oh two, less than half the twenty sixteen size. In two thousand eight, when a Republican held the White House, it's close to zero: minus zero point oh one eight. The authors read this as voters punishing the party in power, and more strongly in twenty sixteen than in twenty twelve, when, as they put it, the Republican challenger was less reactionary.
+Speaker 2: Right. And that trap has a name: the ecological fallacy. If a county's Democratic vote falls from fifty to forty-five, the total can't tell you whether five white voters switched or five non-white voters did.
+
+Speaker 1: So you need data on individuals.
+
+Speaker 2: Which is why the second half of the paper uses a large survey, the Cooperative Congressional Election Study. It asked about sixty-three thousand six hundred Americans after the twenty sixteen election how they voted, and recorded their race and their county. The authors compare white and non-white respondents in the same county. Everyone there faces the same layoffs, so the question becomes: is the gap between white and non-white voters wider in counties that lost more factory jobs?
+
+Speaker 1: Is it?
+
+Speaker 2: In the paper's fullest model, yes. For each additional layoff per hundred workers, white respondents were about half a percentage point less likely than non-white respondents in the same county to vote for Hillary Clinton. The estimate is minus zero point five one.
+
+Speaker 1: [curious] Is that significant?
+
+Speaker 2: Well... that's where it gets interesting.

@@ -60,6 +60,37 @@ Checked 3 Dec 2026 for `script.md`. Claim numbers match the square brackets in t
 | 39 | What would settle it | site 10 | checked |
 | 40 | "most lost US manufacturing jobs are gone for good" | paper p. 564, conclusion | checked (three-word quote in the script) |
 
+## Shortened version (3 Dec, evening)
+
+The script was cut from about 1,890 to about 1,540 words so the parts still to voice fit the free
+credits left this month. Sections 1–2 (part 1, already voiced) did not change. Claim numbers stay as
+above; what changed:
+
+- **No longer in the script:** 9 (average 6.3 layoffs per 100 workers), 10 (highest state averages),
+  30 (Black respondents), 31 (second survey, outlook), 39 (what would settle it). All five stay on the
+  website.
+- **Shortened, re-checked against the same sources:**
+  - 7–8: "divide by its workforce in an earlier year"; "the data come from the US Census Bureau and
+    record the race of each laid-off worker" (paper p. 554; note 22; note 23 for non-Hispanic white).
+  - 12: confounders now "such as age, education and racial make-up" (our framing, worded as "could").
+  - 13: the instrument in one sentence, plus "the estimate then uses only the part of the layoffs that
+    this prediction explains" (the standard reading of instrumental variables; site section 04).
+  - 18: "Across all seven tables, 448 of 465 numbers match exactly" (registry `cmp_match`).
+  - 19: "the estimate falls from minus 0.234 to minus 0.145" (same registry keys).
+  - 21: now "the authors read this as voters punishing the party in power, most of all in 2016". Source:
+    paper p. 550, "voters penalize Democratic incumbents more for white worker layoffs than for non-white
+    layoffs, especially in 2016". The "less reactionary" quote (p. 554) is no longer used.
+  - 22: the illustration is now a fall from fifty to forty-five Democratic votes; same point.
+  - 29: the sentence about switching between both versions on the website was dropped.
+  - 33: "47 extra terms" was dropped; "every state gets its own white–non-white gap" stays.
+  - 36: the general line "not finding an effect isn't the same as showing there is none" was dropped;
+    the wide interval (35) and the state-terms reasoning (36) stay.
+  - 38: takeaway one now reads "the county results replicate exactly. Where white workers lost factory
+    jobs, the Democrats lost more ground in 2016"; takeaway two names "the method's key assumption".
+- **Checked mechanically:** `build_elevenlabs.py` rebuilt all parts (54 turns, every delivery cue
+  matched once, no digit left in the spoken text), part 1 is byte-for-byte the voiced version
+  (sha256 `82953ce6…`), and parts 2–7 come to 8,066 characters.
+
 ## Arithmetic re-done for this script
 
 - 0.234: "just under a quarter" (0.25 would overstate by 7%).
@@ -69,7 +100,9 @@ Checked 3 Dec 2026 for `script.md`. Claim numbers match the square brackets in t
 
 ## Open points for the group
 
-1. Approve or rewrite the script before any audio is made (credits).
+1. Approve or rewrite the script before any more audio is made (credits). Part 1 is voiced; changing
+   its text means voicing it again (1,723 credits), which the free credits left this month do not cover
+   together with parts 2–7.
 2. Pronunciation: Baccini is "ba-CHEE-nee". If the voice gets it wrong, the ElevenLabs version can
    spell it "Bacheeni" in that one line.
 3. Course rules: PS4 encourages AI for the technical side and asks that nothing costs money.

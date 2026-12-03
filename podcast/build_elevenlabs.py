@@ -18,6 +18,7 @@ Run from the website folder:  python podcast/build_elevenlabs.py
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -78,12 +79,9 @@ DELIVERY: list[tuple[str, str, str]] = [
     ("Here's the raw picture.", "Here's the raw picture.", "So, here's the raw picture."),
     ("=Case closed, then?", "Case closed, then?", "[half-joking] Case closed, then?"),
     ("really the heart of the paper", "No. And that's really", "[laughs softly] No. And that's, uh, really"),
-    ("So a factory town is predicted", "So a factory town", "[thinking aloud] So a factory town"),
     ("It needs two things.", "It needs two things.", "Well, it needs two things."),
-    ("It needs two things.", "And that second condition can't", "And that second condition... can't"),
+    ("It needs two things.", "That can't be tested.", "That... can't be tested."),
     ("=Opposite signs.", "Opposite signs.", "[intrigued] Opposite signs."),
-    ("=Every one?", "Every one?", "[surprised] Every one?"),
-    ("=A small thing.", "A small thing.", "[skeptical] A small thing."),
     ("Small, but it's the kind of thing", "Small, but", "[gently] Small, but"),
     ("Right, and that trap has a name", "Right, and that trap", "Right. And that trap"),
     ("=Is that significant?", "Is that significant?", "[curious] Is that significant?"),
@@ -100,12 +98,16 @@ DELIVERY: list[tuple[str, str, str]] = [
     ("The estimate falls from", "to minus zero point oh five", "to... minus zero point oh five"),
     ("So layoffs had no effect after all?", "So layoffs", "[skeptical] So layoffs"),
     ("No, and it's important not to jump there.", "No, and it's", "[firmly] No, and it's"),
-    ("So the honest summary is...", "So the honest", "[thoughtful] So the honest"),
     ("Let's zoom out.", "Let's zoom out.", "[warmly] Okay, let's zoom out."),
-    ("=And what would settle it?", "And what would settle it?", "[curious] And what would settle it?"),
     ("What they did to American politics", "What they did", "[thoughtful] What they did"),
     ("The charts, every number", "The charts", "[warmly] The charts"),
 ]
+
+# Parts already voiced in ElevenLabs: their text must not change, or audio and transcript would
+# differ. sha256 of the part file as it was generated.
+FROZEN = {
+    "part-01.txt": "82953ce627d7bdba63585fc53b67a328e5ee7c57dc709df6495f8f43b2395981",  # voiced 3 Dec 2026
+}
 
 SPEAKER = {"HOST": "Speaker 1", "ANALYST": "Speaker 2"}
 VOICE = {"HOST": "HOST_VOICE_ID", "ANALYST": "ANALYST_VOICE_ID"}
@@ -182,14 +184,21 @@ def main() -> None:
 
     outdir = HERE / "elevenlabs"
     outdir.mkdir(exist_ok=True)
+    plan = parts(turns)
+    texts = {
+        f"part-{i:02d}.txt": "\n\n".join(f"{SPEAKER[t['who']]}: {t['voiced']}" for t in p) + "\n"
+        for i, p in enumerate(plan, 1)
+    }
+    # a part that has already been voiced must keep its exact text; checked before writing anything
+    for name, digest in FROZEN.items():
+        if hashlib.sha256(texts.get(name, "").encode("utf-8")).hexdigest() != digest:
+            raise SystemExit(f"{name} has already been voiced and its text would change; nothing written")
     for old in outdir.glob("part-*.txt"):
         old.unlink()
-    plan = parts(turns)
     manifest = []
     for i, p in enumerate(plan, 1):
         name = f"part-{i:02d}.txt"
-        lines = [f"{SPEAKER[t['who']]}: {t['voiced']}" for t in p]
-        (outdir / name).write_text("\n\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        (outdir / name).write_text(texts[name], encoding="utf-8", newline="\n")
         chars = sum(len(t["voiced"]) for t in p)
         manifest.append(
             {
@@ -218,6 +227,7 @@ def main() -> None:
     total = sum(m["characters"] for m in manifest)
     print(f"{len(turns)} turns, {words} words (~{words / 155:.1f} min at 155 words a minute)")
     print(f"{len(manifest)} parts, {total} characters in all")
+    print(f"still to voice: {sum(m['characters'] for m in manifest if m['file'] not in FROZEN)} characters")
     for m in manifest:
         print(f"  {m['file']}: {m['characters']:>5} characters  {' / '.join(m['sections'])}")
 

@@ -14,7 +14,7 @@
 	import { pick } from '#lib/pick.svelte.ts';
 	import { drawIn } from '#lib/drawin.ts';
 	import { tick } from '#lib/haptics.ts';
-	import { play } from '#lib/sound.svelte.ts';
+	import { play, hover } from '#lib/sound.svelte.ts';
 
 	type Metric = 'layoffs_all' | 'layoffs_white' | 'layoffs_nonwhite' | 'dem_change';
 	type Year = '2008' | '2012' | '2016';
@@ -174,8 +174,18 @@
 		if (next) svgEl?.querySelector<SVGGElement>(`[data-state="${next}"]`)?.focus();
 	}
 
+	// pitch of a state's click: lower for more layoffs, or for a bigger Democratic loss
+	function pitchOf(s: StateRow) {
+		const v = s[metric];
+		if (!Number.isFinite(v)) return 1;
+		const [lo, hi] = (scale as unknown as { domain(): number[] }).domain();
+		const t = metric === 'dem_change' ? ((v as number) - lo) / (hi - lo) : 1 - (v as number) / hi;
+		return 0.65 * (1.5 / 0.65) ** Math.min(1, Math.max(0, t));
+	}
+
 	function showTip(e: PointerEvent, s: StateRow) {
 		if (e.pointerType === 'touch' || !wrapEl) return;
+		if (tip?.s !== s) hover('tick', pitchOf(s));
 		const r = wrapEl.getBoundingClientRect();
 		tip = { x: e.clientX - r.left, y: e.clientY - r.top, s };
 	}

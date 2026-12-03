@@ -4,6 +4,7 @@
 	import { numbers } from '#lib/data.ts';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { hl, point, unpoint, pin, installUnpin } from '#lib/link.svelte.ts';
+	import { hover } from '#lib/sound.svelte.ts';
 
 	let { k, link = false }: { k: string; link?: boolean } = $props();
 	const e = $derived(numbers[k]);
@@ -42,7 +43,9 @@
 		title={`${e.source}. ${e.locator}`}
 		data-k={k}
 		onpointerenter={(ev) => {
-			if (ev.pointerType !== 'touch') point(k);
+			if (ev.pointerType === 'touch') return;
+			point(k);
+			hover('tick', 1.25);
 		}}
 		onpointerleave={(ev) => {
 			if (ev.pointerType !== 'touch') unpoint(k);

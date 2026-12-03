@@ -5,6 +5,7 @@
 	import { fmt } from '#lib/format.ts';
 	import { drawIn } from '#lib/drawin.ts';
 	import { hl } from '#lib/link.svelte.ts';
+	import { hover } from '#lib/sound.svelte.ts';
 
 	const ROWS = [
 		{ id: 'T2(4)', label: '2016, baseline', sub: 'Table 2, col. 4', key: 't2c4_white_b' },
@@ -66,7 +67,11 @@
 				tabindex="0"
 				role="img"
 				aria-label="{r.label}: {fmt(r.b, 3)}, interval {fmt(r.lo, 3)} to {fmt(r.hi, 3)}"
-				onpointerenter={() => (active = i)}
+				onpointerenter={() => {
+					active = i;
+					// a more negative estimate clicks lower
+					hover('tick', 2 ** (r.b * 3));
+				}}
 				onpointerleave={(e) => {
 					if (e.pointerType !== 'touch') active = null;
 				}}

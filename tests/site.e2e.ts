@@ -328,16 +328,20 @@ test.describe('gestures by mouse', () => {
 test.describe('sound', () => {
 	test.use({ viewport: { width: 1440, height: 900 } });
 
-	test('off by default, plays only once switched on, and the choice is kept', async ({ page }) => {
+	test('off by default, plays once on (not while scrolling), and the choice is kept', async ({
+		page
+	}) => {
 		// count the synthesised notes actually started
 		await page.addInitScript(() => {
 			const w = window as unknown as { plays: number };
 			w.plays = 0;
-			const start = OscillatorNode.prototype.start;
-			OscillatorNode.prototype.start = function (...a: [number?]) {
-				w.plays++;
-				return start.apply(this, a);
-			};
+			for (const C of [OscillatorNode, AudioBufferSourceNode]) {
+				const start = C.prototype.start as (...a: number[]) => void;
+				C.prototype.start = function (this: AudioScheduledSourceNode, ...a: number[]) {
+					w.plays++;
+					return start.apply(this, a);
+				};
+			}
 		});
 		await open(page);
 		const plays = () => page.evaluate(() => (window as unknown as { plays: number }).plays);
@@ -354,6 +358,23 @@ test.describe('sound', () => {
 		await page.locator('.vd .steps').focus();
 		await page.keyboard.press('ArrowRight');
 		await expect.poll(plays).toBeGreaterThan(afterSwitch);
+
+		// pointing at a state on the map clicks; the page scrolling under a still mouse does not
+		const wa = page.locator('[data-state="WA"]');
+		await wa.scrollIntoViewIfNeeded();
+		const b = (await wa.boundingBox())!;
+		await page.mouse.move(b.x - 20, b.y + b.height / 2);
+		const beforeHover = await plays();
+		await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
+		await expect.poll(plays).toBeGreaterThan(beforeHover);
+		await page.waitForTimeout(300);
+		const beforeScroll = await plays();
+		for (let i = 0; i < 30; i++) {
+			await page.mouse.wheel(0, 120);
+			await page.waitForTimeout(30);
+		}
+		await page.waitForTimeout(300);
+		expect(await plays()).toBe(beforeScroll);
 
 		await page.reload();
 		await expect(page.getByRole('button', { name: 'Sound effects' })).toHaveAttribute(

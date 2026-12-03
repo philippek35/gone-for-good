@@ -14,50 +14,40 @@ Analyst: The authors argue that for some white voters, losing factory work wasn'
 Measuring the layoffs
 
 Host: How do you even measure "deindustrialization" in a county?
-Analyst: With a count. Take a county's manufacturing layoffs over the four years before an election and divide by the size of its workforce in an earlier year. A value of 6 means six factory layoffs for every hundred workers. The data come from the US Census Bureau, and they record the race of each laid-off worker, so layoffs can be split into those of white workers and those of non-white workers. White, here, means non-Hispanic white.
-Host: And how large are the numbers?
-Analyst: Before the 2016 election, the average county lost about 6.3 factory jobs per hundred workers. The highest state averages were in Indiana, Alabama and South Carolina.
+Analyst: With a count. Take a county's manufacturing layoffs over the four years before an election and divide by its workforce in an earlier year. A value of 6 means six factory layoffs for every hundred workers. The data come from the US Census Bureau and record the race of each laid-off worker, so layoffs can be split into those of white and of non-white workers. White, here, means non-Hispanic white.
 
 A pattern is not a cause
 
 Host: And the votes?
 Analyst: Here's the raw picture. Sort all counties by their layoffs and cut them into ten equal groups. In 2016 the Democratic share fell almost everywhere. But in the tenth of counties with the fewest layoffs it fell by 5.3 points, and in the tenth with the most, by 8 points.
 Host: Case closed, then?
-Analyst: No. And that's really the heart of the paper. Counties with lots of factory jobs differ in many ways: the age of the people who live there, their education, the racial make-up. Any of those could move the vote on its own. A comparison like this shows that two things go together. It doesn't show that one causes the other.
+Analyst: No. And that's really the heart of the paper. Factory counties differ in many ways, such as age, education and racial make-up, and any of those could move the vote on its own. A comparison like this shows that two things go together, not that one causes the other.
 
 How the authors isolate layoffs
 
 Host: So how do the authors get around that?
-Analyst: They use what economists call an instrument. Instead of each county's actual layoffs, they use a prediction of them. The prediction multiplies two things: how much of the county's work was in manufacturing back in 2011, and how fast manufacturing shed workers in the rest of the country afterwards.
-Host: So a factory town is predicted to lose more jobs when factories everywhere cut back.
-Analyst: Whatever happens locally, yes. And the estimate then uses only the part of layoffs that this prediction explains.
+Analyst: They use what economists call an instrument. Instead of each county's actual layoffs, they use a prediction: how much of the county's work was in manufacturing back in 2011, times how fast manufacturing shed workers in the rest of the country afterwards. The estimate then uses only the part of the layoffs that this prediction explains.
 Host: Does that work?
-Analyst: It needs two things. First, the prediction has to track the real layoffs. That can be checked, and it does, very strongly: the usual test statistic is about 234, where researchers start to worry below 10. Second, the 2011 factory share must affect the vote only through the later layoffs. If factory towns were already drifting away from the Democrats for other reasons, the method would mistake that drift for an effect of layoffs. And that second condition can't be tested. It has to be argued.
+Analyst: It needs two things. First, the prediction has to track the real layoffs. That can be checked, and it does, very strongly: the usual test statistic is about 234, where researchers start to worry below 10. Second, the 2011 factory share must affect the vote only through the later layoffs. If factory towns were drifting away from the Democrats anyway, the method would mistake that drift for an effect of layoffs. That can't be tested. It has to be argued.
 
 The county results, re-run
 
 Host: What do they find, county by county?
 Analyst: In the main model, which compares counties within the same state: for each additional layoff of a white worker per hundred workers, the Democratic share fell by just under a quarter of a percentage point more. The estimate is minus 0.234. For non-white workers' layoffs it goes the other way: plus 0.185.
 Host: Opposite signs.
-Analyst: Opposite signs. And this is where the replication comes in. The group rewrote the authors' code in Python and ran it on the authors' data. Every coefficient and every standard error in the paper's county tables came out the same.
-Host: Every one?
-Analyst: Every one in the county tables. Across all seven tables of the paper, 448 of 465 numbers match exactly. Most of the rest are survey standard errors, and we'll come to those.
+Analyst: Opposite signs. And this is where the replication comes in. The group rewrote the authors' code in Python and ran it on the authors' data. Every coefficient and every standard error in the paper's county tables came out the same. Across all seven tables, 448 of 465 numbers match exactly. Most of the rest are survey standard errors, and we'll come to those.
 
 How stable the county result is
 
 Host: Is the county result stable?
-Analyst: Mostly, with two things worth knowing. First, when the model also holds fixed the white share of each county's population, the estimate for white workers' layoffs falls from minus 0.234 to minus 0.145. That's a drop of 38 percent. The paper's text calls it "roughly 25%"; its own table gives the larger figure.
-Host: A small thing.
-Analyst: Small, but it's the kind of thing a replication is for. Second, timing. In 2012 the estimate is minus 0.102, less than half the 2016 size. In 2008, when a Republican held the White House, it's close to zero: minus 0.018. The authors read this as voters punishing the party in power, and more strongly in 2016 than in 2012, when, as they put it, the Republican challenger was less reactionary.
+Analyst: Mostly, with two things worth knowing. First, when the model also holds fixed the white share of each county's population, the estimate falls from minus 0.234 to minus 0.145. That's a drop of 38 percent. The paper's text calls it "roughly 25%"; its own table gives the larger figure. Small, but it's the kind of thing a replication is for. Second, timing. In 2012 the estimate is minus 0.102, less than half the 2016 size. In 2008, when a Republican held the White House, it's close to zero: minus 0.018. The authors read this as voters punishing the party in power, most of all in 2016.
 
 From places to people
 
 Host: But all of this compares counties. It doesn't tell us who actually changed their vote.
-Analyst: Right, and that trap has a name: the ecological fallacy. Picture a county with a hundred voters, sixty white and forty non-white. Last time, fifty voted for the Democrat. This time, forty-five. Did five white voters switch? Or five non-white voters? The county total reads forty-five either way.
+Analyst: Right, and that trap has a name: the ecological fallacy. If a county's Democratic vote falls from fifty to forty-five, the total can't tell you whether five white voters switched or five non-white voters did.
 Host: So you need data on individuals.
-Analyst: Which is why the second half of the paper uses a large survey, the Cooperative Congressional Election Study. It asked about 63,600 Americans after the 2016 election how they voted, and recorded their race and their county.
-Host: How do the authors use it?
-Analyst: They compare white and non-white respondents who live in the same county. Everyone in a county faces the same layoffs, so the question becomes: is the gap between white and non-white voters wider in counties that lost more factory jobs?
+Analyst: Which is why the second half of the paper uses a large survey, the Cooperative Congressional Election Study. It asked about 63,600 Americans after the 2016 election how they voted, and recorded their race and their county. The authors compare white and non-white respondents in the same county. Everyone there faces the same layoffs, so the question becomes: is the gap between white and non-white voters wider in counties that lost more factory jobs?
 Host: Is it?
 Analyst: In the paper's fullest model, yes. For each additional layoff per hundred workers, white respondents were about half a percentage point less likely than non-white respondents in the same county to vote for Hillary Clinton. The estimate is minus 0.51.
 Host: Is that significant?
@@ -66,37 +56,31 @@ Analyst: Well. That's where it gets interesting.
 The replication's main finding
 
 Host: Go on.
-Analyst: Every estimate comes with a standard error, a measure of how uncertain it is. In this survey, people in the same county share the same layoffs and the same local shocks, so their answers aren't independent pieces of information. The standard fix is to cluster the standard errors by county. The paper's table note says it does exactly that, and so does the authors' own code.
+Analyst: Every estimate comes with a standard error, a measure of how uncertain it is. People in the same county share the same layoffs and the same local shocks, so their answers aren't independent pieces of information. The standard fix is to cluster the standard errors by county. The paper's table note says it does exactly that, and so does the authors' own code.
 Host: But?
 Analyst: But when the group computed clustered standard errors, they came out larger than the printed ones. For this estimate, 0.281 instead of 0.257. The printed numbers match what you get without clustering.
 Host: Does that difference matter?
 Analyst: It matters right at the line people care about. With the printed error, the p-value is 0.046, just under the usual five percent threshold. With the clustered error it's 0.068: no longer significant at five percent, only at ten.
 Host: So the main survey result goes from "significant" to "not quite".
-Analyst: At five percent, yes. And one small detail fits: the paper prints a single star next to this estimate. By the usual convention, one star means significant at ten percent but not at five, which matches the clustered errors, not the printed ones.
+Analyst: At five percent, yes. And one detail fits: the paper prints a single star next to this estimate. By the usual convention, one star means significant at ten percent but not at five, which matches the clustered errors, not the printed ones.
 Host: So what happened?
-Analyst: The group doesn't know, and doesn't guess. The website shows both versions side by side, so you can switch between them yourself.
-Host: Does anything else in the survey part hold up?
-Analyst: Two related results replicate exactly. Compared with white respondents, Black respondents in hard-hit counties were more likely to vote for Clinton. And in a second survey, white respondents in harder-hit areas were gloomier about the national economy and about the chance to get ahead, but no different about their own finances. The authors read that as a grimmer view of the country's economic path and of people's chances, rather than a pocketbook worry.
+Analyst: The group doesn't know, and doesn't guess.
 
 The extension
 
 Host: And the group didn't stop there.
 Analyst: No. The survey model compares voters within counties, but it compares those counties across the whole country. And the gap between how white and non-white Americans vote differs a lot from state to state, for reasons like regional political history.
 Host: So if the states that lost the most factory jobs also happened to have wide racial voting gaps...
-Analyst: ...the estimate could be picking up a regional pattern rather than an effect of layoffs. So the group gave every state its own white–non-white gap. That's 47 extra terms. Now only counties within the same state are compared.
+Analyst: ...the estimate could be picking up a regional pattern rather than an effect of layoffs. So the group gave every state its own white–non-white gap. Now only counties within the same state are compared.
 Host: And?
 Analyst: The estimate falls from minus 0.51 to minus 0.05. Almost zero.
 Host: So layoffs had no effect after all?
-Analyst: No, and it's important not to jump there. Three reasons. First, the uncertainty is wide: the 95 percent interval runs from about minus 0.60 to plus 0.51, and it still contains the paper's original estimate. Second, if layoffs widened the racial gap across a whole state, the state terms would soak up part of the very effect you're looking for. Third, not finding an effect isn't the same as showing there is none.
-Host: So the honest summary is...
-Analyst: The survey evidence is more fragile than the paper suggests. It depends on how the standard errors are computed, and on whether states are compared with each other.
+Analyst: No, and it's important not to jump there. First, the uncertainty is wide: the 95 percent interval runs from about minus 0.60 to plus 0.51, and it still contains the paper's original estimate. Second, if layoffs widened the racial gap across a whole state, the state terms would soak up part of the very effect you're looking for.
 
 What to take away
 
 Host: Let's zoom out. What should a listener take away?
-Analyst: Three things. One: the county results replicate exactly. Where white workers lost factory jobs, the Democrats lost more ground in 2016, and the method passes the test that can be run. Two: its key assumption, that factory towns weren't already drifting away for other reasons, can only be argued, not tested. Three: the survey result, the one that speaks most directly about white voters as individuals, is less certain than printed, and it shrinks a lot once each state gets its own gap.
-Host: And what would settle it?
-Analyst: Following the same voters over time, before and after a local plant closes. Checking that the predicted layoffs don't "predict" vote changes from before they happened. And looking at later elections, because three elections can't separate one candidate from the general habit of punishing the party in power.
+Analyst: Three things. One: the county results replicate exactly. Where white workers lost factory jobs, the Democrats lost more ground in 2016. Two: the method's key assumption, that factory towns weren't already drifting away for other reasons, can only be argued, not tested. Three: the survey result, the one about white voters as individuals, is less certain than printed, and it shrinks a lot once each state gets its own gap.
 
 Close
 

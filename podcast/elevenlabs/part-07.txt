@@ -1,19 +1,5 @@
-Speaker 1: [curious] And the group didn't stop there.
+Speaker 1: The paper's title turns up again in its conclusion: the authors write that most of the manufacturing jobs America lost are "gone for good".
 
-Speaker 2: No. The survey model compares voters within counties, but it compares those counties across the whole country. And the gap between how white and non-white Americans vote differs a lot from state to state, for reasons like regional political history.
+Speaker 2: [thoughtful] What they did to American politics is still an open question. Which is exactly why it's worth re-running.
 
-Speaker 1: So if the states that lost the most factory jobs also happened to have wide racial voting gaps...
-
-Speaker 2: [jumping in] ...the estimate could be picking up a regional pattern rather than an effect of layoffs. So the group gave every state its own white versus non-white gap. That's forty-seven extra terms. Now only counties within the same state are compared.
-
-Speaker 1: [expectant] And?
-
-Speaker 2: The estimate falls from minus zero point five one to... minus zero point oh five. Almost zero.
-
-Speaker 1: [skeptical] So layoffs had no effect after all?
-
-Speaker 2: [firmly] No, and it's important not to jump there. Three reasons. First, the uncertainty is wide: the ninety-five percent interval runs from about minus zero point six to plus zero point five one, and it still contains the paper's original estimate. Second, if layoffs widened the racial gap across a whole state, the state terms would soak up part of the very effect you're looking for. Third, not finding an effect isn't the same as showing there is none.
-
-Speaker 1: [thoughtful] So the honest summary is...
-
-Speaker 2: The survey evidence is more fragile than the paper suggests. It depends on how the standard errors are computed, and on whether states are compared with each other.
+Speaker 1: [warmly] The charts, every number and three exam-style questions are on the website. Thanks for listening.

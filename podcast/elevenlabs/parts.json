@@ -45,22 +45,14 @@
         "3. Measuring the layoffs",
         "4. A pattern is not a cause"
       ],
-      "characters": 1426,
+      "characters": 1119,
       "inputs": [
         {
           "text": "[curious] Hm. How do you even measure \"deindustrialization\" in a county?",
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "[matter-of-fact] With a count. Take a county's manufacturing layoffs over the four years before an election and divide by the size of its workforce in an earlier year. A value of six means six factory layoffs for every hundred workers. The data come from the US Census Bureau, and they record the race of each laid-off worker, so layoffs can be split into those of white workers and those of non-white workers. White, here, means non-Hispanic white.",
-          "voice_id": "ANALYST_VOICE_ID"
-        },
-        {
-          "text": "And how large are the numbers?",
-          "voice_id": "HOST_VOICE_ID"
-        },
-        {
-          "text": "Before the twenty sixteen election, the average county lost about six point three factory jobs per hundred workers. The highest state averages were in Indiana, Alabama and South Carolina.",
+          "text": "[matter-of-fact] With a count. Take a county's manufacturing layoffs over the four years before an election and divide by its workforce in an earlier year. A value of six means six factory layoffs for every hundred workers. The data come from the US Census Bureau and record the race of each laid-off worker, so layoffs can be split into those of white and of non-white workers. White, here, means non-Hispanic white.",
           "voice_id": "ANALYST_VOICE_ID"
         },
         {
@@ -76,7 +68,7 @@
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "[laughs softly] No. And that's, uh, really the heart of the paper. Counties with lots of factory jobs differ in many ways: the age of the people who live there, their education, the racial make-up. Any of those could move the vote on its own. A comparison like this shows that two things go together. It doesn't show that one causes the other.",
+          "text": "[laughs softly] No. And that's, uh, really the heart of the paper. Factory counties differ in many ways, such as age, education and racial make-up, and any of those could move the vote on its own. A comparison like this shows that two things go together, not that one causes the other.",
           "voice_id": "ANALYST_VOICE_ID"
         }
       ]
@@ -84,24 +76,17 @@
     {
       "file": "part-03.txt",
       "sections": [
-        "5. How the authors isolate layoffs"
+        "5. How the authors isolate layoffs",
+        "6. The county results, re-run"
       ],
-      "characters": 1113,
+      "characters": 1712,
       "inputs": [
         {
           "text": "So how do the authors get around that?",
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "They use what economists call an instrument. Instead of each county's actual layoffs, they use a prediction of them. The prediction multiplies two things: how much of the county's work was in manufacturing back in twenty eleven, and how fast manufacturing shed workers in the rest of the country afterwards.",
-          "voice_id": "ANALYST_VOICE_ID"
-        },
-        {
-          "text": "[thinking aloud] So a factory town is predicted to lose more jobs when factories everywhere cut back.",
-          "voice_id": "HOST_VOICE_ID"
-        },
-        {
-          "text": "Whatever happens locally, yes. And the estimate then uses only the part of layoffs that this prediction explains.",
+          "text": "They use what economists call an instrument. Instead of each county's actual layoffs, they use a prediction: how much of the county's work was in manufacturing back in twenty eleven, times how fast manufacturing shed workers in the rest of the country afterwards. The estimate then uses only the part of the layoffs that this prediction explains.",
           "voice_id": "ANALYST_VOICE_ID"
         },
         {
@@ -109,19 +94,9 @@
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "Well, it needs two things. First, the prediction has to track the real layoffs. That can be checked, and it does, very strongly: the usual test statistic is about two hundred and thirty-four, where researchers start to worry below ten. Second, the twenty eleven factory share must affect the vote only through the later layoffs. If factory towns were already drifting away from the Democrats for other reasons, the method would mistake that drift for an effect of layoffs. And that second condition... can't be tested. It has to be argued.",
+          "text": "Well, it needs two things. First, the prediction has to track the real layoffs. That can be checked, and it does, very strongly: the usual test statistic is about two hundred and thirty-four, where researchers start to worry below ten. Second, the twenty eleven factory share must affect the vote only through the later layoffs. If factory towns were drifting away from the Democrats anyway, the method would mistake that drift for an effect of layoffs. That... can't be tested. It has to be argued.",
           "voice_id": "ANALYST_VOICE_ID"
-        }
-      ]
-    },
-    {
-      "file": "part-04.txt",
-      "sections": [
-        "6. The county results, re-run",
-        "7. How stable the county result is"
-      ],
-      "characters": 1796,
-      "inputs": [
+        },
         {
           "text": "What do they find, county by county?",
           "voice_id": "HOST_VOICE_ID"
@@ -135,48 +110,33 @@
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "Opposite signs. And this is where the replication comes in. The group rewrote the authors' code in Python and ran it on the authors' data. Every coefficient and every standard error in the paper's county tables came out the same.",
-          "voice_id": "ANALYST_VOICE_ID"
-        },
-        {
-          "text": "[surprised] Every one?",
-          "voice_id": "HOST_VOICE_ID"
-        },
-        {
-          "text": "Every one in the county tables. Across all seven tables of the paper, four hundred and forty-eight of four hundred and sixty-five numbers match exactly. Most of the rest are survey standard errors, and we'll come to those.",
-          "voice_id": "ANALYST_VOICE_ID"
-        },
-        {
-          "text": "Is the county result stable?",
-          "voice_id": "HOST_VOICE_ID"
-        },
-        {
-          "text": "Mostly, with two things worth knowing. First, when the model also holds fixed the white share of each county's population, the estimate for white workers' layoffs falls from minus zero point two three four to minus zero point one four five. That's a drop of thirty-eight percent. The paper's text calls it \"roughly twenty-five percent\"; its own table gives the larger figure.",
-          "voice_id": "ANALYST_VOICE_ID"
-        },
-        {
-          "text": "[skeptical] A small thing.",
-          "voice_id": "HOST_VOICE_ID"
-        },
-        {
-          "text": "[gently] Small, but it's the kind of thing a replication is for. Second, timing. In twenty twelve the estimate is minus zero point one oh two, less than half the twenty sixteen size. In two thousand eight, when a Republican held the White House, it's close to zero: minus zero point oh one eight. The authors read this as voters punishing the party in power, and more strongly in twenty sixteen than in twenty twelve, when, as they put it, the Republican challenger was less reactionary.",
+          "text": "Opposite signs. And this is where the replication comes in. The group rewrote the authors' code in Python and ran it on the authors' data. Every coefficient and every standard error in the paper's county tables came out the same. Across all seven tables, four hundred and forty-eight of four hundred and sixty-five numbers match exactly. Most of the rest are survey standard errors, and we'll come to those.",
           "voice_id": "ANALYST_VOICE_ID"
         }
       ]
     },
     {
-      "file": "part-05.txt",
+      "file": "part-04.txt",
       "sections": [
+        "7. How stable the county result is",
         "8. From places to people"
       ],
-      "characters": 1275,
+      "characters": 1921,
       "inputs": [
+        {
+          "text": "Is the county result stable?",
+          "voice_id": "HOST_VOICE_ID"
+        },
+        {
+          "text": "Mostly, with two things worth knowing. First, when the model also holds fixed the white share of each county's population, the estimate falls from minus zero point two three four to minus zero point one four five. That's a drop of thirty-eight percent. The paper's text calls it \"roughly twenty-five percent\"; its own table gives the larger figure. [gently] Small, but it's the kind of thing a replication is for. Second, timing. In twenty twelve the estimate is minus zero point one oh two, less than half the twenty sixteen size. In two thousand eight, when a Republican held the White House, it's close to zero: minus zero point oh one eight. The authors read this as voters punishing the party in power, most of all in twenty sixteen.",
+          "voice_id": "ANALYST_VOICE_ID"
+        },
         {
           "text": "But all of this compares counties. It doesn't tell us who actually changed their vote.",
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "Right. And that trap has a name: the ecological fallacy. Picture a county with a hundred voters, sixty white and forty non-white. Last time, fifty voted for the Democrat. This time, forty-five. Did five white voters switch? Or five non-white voters? The county total reads forty-five either way.",
+          "text": "Right. And that trap has a name: the ecological fallacy. If a county's Democratic vote falls from fifty to forty-five, the total can't tell you whether five white voters switched or five non-white voters did.",
           "voice_id": "ANALYST_VOICE_ID"
         },
         {
@@ -184,15 +144,7 @@
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "Which is why the second half of the paper uses a large survey, the Cooperative Congressional Election Study. It asked about sixty-three thousand six hundred Americans after the twenty sixteen election how they voted, and recorded their race and their county.",
-          "voice_id": "ANALYST_VOICE_ID"
-        },
-        {
-          "text": "How do the authors use it?",
-          "voice_id": "HOST_VOICE_ID"
-        },
-        {
-          "text": "They compare white and non-white respondents who live in the same county. Everyone in a county faces the same layoffs, so the question becomes: is the gap between white and non-white voters wider in counties that lost more factory jobs?",
+          "text": "Which is why the second half of the paper uses a large survey, the Cooperative Congressional Election Study. It asked about sixty-three thousand six hundred Americans after the twenty sixteen election how they voted, and recorded their race and their county. The authors compare white and non-white respondents in the same county. Everyone there faces the same layoffs, so the question becomes: is the gap between white and non-white voters wider in counties that lost more factory jobs?",
           "voice_id": "ANALYST_VOICE_ID"
         },
         {
@@ -214,18 +166,18 @@
       ]
     },
     {
-      "file": "part-06.txt",
+      "file": "part-05.txt",
       "sections": [
         "9. The replication's main finding"
       ],
-      "characters": 1928,
+      "characters": 1316,
       "inputs": [
         {
           "text": "[intrigued] Go on.",
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "Every estimate comes with a standard error, a measure of how uncertain it is. In this survey, people in the same county share the same layoffs and the same local shocks, so their answers aren't independent pieces of information. The standard fix is to cluster the standard errors by county. The paper's table note says it does exactly that, and so does the authors' own code.",
+          "text": "Every estimate comes with a standard error, a measure of how uncertain it is. People in the same county share the same layoffs and the same local shocks, so their answers aren't independent pieces of information. The standard fix is to cluster the standard errors by county. The paper's table note says it does exactly that, and so does the authors' own code.",
           "voice_id": "ANALYST_VOICE_ID"
         },
         {
@@ -249,7 +201,7 @@
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "At five percent, yes. And one small detail fits: the paper prints a single star next to this estimate. By the usual convention, one star means significant at ten percent but not at five, which matches the clustered errors, not the printed ones.",
+          "text": "At five percent, yes. And one detail fits: the paper prints a single star next to this estimate. By the usual convention, one star means significant at ten percent but not at five, which matches the clustered errors, not the printed ones.",
           "voice_id": "ANALYST_VOICE_ID"
         },
         {
@@ -257,25 +209,18 @@
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "[sighs] The group doesn't know, and doesn't guess. The website shows both versions side by side, so you can switch between them yourself.",
-          "voice_id": "ANALYST_VOICE_ID"
-        },
-        {
-          "text": "Does anything else in the survey part hold up?",
-          "voice_id": "HOST_VOICE_ID"
-        },
-        {
-          "text": "Two related results replicate exactly. Compared with white respondents, Black respondents in hard-hit counties were more likely to vote for Clinton. And in a second survey, white respondents in harder-hit areas were gloomier about the national economy and about the chance to get ahead, but no different about their own finances. The authors read that as a grimmer view of the country's economic path and of people's chances, rather than a pocketbook worry.",
+          "text": "[sighs] The group doesn't know, and doesn't guess.",
           "voice_id": "ANALYST_VOICE_ID"
         }
       ]
     },
     {
-      "file": "part-07.txt",
+      "file": "part-06.txt",
       "sections": [
-        "10. The extension"
+        "10. The extension",
+        "11. What to take away"
       ],
-      "characters": 1459,
+      "characters": 1635,
       "inputs": [
         {
           "text": "[curious] And the group didn't stop there.",
@@ -290,7 +235,7 @@
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "[jumping in] ...the estimate could be picking up a regional pattern rather than an effect of layoffs. So the group gave every state its own white versus non-white gap. That's forty-seven extra terms. Now only counties within the same state are compared.",
+          "text": "[jumping in] ...the estimate could be picking up a regional pattern rather than an effect of layoffs. So the group gave every state its own white versus non-white gap. Now only counties within the same state are compared.",
           "voice_id": "ANALYST_VOICE_ID"
         },
         {
@@ -306,43 +251,26 @@
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "[firmly] No, and it's important not to jump there. Three reasons. First, the uncertainty is wide: the ninety-five percent interval runs from about minus zero point six to plus zero point five one, and it still contains the paper's original estimate. Second, if layoffs widened the racial gap across a whole state, the state terms would soak up part of the very effect you're looking for. Third, not finding an effect isn't the same as showing there is none.",
+          "text": "[firmly] No, and it's important not to jump there. First, the uncertainty is wide: the ninety-five percent interval runs from about minus zero point six to plus zero point five one, and it still contains the paper's original estimate. Second, if layoffs widened the racial gap across a whole state, the state terms would soak up part of the very effect you're looking for.",
           "voice_id": "ANALYST_VOICE_ID"
         },
-        {
-          "text": "[thoughtful] So the honest summary is...",
-          "voice_id": "HOST_VOICE_ID"
-        },
-        {
-          "text": "The survey evidence is more fragile than the paper suggests. It depends on how the standard errors are computed, and on whether states are compared with each other.",
-          "voice_id": "ANALYST_VOICE_ID"
-        }
-      ]
-    },
-    {
-      "file": "part-08.txt",
-      "sections": [
-        "11. What to take away",
-        "12. Close"
-      ],
-      "characters": 1268,
-      "inputs": [
         {
           "text": "[warmly] Okay, let's zoom out. What should a listener take away?",
           "voice_id": "HOST_VOICE_ID"
         },
         {
-          "text": "Three things. One: the county results replicate exactly. Where white workers lost factory jobs, the Democrats lost more ground in twenty sixteen, and the method passes the test that can be run. Two: its key assumption, that factory towns weren't already drifting away for other reasons, can only be argued, not tested. Three: the survey result, the one that speaks most directly about white voters as individuals, is less certain than printed, and it shrinks a lot once each state gets its own gap.",
+          "text": "Three things. One: the county results replicate exactly. Where white workers lost factory jobs, the Democrats lost more ground in twenty sixteen. Two: the method's key assumption, that factory towns weren't already drifting away for other reasons, can only be argued, not tested. Three: the survey result, the one about white voters as individuals, is less certain than printed, and it shrinks a lot once each state gets its own gap.",
           "voice_id": "ANALYST_VOICE_ID"
-        },
-        {
-          "text": "[curious] And what would settle it?",
-          "voice_id": "HOST_VOICE_ID"
-        },
-        {
-          "text": "Following the same voters over time, before and after a local plant closes. Checking that the predicted layoffs don't \"predict\" vote changes from before they happened. And looking at later elections, because three elections can't separate one candidate from the general habit of punishing the party in power.",
-          "voice_id": "ANALYST_VOICE_ID"
-        },
+        }
+      ]
+    },
+    {
+      "file": "part-07.txt",
+      "sections": [
+        "12. Close"
+      ],
+      "characters": 363,
+      "inputs": [
         {
           "text": "The paper's title turns up again in its conclusion: the authors write that most of the manufacturing jobs America lost are \"gone for good\".",
           "voice_id": "HOST_VOICE_ID"
