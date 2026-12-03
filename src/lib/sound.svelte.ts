@@ -10,10 +10,9 @@ export const sound = $state({ on: false, hush: false });
 const KEY = 'gfg-sound';
 let ac: AudioContext | null = null;
 let burst: AudioBuffer | null = null;
-let air: AudioBuffer | null = null;
 let lastTick = 0;
 
-export type SoundKind = 'tick' | 'detent' | 'toggle' | 'ok' | 'no' | 'whoosh' | 'tap';
+export type SoundKind = 'tick' | 'detent' | 'toggle' | 'ok' | 'no';
 
 function context(): AudioContext | null {
 	if (typeof window === 'undefined') return null;
@@ -99,48 +98,8 @@ export function play(kind: SoundKind = 'tick', pitch = 1) {
 	const p = Math.min(2, Math.max(0.5, pitch));
 	const t = now + 0.004;
 	const out = a.createGain();
-	out.gain.value = 0.55;
+	out.gain.value = 0.3; // about 5 dB below the first version: present, not loud
 	out.connect(a.destination);
-
-	if (kind === 'whoosh') {
-		// air moving past: soft noise through a band that rises (pitch >= 1) or falls
-		if (!air) {
-			air = a.createBuffer(1, Math.round(a.sampleRate * 0.5), a.sampleRate);
-			const d = air.getChannelData(0);
-			for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-		}
-		const src = a.createBufferSource();
-		src.buffer = air;
-		const band = a.createBiquadFilter();
-		band.type = 'bandpass';
-		band.Q.value = 1.1;
-		const up = pitch >= 1;
-		band.frequency.setValueAtTime(up ? 380 : 1500, t);
-		band.frequency.exponentialRampToValueAtTime(up ? 1500 : 380, t + 0.38);
-		const g = a.createGain();
-		g.gain.setValueAtTime(0.0001, t);
-		g.gain.exponentialRampToValueAtTime(0.16, t + 0.15);
-		g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
-		src.connect(band).connect(g).connect(out);
-		src.start(t);
-		src.stop(t + 0.45);
-		return;
-	}
-	if (kind === 'tap') {
-		// a small soft pluck, one per voter who changes sides
-		const o = a.createOscillator();
-		o.type = 'triangle';
-		o.frequency.setValueAtTime(560 * p, t);
-		o.frequency.exponentialRampToValueAtTime(420 * p, t + 0.06);
-		const g = a.createGain();
-		g.gain.setValueAtTime(0.0001, t);
-		g.gain.exponentialRampToValueAtTime(0.08, t + 0.004);
-		g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-		o.connect(g).connect(out);
-		o.start(t);
-		o.stop(t + 0.1);
-		return;
-	}
 
 	if (kind === 'tick' || kind === 'detent' || kind === 'toggle') {
 		if (!burst) {
