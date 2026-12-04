@@ -44,9 +44,9 @@
 		</span>
 	</p>
 	<p class="f">
-		How well C predicts D in the main county model: first-stage F statistic of about <N
-			k="t2c4_kpf"
-		/> (paper, Table 2, column 4). A common rule of thumb asks for more than 10.
+		How well C predicts D in the main county model: the paper’s weak-identification test, a
+		Kleibergen–Paap F statistic, is about <N k="t2c4_kpf" /> (Table 2, column 4). With one instrumented
+		variable, as here, a common rule of thumb asks for more than 10.
 	</p>
 </div>
 

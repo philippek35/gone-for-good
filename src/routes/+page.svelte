@@ -296,8 +296,7 @@
 				comparison would mix up the two. So the authors use an <Note term="instrumental variable">
 					A variable that moves the explanatory variable (here, layoffs) but is assumed to affect
 					the outcome only through it. The estimate then uses only the part of layoffs that the
-					instrument predicts. With one instrument per explanatory variable this is two-stage least
-					squares (2SLS).
+					instrument predicts. The authors estimate it by two-stage least squares (2SLS).
 				</Note>: each county’s predicted layoffs.
 			</p>
 			<p>
@@ -311,7 +310,8 @@
 					manufacturing share) times a national shift (layoffs elsewhere). Goldsmith-Pinkham, Sorkin
 					and Swift (2020) show that its validity rests on the local shares being unrelated to other
 					causes of the outcome.
-				</Note>, computed separately for white and non-white workers.
+				</Note>. The authors compute it for all workers, and for white workers alone when they split
+				layoffs by race.
 			</p>
 			<p>
 				That the prediction is strong can be checked. That 2011 factory jobs affect the vote only
@@ -325,8 +325,8 @@
 			tags={['illustration', 'published']}
 		>
 			<MethodDiagram />
-			{#snippet source()}our drawing of equations 2–4 in Baccini and Weymouth (2021); F statistic
-				from their Table 2.{/snippet}
+			{#snippet source()}our drawing of equations 2–4 in Baccini and Weymouth (2021);
+				weak-identification statistic from their Table 2.{/snippet}
 		</Figure>
 		<Figure
 			id="tab-assumptions"
@@ -351,7 +351,9 @@
 							<th scope="row">Relevance</th>
 							<td>Predicted layoffs track actual layoffs.</td>
 							<td>
-								Yes. First-stage F of about <N k="t2c4_kpf" />, far above the usual threshold of 10.
+								Yes. The paper’s weak-identification test (Kleibergen–Paap F) is about <N
+									k="t2c4_kpf"
+								/>, far above the usual rule of thumb of 10 for one instrumented variable.
 							</td>
 						</tr>
 						<tr>
@@ -373,8 +375,9 @@
 					</tbody>
 				</table>
 			</div>
-			{#snippet source()}assumptions, controls and F statistic: Baccini and Weymouth (2021), pp.
-				555–557 and Table 2. The last column is our assessment.{/snippet}
+			{#snippet source()}assumptions, controls and weak-identification statistic: Baccini and
+				Weymouth (2021), pp. 555–557 and Table 2; instrumented variable: their
+				<code>county_level.do</code>. The last column is our assessment.{/snippet}
 		</Figure>
 	</Section>
 
@@ -390,7 +393,11 @@
 				In the paper’s main county model for 2016, one more layoff of a white worker per 100 workers
 				goes with a change in the Democratic share of <N k="t2c4_white_b" link /> percentage points. One
 				more layoff of a non-white worker goes with a change of +<N k="t2c4_nonwhite_b" link /> points.
-				Both models compare counties within the same state, using <Note term="state fixed effects">
+				Only the first number rests on the instrument: in the authors’ code, non-white layoffs enter as
+				an ordinary control, so the second is not protected against the confounding described in section
+				04. The model compares counties within the same state, using <Note
+					term="state fixed effects"
+				>
 					Each state gets its own intercept, so a county is compared only with other counties in the
 					same state.
 				</Note>.
@@ -410,8 +417,9 @@
 			<CountyTable />
 			{#snippet caption()}
 				2SLS estimates; standard error in parentheses under each estimate; *** p &lt; 0.01, ** p
-				&lt; 0.05, * p &lt; 0.1. Dots: estimates; bars: 95% intervals, estimate ± 1.96 standard
-				errors (our arithmetic). 2008 and 2012 are single-election models from the paper’s Table 6.
+				&lt; 0.05, * p &lt; 0.1 (the paper’s own legend prints “*p &lt; 0.01” for one star, a typo).
+				Dots: estimates; bars: 95% intervals, estimate ± 1.96 standard errors (our arithmetic). 2008
+				and 2012 are single-election models from the paper’s Table 6.
 			{/snippet}
 			{#snippet source()}
 				Baccini and Weymouth (2021), Tables 2 and 6; our replication: group notebook, <a
@@ -541,12 +549,19 @@
 				than the printed ones (column 3: <N k="t3c3_int_se_grp" /> against <N
 					k="t3c3_int_se_pub"
 				/>). The printed numbers match standard errors computed without clustering, which we checked
-				for this website. The paper’s significance stars fit the clustered errors: column 3 carries
-				one star, the usual mark for p &lt; 0.10, and the clustered error gives p = <N
-					k="t3c3_p_cluster"
-					link
-				/>. Only the printed error would put it under 5% (p = <N k="t3c3_p_printed" link />, our
-				arithmetic). We do not know why the printed numbers differ. Switch between the two below.
+				for this website. Yet the same table note ends with “Robust standard errors in parentheses”,
+				which fits the printed numbers: the note contradicts itself.
+			</p>
+			<p>
+				The paper’s significance stars fit the clustered errors in all four columns (the stars in
+				the table below). Column 3 carries one star, the usual mark for p &lt; 0.10, and the
+				clustered error gives p = <N k="t3c3_p_cluster" link />; the printed error would put it
+				under 5% (p = <N k="t3c3_p_printed" link />, our arithmetic). Columns 2 and 4 carry two
+				stars: the printed errors would give three (p =
+				<N k="t3c2_p_printed" link /> and <N k="t3c4_p_printed" link />), the clustered ones give
+				two (p = <N k="t3c2_p_cluster" link /> and <N k="t3c4_p_cluster" link />). So the stars seem
+				to come from clustered errors and the printed numbers from unclustered ones. The paper does
+				not say why. Switch between the two below.
 			</p>
 		</div>
 		<Figure
@@ -559,8 +574,13 @@
 			<SurveyTable />
 			{#snippet caption()}
 				2SLS with county fixed effects; individual and county controls interacted with being white.
-				Estimates are identical in the paper and our replication. p-values from the normal
-				distribution. *The paper prints 2,232 counties for column 4; our replication has 2,233.
+				Estimates are identical in the paper and our replication. Stars on the estimates are the
+				paper’s; under each standard error, the stars it would give (red where they differ from the
+				paper’s): *** p &lt; 0.01, ** p &lt; 0.05, * p &lt; 0.1. The paper’s own legend prints “*p
+				&lt; 0.01” for one star, a typo. p-values here use the normal distribution; the opening
+				chart (steps 2 and 3) and Figure 6 use the t distribution with counties − 1 degrees of
+				freedom, which changes them only in the fourth decimal. *The paper prints 2,232 counties for
+				column 4; our replication has 2,233.
 			{/snippet}
 			{#snippet source()}
 				Baccini and Weymouth (2021), Table 3; clustered errors: group notebook (<a
@@ -602,11 +622,17 @@
 			</p>
 			<p>
 				So we added to the paper’s column 3 a separate white-voter term for every state in the
-				sample except California, the reference (<N k="ext_state_terms" /> terms). Now only counties within
-				the same state are compared. On the same <N k="ext_n" /> respondents in <N
-					k="ext_counties"
-				/> counties, the estimate falls from <N k="ext_base_b" link /> to <N k="ext_sw_b" link />,
-				with a 95% interval from <N k="ext_sw_lo" /> to <N k="ext_sw_hi" />.
+				sample except California, the reference (<N k="ext_state_terms" /> terms). The sample covers the
+				48 states on the map (Figure 1) but not its 49th tile, Washington, DC: DC has no senators, and
+				the model controls for approval of the respondent’s senator, so its respondents drop out of the
+				paper’s models as well. Now only counties within the same state are compared. On the same <N
+					k="ext_n"
+				/> respondents in <N k="ext_counties" /> counties, the estimate falls from <N
+					k="ext_base_b"
+					link
+				/> to <N k="ext_sw_b" link />, with a 95% interval from <N k="ext_sw_lo" /> to <N
+					k="ext_sw_hi"
+				/>.
 			</p>
 			<p>
 				The paper’s survey result seems to come mostly from differences between states, not between
@@ -800,9 +826,11 @@
 						</p>
 						<p>
 							Second stage: ΔDem<sub>c</sub> = β<sub>0</sub> + β<sub>1</sub><i>L̂</i><sub>c</sub> +
-							<i>X</i><sub>c</sub>′ζ + δ<sub>s</sub> + ε<sub>c</sub>, where <i>L̂</i><sub>c</sub> is the
-							fitted value from the first stage. (In column 4, white and non-white layoffs each have their
-							own instrument and first stage.)
+							<i>X</i><sub>c</sub>′ζ + δ<sub>s</sub> + ε<sub>c</sub>, where <i>L̂</i><sub>c</sub> is
+							the fitted value from the first stage. (In column 4, the authors’ code instruments
+							only white layoffs, with the white-worker version of the instrument; non-white layoffs
+							sit in
+							<i>X</i><sub>c</sub> as a control.)
 						</p>
 					{/snippet}
 				</Part>
@@ -844,12 +872,13 @@
 					{/snippet}
 				</Part>
 				<Part id="2c" letter="c">
-					The first-stage F statistic is about <N k="t2c4_kpf" />. What does this rule out, and what
-					does it not?
+					For column 4, where only white layoffs are instrumented, the paper reports a
+					weak-identification test (a Kleibergen–Paap F statistic) of about <N k="t2c4_kpf" />. What
+					does this rule out, and what does it not?
 					{#snippet task()}
 						<ChoiceCheck
 							id="2c"
-							legend="An F of about {n('t2c4_kpf')} rules out:"
+							legend="An F statistic of about {n('t2c4_kpf')} rules out:"
 							options={[
 								{
 									label: 'A weak instrument',
@@ -862,7 +891,7 @@
 								},
 								{
 									label: 'Both: a weak instrument and a violation of the exclusion restriction',
-									why: 'Only the first half. No first-stage statistic speaks to the exclusion restriction, and with one instrument per layoff variable there is no over-identification test either. Indirect checks (section 10) can only make it more plausible.'
+									why: 'Only the first half. No first-stage statistic speaks to the exclusion restriction, and with exactly one instrument for the one instrumented variable there is no over-identification test either. Indirect checks (section 10) can only make it more plausible.'
 								}
 							]}
 						/>
@@ -872,10 +901,10 @@
 							It rules out a weak instrument: predicted layoffs strongly track actual layoffs, so
 							weak-instrument bias and unreliable inference are not a concern (relevance holds). It
 							says nothing about exogeneity. A strong but invalid instrument still gives a biased
-							estimate: a stronger first stage makes the bias in (b), Cov(<i>Z</i>, ε) / Cov(<i>
-								Z
-							</i>,
-							<i>L</i>), smaller, but it never removes it, and more data do not help.
+							estimate. The bias in (b), Cov(<i>Z</i>, ε) / Cov(<i>Z</i>, <i>L</i>), depends on how
+							strongly <i>Z</i> is tied to ε and how strongly it moves <i>L</i>, not on F itself: F
+							also grows with the number of counties, while the bias stays the same however much
+							data there is. So a large F does not mean a small bias.
 						</p>
 					{/snippet}
 				</Part>

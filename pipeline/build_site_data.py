@@ -260,6 +260,13 @@ def main():
         "build_data.py results_voters.json table3 col 3 robust_dof it_white p (normal)")
     reg("t3c3_p_cluster", c3["cluster"]["p"], 3, "our replication: county-clustered SE",
         "build_data.py results_voters.json table3 col 3 cluster it_white p (normal); group t-based 0.0682")
+    # Columns 2 and 4: the printed SE would give three stars, the paper prints two (= clustered).
+    for n in ("2", "4"):
+        cf = next(c for c in survey if c["column"] == f"({n})")["interaction"]["full"]
+        reg(f"t3c{n}_p_printed", cf["robust_dof"]["p"], 3, "our arithmetic: printed SE (= non-clustered robust)",
+            f"build_data.py results_voters.json table3 col {n} robust_dof it_white p (normal)")
+        reg(f"t3c{n}_p_cluster", cf["cluster"]["p"], 3, "our replication: county-clustered SE",
+            f"build_data.py results_voters.json table3 col {n} cluster it_white p (normal)")
 
     reg("t3c3_z_printed", c3["robust_dof"]["b"] / c3["robust_dof"]["se"], 2,
         "our arithmetic", "b / printed SE, Table 3 col 3 (full precision)")
@@ -291,7 +298,8 @@ def main():
     reg("ext_n", b["nobs"], 0, "our replication", loc_ext)
     reg("ext_counties", b["counties"], 0, "our replication", loc_ext)
     reg("ext_state_terms", int(ext["State x White"]["state_terms"]), 0, "our replication",
-        "pipeline/extension_check.csv state_terms (48 states in sample minus California)")
+        "pipeline/extension_check.csv state_terms (48 states in sample minus California; "
+        "DC drops out: no senator, so approval_sen1 and sen_white are missing for all 192 DC respondents)")
 
     reg("desc_nat_layoffs_2016", nat["layoffs_all"], 1, "descriptive (our script)",
         "build_data.py -> states.json years.2016.national.layoffs_all (county average)")

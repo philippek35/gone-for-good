@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "sources": {
   "paper": "Baccini & Weymouth (2021)",
   "group_repo": "https://github.com/GorillaTj/Empirical-Methods-Problem-Set-03",
@@ -1147,6 +1147,38 @@
    "status": "verified",
    "note": ""
   },
+  "t3c2_p_printed": {
+   "value": 0.00632,
+   "display": "0.006",
+   "source": "our arithmetic: printed SE (= non-clustered robust)",
+   "locator": "build_data.py results_voters.json table3 col 2 robust_dof it_white p (normal)",
+   "status": "verified",
+   "note": ""
+  },
+  "t3c2_p_cluster": {
+   "value": 0.01262,
+   "display": "0.013",
+   "source": "our replication: county-clustered SE",
+   "locator": "build_data.py results_voters.json table3 col 2 cluster it_white p (normal)",
+   "status": "verified",
+   "note": ""
+  },
+  "t3c4_p_printed": {
+   "value": 0.00143,
+   "display": "0.001",
+   "source": "our arithmetic: printed SE (= non-clustered robust)",
+   "locator": "build_data.py results_voters.json table3 col 4 robust_dof it_white p (normal)",
+   "status": "verified",
+   "note": ""
+  },
+  "t3c4_p_cluster": {
+   "value": 0.02016,
+   "display": "0.020",
+   "source": "our replication: county-clustered SE",
+   "locator": "build_data.py results_voters.json table3 col 4 cluster it_white p (normal)",
+   "status": "verified",
+   "note": ""
+  },
   "t3c3_z_printed": {
    "value": -1.9989322900430202,
    "display": "−2.00",
@@ -1311,7 +1343,7 @@
    "value": 47,
    "display": "47",
    "source": "our replication",
-   "locator": "pipeline/extension_check.csv state_terms (48 states in sample minus California)",
+   "locator": "pipeline/extension_check.csv state_terms (48 states in sample minus California; DC drops out: no senator, so approval_sen1 and sen_white are missing for all 192 DC respondents)",
    "status": "verified",
    "note": ""
   },

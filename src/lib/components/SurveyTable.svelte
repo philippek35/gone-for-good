@@ -59,12 +59,14 @@
 	);
 	const ticks = [-1, -0.5, 0, 0.5, 1];
 	const sig = (p: number) => (p < 0.05 ? 'Yes' : 'No');
+	// the usual convention (the paper's own legend has a typo: "*p < 0.01")
+	const stars = (p: number) => (p < 0.01 ? '***' : p < 0.05 ? '**' : p < 0.1 ? '*' : '');
 
-	// numbers in the text about column 3 light up its row (and the standard error they quote)
-	const COL3 = ['t3c3_int_b', 't3c3_b_full', 't3c3_p_printed', 't3c3_p_cluster'];
-	const hotRow = $derived(hl.key && COL3.includes(hl.key) ? 2 : null);
+	// numbers in the text about a column light up its row (and the standard error they quote)
+	const hot = $derived(hl.key?.match(/^t3c([1-4])_(int_b|b_full|p_printed|p_cluster)$/) ?? null);
+	const hotRow = $derived(hot ? Number(hot[1]) - 1 : null);
 	const hotSe = $derived(
-		hl.key === 't3c3_p_printed' ? 'printed' : hl.key === 't3c3_p_cluster' ? 'cluster' : null
+		hot?.[2] === 'p_printed' ? 'printed' : hot?.[2] === 'p_cluster' ? 'cluster' : null
 	);
 	// a p-value tapped in this section's text switches the table to the errors it comes from
 	$effect(() => {
@@ -138,7 +140,7 @@
 			<thead>
 				<tr>
 					<th scope="col">Model</th>
-					<th scope="col">Estimate</th>
+					<th scope="col">Estimate<span class="sub">paper’s stars</span></th>
 					<th scope="col" class:hl={se === 'printed'}>Printed std. error (paper)</th>
 					<th scope="col" class:hl={se === 'cluster'}>Clustered std. error (our replication)</th>
 					<th scope="col">People<span class="sub">counties</span></th>
@@ -148,19 +150,20 @@
 				{#each rows as r, i (r.col)}
 					<tr class:hot={hotRow === i}>
 						<th scope="row">{r.col}<span class="long">{r.label.slice(3)}</span></th>
-						<td><b>{fmt(r.b2, 2)}</b></td>
-						<td class:hl={se === 'printed'} class:hot={hotRow === i && hotSe === 'printed'}>
-							({fmt(r.sePrinted, 3)})
-							<span class="p">{sig(r.printed.p)} at 5%</span><span class="p">
-								p = {fmt(r.printed.p, 3)}
-							</span>
-						</td>
-						<td class:hl={se === 'cluster'} class:hot={hotRow === i && hotSe === 'cluster'}>
-							({fmt(r.seCluster, 3)})
-							<span class="p">{sig(r.cluster.p)} at 5%</span><span class="p">
-								p = {fmt(r.cluster.p, 3)}
-							</span>
-						</td>
+						<td><b>{fmt(r.b2, 2)}</b><sup>{r.starsPrinted}</sup></td>
+						{#each [{ k: 'printed', s: r.sePrinted, f: r.printed }, { k: 'cluster', s: r.seCluster, f: r.cluster }] as c (c.k)}
+							{@const st = stars(c.f.p)}
+							<td class:hl={se === c.k} class:hot={hotRow === i && hotSe === c.k}>
+								({fmt(c.s, 3)})
+								<span class="p">{sig(c.f.p)} at 5%</span><span class="p">
+									p = {fmt(c.f.p, 3)}
+									<span class="st" class:diff={st !== r.starsPrinted}>{st}</span>
+									{#if st !== r.starsPrinted}<span class="visually-hidden">
+											(the paper prints {r.starsPrinted})
+										</span>{/if}
+								</span>
+							</td>
+						{/each}
 						<td>
 							{fmtInt(r.nobs)}
 							<span class="sub">
@@ -296,5 +299,25 @@
 	}
 	th .sub {
 		font-weight: 400;
+	}
+	sup {
+		font-size: 0.7em;
+		width: 1.6em;
+		display: inline-block;
+		text-align: left;
+	}
+	/* the stars this standard error would give; marked where the paper prints others */
+	.st {
+		display: inline-block;
+		min-width: 1.9em;
+		margin-left: 0.2em;
+		padding: 0 0.2em;
+		border-radius: 3px;
+		color: var(--ink);
+		font-weight: 700;
+	}
+	.st.diff {
+		background: var(--bad-soft);
+		color: var(--bad);
 	}
 </style>
