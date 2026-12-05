@@ -1,4 +1,4 @@
-// End-to-end checks for the article page at four widths.
+// End-to-end checks for the article page and the replication notes page at four widths.
 // Each width: no console errors, no horizontal scroll, every control works by
 // pointer (mouse, or touch on narrow screens) and by keyboard, and reduced motion
 // shortens all motion. Screenshots of every section go to review/<width>/.
@@ -17,9 +17,9 @@ function collectErrors(page: Page) {
 	return errors;
 }
 
-async function open(page: Page) {
+async function open(page: Page, path = './') {
 	// Relative, so a SITE_URL with a repository path (GitHub Pages) also works.
-	await page.goto('./');
+	await page.goto(path);
 	await page.evaluate(() => document.fonts.ready);
 }
 
@@ -82,7 +82,8 @@ for (const width of WIDTHS) {
 			await page.addStyleTag({ content: 'header.bar { position: static !important; }' });
 			const parts = page.locator('header.mast, main > section[id], footer');
 			const n = await parts.count();
-			expect(n).toBeGreaterThanOrEqual(13);
+			// masthead, ten sections, footer
+			expect(n).toBeGreaterThanOrEqual(12);
 			for (let i = 0; i < n; i++) {
 				const part = parts.nth(i);
 				const id =
@@ -141,26 +142,16 @@ for (const width of WIDTHS) {
 			await page.keyboard.press('ArrowRight');
 			await expect(page.locator('input[name="dc-whose"]:checked')).toHaveValue('nonwhite');
 
-			// Table 2: election switch shows the 2012 estimate.
+			// Table 1: election switch shows the 2012 estimate.
 			await press(option(page, '#counties', '2012'), touch);
 			await expect(page.locator('#counties table')).toContainText('−0.102');
 
-			// Table 3: standard-error switch.
+			// Table 2: standard-error switch.
 			await press(option(page, '#survey', 'Clustered by county (our replication)'), touch);
 			await expect(page.locator('input[name="sv-se"]:checked')).not.toHaveValue('printed');
-
-			// Figure 6: extension switch.
-			await press(
-				option(page, '#extension', 'A separate gap in each state (our extension)'),
-				touch
-			);
-			await expect(page.locator('#extension dd').first()).toHaveText('−0.049');
-			await page.locator('input[name="ex-model"]:checked').focus();
-			await page.keyboard.press('ArrowLeft');
-			await expect(page.locator('#extension dd').first()).toHaveText('−0.513');
 		});
 
-		test('contents menu, notes, answers and the ballot story', async ({ page }) => {
+		test('contents menu, notes and answers', async ({ page }) => {
 			await open(page);
 
 			// Contents menu: opens, closes with Escape, links jump to sections.
@@ -195,12 +186,6 @@ for (const width of WIDTHS) {
 				await page.keyboard.press('Enter');
 				await expect(note).toBeHidden();
 			}
-
-			// Ballot story: the last step splits the county into two stories.
-			await page
-				.locator('[data-step="4"]')
-				.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
-			await expect(page.locator('.bs .panel.split')).toBeVisible();
 		});
 
 		test('three-checks chart: slide, tap and keys move through the checks', async ({ page }) => {
@@ -241,7 +226,7 @@ for (const width of WIDTHS) {
 
 		test('numbers in the text light up their figure', async ({ page }) => {
 			await open(page);
-			// Move Table 2 away from the model the text quotes, then tap the number.
+			// Move Table 1 away from the model the text quotes, then tap the number.
 			await press(option(page, '#counties', '2008'), touch);
 			const num = page.locator('#counties .n--link[data-k="t2c4_nonwhite_b"]');
 			await press(num, touch);
@@ -250,7 +235,7 @@ for (const width of WIDTHS) {
 			await expect(page.locator('#counties tr.hot')).toContainText('Non-white');
 			await page.keyboard.press('Escape');
 			await expect(num).not.toHaveClass(/pinned/);
-			// Table 3: a tapped p-value switches to the standard errors it comes from.
+			// Table 2: a tapped p-value switches to the standard errors it comes from.
 			await press(page.locator('#survey .n--link[data-k="t3c3_p_cluster"]'), touch);
 			await expect(page.locator('input[name="sv-se"]:checked')).toHaveValue('cluster');
 		});
@@ -384,6 +369,121 @@ test.describe('sound', () => {
 	});
 });
 
+// The replication notes page: the technical detail moved off the main page.
+for (const width of WIDTHS) {
+	const touch = width < 768;
+
+	test.describe(`notes ${width}px`, () => {
+		test.use({ viewport: { width, height: touch ? 844 : 900 }, hasTouch: touch });
+
+		test('notes page: reached from the main page, loads cleanly, no horizontal scroll @smoke', async ({
+			page
+		}) => {
+			const errors = collectErrors(page);
+			await open(page);
+			await press(page.locator('.mast__notes a'), touch);
+			await expect(page).toHaveURL(/\/notes\/$/);
+			await expect(page.getByRole('heading', { level: 1 })).toHaveText('Replication notes');
+			await page.evaluate(() => document.fonts.ready);
+			await scrollThrough(page);
+			expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+			await page.evaluate(() =>
+				document.querySelectorAll('details').forEach((d) => (d.open = true))
+			);
+			await page.waitForTimeout(400);
+			expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+			// the notes page has no player, so no section offers to play a chapter
+			await expect(page.locator('.sec__listen')).toHaveCount(0);
+			// every section of the notes page is in its contents menu
+			const ids = await page.locator('main > section[id]').evaluateAll((s) => s.map((e) => e.id));
+			expect(ids).toEqual([
+				'assumptions',
+				'robustness',
+				'who',
+				'standard-errors',
+				'related',
+				'extension-detail',
+				'limits',
+				'sources'
+			]);
+			expect(errors).toEqual([]);
+		});
+
+		test('notes page: extension chart and ballot story respond', async ({ page }) => {
+			await open(page, 'notes/');
+			// Figure 6: extension switch, by pointer and by keyboard.
+			await press(
+				option(page, '#extension-detail', 'A separate gap in each state (our extension)'),
+				touch
+			);
+			await expect(page.locator('#extension-detail dd').first()).toHaveText('−0.049');
+			await page.locator('input[name="ex-model"]:checked').focus();
+			await page.keyboard.press('ArrowLeft');
+			await expect(page.locator('#extension-detail dd').first()).toHaveText('−0.513');
+
+			// Figure 5: the last step of the ballot story splits the county into two stories.
+			await page
+				.locator('[data-step="4"]')
+				.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+			await expect(page.locator('.bs .panel.split')).toBeVisible();
+
+			// a link from the main page lands on its section
+			await open(page);
+			await press(page.locator('#survey a[href$="notes/#standard-errors"]'), touch);
+			await expect(page).toHaveURL(/\/notes\/#standard-errors$/);
+		});
+
+		test('leaving the main page for the notes stops the podcast', async ({ page }) => {
+			test.skip(width !== 1440);
+			// keep a handle on the (detached) audio element the player creates
+			await page.addInitScript(() => {
+				const w = window as unknown as { __audio: HTMLMediaElement[] };
+				w.__audio = [];
+				const play = HTMLMediaElement.prototype.play;
+				HTMLMediaElement.prototype.play = function () {
+					w.__audio.push(this);
+					return play.call(this);
+				};
+			});
+			await open(page);
+			const row = page.locator('.listen');
+			await press(row.locator('.go'), touch);
+			await expect(row.getByRole('button', { name: 'Pause' })).toBeVisible();
+			await press(page.locator('.mast__notes a'), touch);
+			await expect(page).toHaveURL(/\/notes\/$/);
+			const paused = () =>
+				page.evaluate(() =>
+					(window as unknown as { __audio: HTMLMediaElement[] }).__audio.every((a) => a.paused)
+				);
+			await expect.poll(paused).toBe(true);
+		});
+
+		test('notes page: screenshots of every section', async ({ page }, info) => {
+			test.skip(info.project.name !== 'chromium');
+			const dir = `review/${width}`;
+			mkdirSync(dir, { recursive: true });
+			await open(page, 'notes/');
+			await scrollThrough(page);
+			await page.evaluate(() => window.scrollTo(0, 0));
+			await page.addStyleTag({ content: 'header.bar { position: static !important; }' });
+			const parts = page.locator('header.mast, main > section[id], footer');
+			const n = await parts.count();
+			expect(n).toBe(10);
+			for (let i = 0; i < n; i++) {
+				const part = parts.nth(i);
+				const id =
+					(await part.getAttribute('id')) ?? (await part.evaluate((e) => e.tagName.toLowerCase()));
+				await part.scrollIntoViewIfNeeded();
+				await page.waitForTimeout(150);
+				await part.screenshot({
+					path: `${dir}/notes-${String(i).padStart(2, '0')}-${id}.png`,
+					animations: 'disabled'
+				});
+			}
+		});
+	});
+}
+
 test.describe('podcast', () => {
 	for (const width of [320, 390, 1440] as const) {
 		const touch = width < 768;
@@ -471,16 +571,23 @@ test.describe('reduced motion', () => {
 		await page.keyboard.press('End');
 		await option(page, '#pattern', 'White workers’ layoffs').click();
 		await option(page, '#counties', '2012').click();
+		await page.waitForTimeout(60);
+		const timings = () =>
+			page.evaluate(() =>
+				document.getAnimations().map((a) => {
+					const t = a.effect?.getTiming() ?? {};
+					return Number(t.delay ?? 0) + Number(t.duration ?? 0);
+				})
+			);
+		for (const t of await timings()) expect(t).toBeLessThanOrEqual(200);
+
+		// The notes page: the ballot story and the extension chart.
+		await open(page, 'notes/');
 		await page
 			.locator('[data-step="3"]')
 			.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+		await option(page, '#extension-detail', 'A separate gap in each state (our extension)').click();
 		await page.waitForTimeout(60);
-		const timings = await page.evaluate(() =>
-			document.getAnimations().map((a) => {
-				const t = a.effect?.getTiming() ?? {};
-				return Number(t.delay ?? 0) + Number(t.duration ?? 0);
-			})
-		);
-		for (const t of timings) expect(t).toBeLessThanOrEqual(200);
+		for (const t of await timings()) expect(t).toBeLessThanOrEqual(200);
 	});
 });

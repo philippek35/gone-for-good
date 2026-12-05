@@ -203,7 +203,7 @@
 	</div>
 
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<div class="scroll-x" tabindex="0" role="region" aria-label="Table 2, scrollable">
+	<div class="scroll-x" tabindex="0" role="region" aria-label="County results table, scrollable">
 		<table class="data-table ct__table">
 			<caption class="visually-hidden">
 				{spec.election} election, county level: paper and our replication. Change in Democratic share,

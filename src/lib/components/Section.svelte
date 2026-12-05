@@ -16,11 +16,21 @@
 		n,
 		kicker,
 		title,
+		listen = true,
 		children
-	}: { id: string; n: string; kicker: string; title: string; children: Snippet } = $props();
+	}: {
+		id: string;
+		n: string;
+		kicker: string;
+		title: string;
+		listen?: boolean; // false on the notes page, which has no player
+		children: Snippet;
+	} = $props();
 
 	// the podcast chapter that talks about this section, if it is recorded
-	const chap = $derived(pod.chapters.findIndex((c) => c.anchor === id && c.start !== null));
+	const chap = $derived(
+		listen ? pod.chapters.findIndex((c) => c.anchor === id && c.start !== null) : -1
+	);
 	const len = $derived(chap < 0 ? 0 : chapterEnd(chap) - (pod.chapters[chap].start ?? 0));
 	const here = $derived(chap >= 0 && player.started && chapterAt(player.t) === chap);
 	function hear() {

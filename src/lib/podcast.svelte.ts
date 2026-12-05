@@ -18,7 +18,17 @@ export type Podcast = {
 	turns: Turn[];
 };
 
-export const pod = raw as Podcast;
+// Short version: two chapters talk about parts that moved to the replication notes page.
+// "How stable the county result is" points to the county results, which sum it up;
+// "From places to people" has no section on the main page.
+const MOVED: Record<string, string | null> = { robustness: 'counties', who: null };
+const data = raw as Podcast;
+export const pod: Podcast = {
+	...data,
+	chapters: data.chapters.map((c) =>
+		c.anchor !== null && c.anchor in MOVED ? { ...c, anchor: MOVED[c.anchor] } : c
+	)
+};
 export const duration = pod.audio?.duration ?? 0;
 export const RATES = [1, 1.25, 1.5, 0.75];
 
