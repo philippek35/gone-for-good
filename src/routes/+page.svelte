@@ -1,12 +1,12 @@
 <!--
-  The article, short version (branch short-version): a ~10-minute main page; the technical
-  detail is on the replication notes page (src/routes/notes/+page.svelte).
-  The article. DRAFT TEXT written by Claude for the group to rewrite (see src/lib/config.ts: DRAFT).
+  The article: a main page of about ten minutes; the technical detail is on the replication notes
+  page (src/routes/notes/+page.svelte).
   Every number is either a <N k="..."/> from src/lib/data/site.json or comes from a component that
   reads the same file. NUMBERS.md lists each one with its source and where it appears.
 -->
 <script lang="ts">
 	import TopBar from '#lib/components/TopBar.svelte';
+	import ShareTags from '#lib/components/ShareTags.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import Figure from '#lib/components/Figure.svelte';
 	import SourceTag from '#lib/components/SourceTag.svelte';
@@ -26,15 +26,7 @@
 	import Listen from '#lib/components/Listen.svelte';
 	import Dock from '#lib/components/Dock.svelte';
 	import Transcript from '#lib/components/Transcript.svelte';
-	import {
-		AUTHORS,
-		COURSE,
-		DRAFT,
-		LINKS,
-		PUBLISHED,
-		TEAM_NAME,
-		USE_TEAM_NAME
-	} from '#lib/config.ts';
+	import { AUTHORS, COURSE, LINKS, PUBLISHED, TEAM_NAME, USE_TEAM_NAME } from '#lib/config.ts';
 	import { n, v, states } from '#lib/data.ts';
 	import { drawIn } from '#lib/drawin.ts';
 	import { resolve } from '$app/paths';
@@ -79,14 +71,12 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<a class="skip" href="#main">Skip to the article</a>
+<ShareTags
+	title="Factory layoffs and the white vote, re-examined"
+	description="A replication of Baccini and Weymouth (2021), re-run from the authors' files: the county results hold up; the evidence about individual voters is fragile. Interactive charts and exam-style questions."
+/>
 
-{#if DRAFT}
-	<p class="draftline">
-		Draft for group review. Text written by Claude as a starting point; the group rewrites it before
-		submission.
-	</p>
-{/if}
+<a class="skip" href="#main">Skip to the article</a>
 
 <TopBar
 	sections={SECTIONS.map((s) => ({ id: s.id, title: s.title }))}
@@ -920,11 +910,12 @@
 			<p class="small">
 				<b>Use of AI.</b> The website code, the data checks and a first draft of the text were prepared
 				with an AI assistant (Claude, by Anthropic). The group reviewed, rewrote and checked the content,
-				and is responsible for it.
+				and is responsible for it. The podcast voices were made with ElevenLabs (elevenlabs.io).
 			</p>
 			<p class="small">
 				Built with SvelteKit and D3. Typefaces: Newsreader, Public Sans and Big Shoulders Display
-				(SIL Open Font Licence).
+				(SIL Open Font Licence). Text and figures: CC BY 4.0; code: MIT; the podcast audio is not
+				covered. Details in the <a href="{LINKS.siteRepo}#licence">repository</a>.
 			</p>
 		</div>
 	</Section>
@@ -958,17 +949,6 @@
 	.skip:focus {
 		top: 0.6rem;
 	}
-	.draftline {
-		margin: 0;
-		padding: 0.45rem var(--gutter);
-		background: var(--amber-soft);
-		color: var(--amber-deep);
-		font-family: var(--f-sans);
-		font-size: 0.78rem;
-		font-weight: 600;
-		text-align: center;
-	}
-
 	/* masthead */
 	.mast {
 		padding: clamp(1.6rem, 4.5vw, 3.6rem) 0 0;

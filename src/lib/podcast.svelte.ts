@@ -1,5 +1,5 @@
 // The audio companion: one shared player for the masthead band, the docked bar and the
-// "hear this part" buttons in the sections. Data from podcast/build_audio.py (podcast.json).
+// "hear this part" buttons in the sections. Chapters, turns and timings from podcast.json.
 import { asset } from '$app/paths';
 import raw from '#lib/data/podcast.json';
 import { sound } from '#lib/sound.svelte.ts';

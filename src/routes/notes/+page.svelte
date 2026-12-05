@@ -7,6 +7,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import TopBar from '#lib/components/TopBar.svelte';
+	import ShareTags from '#lib/components/ShareTags.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import Figure from '#lib/components/Figure.svelte';
 	import SourceTag from '#lib/components/SourceTag.svelte';
@@ -42,6 +43,12 @@
 	/>
 	<meta name="robots" content="noindex" />
 </svelte:head>
+
+<ShareTags
+	title="Replication notes · Gone for Good"
+	description="The technical detail behind the Gone for Good replication: assumptions, robustness, survey standard errors, the extension in full, limits and sources."
+	path="notes/"
+/>
 
 <a class="skip" href="#main">Skip to the notes</a>
 
@@ -457,11 +464,12 @@
 			<p class="small">
 				<b>Use of AI.</b> The website code, the data checks and a first draft of the text were prepared
 				with an AI assistant (Claude, by Anthropic). The group reviewed, rewrote and checked the content,
-				and is responsible for it.
+				and is responsible for it. The podcast voices were made with ElevenLabs (elevenlabs.io).
 			</p>
 			<p class="small">
 				Built with SvelteKit and D3. Typefaces: Newsreader, Public Sans and Big Shoulders Display
-				(SIL Open Font Licence).
+				(SIL Open Font Licence). Text and figures: CC BY 4.0; code: MIT; the podcast audio is not
+				covered. Details in the <a href="{LINKS.siteRepo}#licence">repository</a>.
 			</p>
 		</div>
 	</Section>

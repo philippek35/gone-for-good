@@ -561,6 +561,29 @@ test.describe('podcast', () => {
 	}
 });
 
+test('link preview: both pages carry share tags, and the card image is served', async ({
+	page,
+	request
+}) => {
+	const pages = [
+		{ path: './', title: 'Factory layoffs and the white vote, re-examined', url: /\/$/ },
+		{ path: 'notes/', title: 'Replication notes · Gone for Good', url: /\/notes\/$/ }
+	];
+	for (const p of pages) {
+		await page.goto(p.path);
+		const meta = (sel: string) => page.locator(`head meta[${sel}]`).getAttribute('content');
+		expect(await meta('property="og:title"')).toBe(p.title);
+		expect(await meta('property="og:description"')).toBeTruthy();
+		expect(await meta('property="og:url"')).toMatch(/^https:\/\//);
+		expect(await meta('property="og:url"')).toMatch(p.url);
+		expect(await meta('property="og:image"')).toMatch(/^https:\/\/.+\/share\.png$/);
+		expect(await meta('name="twitter:card"')).toBe('summary_large_image');
+	}
+	const img = await request.get('share.png');
+	expect(img.status()).toBe(200);
+	expect(img.headers()['content-type']).toContain('image/png');
+});
+
 test.describe('reduced motion', () => {
 	test.use({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
 

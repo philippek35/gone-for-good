@@ -1,6 +1,6 @@
 # Gone for Good: a replication
 
-A one-page website that presents our replication of
+A small website (an article and a page of replication notes) that presents our replication of
 
 > Baccini, L. and Weymouth, S. (2021). Gone For Good: Deindustrialization, White Voter Backlash, and US Presidential
 > Voting. _American Political Science Review_ 115(2), 550–567. https://doi.org/10.1017/S0003055421000022
@@ -19,6 +19,7 @@ William Giovanni Pigato, Simon te Biesebeek, Tjark Beier, Philippe John Kucera.
 | Path                          | What it is                                                                                                                                                 |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/routes/+page.svelte`     | The article: all text, in reading order.                                                                                                                   |
+| `src/routes/notes/`           | The replication notes: assumptions, robustness checks, survey standard errors, the extension in full and all sources.                                      |
 | `src/lib/components/`         | One Svelte component per figure, table or interface piece (tile map, decile chart, method diagram, county table, survey table, extension chart and so on). |
 | `src/lib/data/site.json`      | Every estimate and number shown on the page, with its source. Generated; do not edit by hand.                                                              |
 | `src/lib/data/states.json`    | State averages of county values for the tile map. Generated.                                                                                               |
@@ -77,28 +78,10 @@ pip install -r pipeline/requirements.txt
 
 On Windows, run step 7 with `python -X utf8` so the console can print minus signs.
 
-## Rebuild the podcast
+## The podcast
 
-The audio companion (under the standfirst; transcript in a sheet) is made from `podcast/script.md`:
-
-1. `python podcast/build_elevenlabs.py` writes the parts to voice (`podcast/elevenlabs/part-NN.txt`, each under
-   2,000 characters, numbers in words, delivery tags) and `podcast/transcript.txt`. A part that has been voiced is
-   frozen: the script refuses to change its text.
-2. Voice each part in ElevenLabs (Text to Dialogue, Eleven v4) and save it unchanged as
-   `podcast/audio/raw/part-NN.mp3`.
-3. `python podcast/build_audio.py` (needs numpy and ffmpeg; `pip install imageio-ffmpeg` provides one) joins the
-   recorded parts into `static/podcast/companion.mp3` and writes `src/lib/data/podcast.json`: chapters, turns with
-   their start times and the audio's length. Chapters not yet recorded show as such.
-   - Turn times: each part is cut into stretches of speech at its pauses; each stretch's pitch says which voice it
-     is (host about 210 Hz, analyst about 110 Hz); the stretches are then matched to the script's turns in order,
-     each turn's length fitting its share of the text. The script stops if a turn's pitch is on the wrong side and
-     prints "check by ear" for a turn spoken much faster or slower than the rest.
-   - Loudness: in each part both voices are brought to the midpoint of the two voices' overall loudness (the
-     script stops if they were more than 12 dB apart in a part, which would suggest wrong turn times). One gain then
-     brings the whole file to -18 LUFS, with a look-ahead limiter taking off the short peaks above -2 dBFS; there
-     is no slow gain riding, so the voices stay level. -18 rather than the -16 LUFS many podcast apps use because the
-     analyst's voice has sharp peaks for its loudness: at -16 the limiter would act on about 9% of 10 ms frames
-     instead of 5%.
+The ten-minute audio companion is `static/podcast/companion.mp3`; its transcript, chapters and timings are in
+`src/lib/data/podcast.json`. Every number it mentions is in `site.json`.
 
 ## How numbers reach the page
 
@@ -118,10 +101,16 @@ folder. In the repository settings, set **Pages → Build and deployment → Sou
 
 ## Licence
 
-To be decided by the group before publication (proposal: MIT for the code, CC BY 4.0 for the text and figures).
-The typefaces (Newsreader, Public Sans, Big Shoulders Display) are under the SIL Open Font Licence.
+- **Code:** MIT, see [`LICENSE`](LICENSE).
+- **Text and figures:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit "Gone for Good: a replication
+  of Baccini and Weymouth (2021)" with a link to the site.
+- **Not covered:** the podcast audio (`static/podcast/companion.mp3`), voiced on ElevenLabs' free plan, which allows
+  no commercial use; passages quoted from the paper, which remain the authors' and the journal's; the authors'
+  replication package (CC0, not included here); the typefaces (Newsreader, Public Sans, Big Shoulders Display),
+  which are under the SIL Open Font Licence.
 
 ## Use of AI
 
 The website code, the data checks and a first draft of the text were prepared with an AI assistant (Claude, by
-Anthropic). The group reviewed, rewrote and checked the content and is responsible for it.
+Anthropic). The group reviewed, rewrote and checked the content and is responsible for it. The podcast voices were
+made with ElevenLabs.

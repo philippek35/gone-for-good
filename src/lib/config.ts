@@ -1,6 +1,6 @@
 // Things the group decides. Change here, not in the page.
 
-/** Shows the "draft" strip and the Draft badge. Off for the final version (3 Dec 2026). */
+/** Shows a Draft badge in the top bar. Off for the final version. */
 export const DRAFT = false;
 
 /** Byline. Set USE_TEAM_NAME to true to show TEAM_NAME instead of the names. */
@@ -24,5 +24,7 @@ export const LINKS = {
 	groupCommit:
 		'https://github.com/GorillaTj/Empirical-Methods-Problem-Set-03/tree/2b601aa45014d21a8bc8ba6e5c69c0c1bbe5a33f',
 	/** This website's own repository (public, created 3 Dec 2026). */
-	siteRepo: 'https://github.com/philippek35/gone-for-good'
+	siteRepo: 'https://github.com/philippek35/gone-for-good',
+	/** The published site, with a trailing slash. Link previews need absolute addresses. */
+	site: 'https://philippek35.github.io/gone-for-good/'
 };

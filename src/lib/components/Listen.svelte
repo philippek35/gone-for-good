@@ -2,7 +2,8 @@
   The audio companion under the standfirst, kept small: a round play button with "Listen · 10:03
   min". Once started, the label gives way to a thin timeline (drag it with finger or cursor, or use
   the arrow keys) with the time played and the time left. "Transcript" opens the full text in a
-  sheet (Transcript.svelte); on phones under 420 px it shows as an icon while playing, so the row fits. Data and audio come from podcast/build_audio.py.
+  sheet (Transcript.svelte); on phones under 420 px it shows as an icon while playing, so the row fits. Chapters and turns come from src/lib/data/podcast.json; the audio is
+  static/podcast/companion.mp3.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';

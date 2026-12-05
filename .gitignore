@@ -43,6 +43,8 @@ review/
 submission/
 playwright-report/
 pipeline/_build/
+# podcast working files: script, fact check, text for the voices, raw takes, build scripts
+/podcast/
 
 # Local editor and agent settings
 .claude/
