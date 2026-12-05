@@ -74,7 +74,7 @@
 		margin: 0.6rem 0 0.8rem;
 		padding: 0.7rem 0.85rem;
 		background: var(--paper-2);
-		border-left: 3px solid var(--amber);
+		border-radius: 6px;
 		animation: note-in var(--dur-state) var(--ease-out);
 	}
 	@keyframes note-in {
@@ -94,9 +94,9 @@
 			clear: right;
 			width: 14.5rem;
 			margin: 0.25rem -17.5rem 0.9rem 0;
-			padding: 0 0 0 0.7rem;
+			padding: 0;
 			background: none;
-			border-left: 2px solid var(--amber);
+			border-radius: 0;
 			animation: none;
 		}
 	}

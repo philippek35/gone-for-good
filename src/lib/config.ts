@@ -12,6 +12,13 @@ export const AUTHORS = [
 	'Tjark Beier',
 	'Philippe John Kucera'
 ];
+/** Each author's LinkedIn page; the byline links the names to them. */
+export const PROFILES: Record<string, string> = {
+	'William Giovanni Pigato': 'https://www.linkedin.com/in/william-pigato/',
+	'Simon te Biesebeek': 'https://www.linkedin.com/in/simon-te-biesebeek-b69918309/',
+	'Tjark Beier': 'https://www.linkedin.com/in/tjarkbeier/',
+	'Philippe John Kucera': 'https://www.linkedin.com/in/philippe-kucera/'
+};
 
 export const COURSE = 'Empirical Methods, University of Zurich, autumn 2026';
 export const PUBLISHED = 'December 2026';

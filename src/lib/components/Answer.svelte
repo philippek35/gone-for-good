@@ -71,8 +71,7 @@
 		margin-top: 0.7rem;
 		padding: 0.85rem 1rem;
 		background: var(--paper-2);
-		border-left: 3px solid var(--amber);
-		border-radius: 0 6px 6px 0;
+		border-radius: 8px;
 		font-size: 0.92rem;
 		line-height: 1.55;
 	}

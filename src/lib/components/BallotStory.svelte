@@ -19,13 +19,21 @@
 	];
 
 	let step = $state(0);
+	/** The step shown before this one: it decides how the new ballots arrive. */
+	let from = $state(0);
 	let steps: HTMLElement[] = $state([]);
+
+	function go(n: number) {
+		if (n === step) return;
+		from = step;
+		step = n;
+	}
 
 	onMount(() => {
 		const io = new IntersectionObserver(
 			(entries) => {
 				for (const e of entries) {
-					if (e.isIntersecting) step = Number((e.target as HTMLElement).dataset.step);
+					if (e.isIntersecting) go(Number((e.target as HTMLElement).dataset.step));
 				}
 			},
 			{ rootMargin: '-55% 0px -40% 0px' }
@@ -45,6 +53,20 @@
 	const share = (k: number, of: number) => fmt((100 * k) / of, 1);
 	const gap = (s: { whiteDem: number; nonDem: number }) =>
 		(100 * s.whiteDem) / 60 - (100 * s.nonDem) / 40;
+
+	// Ballots drop into their box from above. The first time, the bottom row lands first and
+	// the rest stack on top; when voters switch, only their ballots drop, and in steps 2 and 3
+	// the voters who did not switch fade back so the switchers stand out.
+	const jitter = (i: number) => ((i * 7919) % 101) / 100; // fixed, so server and browser agree
+	function delay(i: number, row: number, rows: number) {
+		const firstFill = !STAGES[from].known;
+		return Math.round((firstFill ? (rows - 1 - row) * 70 : 0) + jitter(i) * 160);
+	}
+	const switched = (i: number) =>
+		(step === 2 || step === 3) && vote(i, STAGES[step]) !== vote(i, STAGES[1]);
+	// the ballot that was there before stays underneath until the new one lands
+	const under = (i: number) =>
+		STAGES[from].known && from !== 4 && vote(i, STAGES[from]) !== vote(i, STAGES[step]);
 </script>
 
 {#snippet voters(s: { whiteDem: number; nonDem: number } | null, mini: boolean)}
@@ -52,10 +74,21 @@
 		<p class="g g--{g.key}" class:g--mini={mini}>{g.label}</p>
 		<div class="ballots" class:ballots--mini={mini}>
 			{#each Array.from({ length: g.len }, (_, j) => g.start + j) as i (i)}
-				<span
-					class="cell {s ? vote(i, s) : 'u'}"
-					style={mini ? undefined : `--d:${((i % 10) * 18 + Math.floor(i / 10) * 9) % 220}ms`}
-				></span>
+				{@const c = s ? vote(i, s) : 'u'}
+				{@const row = Math.floor((i - g.start) / 10)}
+				<span class="cell" class:dim={!mini && (step === 2 || step === 3) && !switched(i)}>
+					{#key c}
+						{#if !mini && under(i)}
+							<i
+								class="under {vote(i, STAGES[from])}"
+								style="--d:{delay(i, row, g.len / 10)}ms;--r:{row}"
+							></i>
+						{/if}
+						{#if c !== 'u'}
+							<i class="tile {c}" style="--d:{delay(i, row, g.len / 10)}ms;--r:{row}"></i>
+						{/if}
+					{/key}
+				</span>
 			{/each}
 		</div>
 	{/each}
@@ -65,7 +98,8 @@
 	<div class="bs__graphic" aria-hidden="true">
 		<div class="panel" class:split={step === 4}>
 			{#if step < 4}
-				<div class="grid-wrap">
+				<!-- coming back from the two stories, the grid is simply there again -->
+				<div class="grid-wrap" class:instant={from === 4}>
 					{@render voters(st.known ? st : null, false)}
 				</div>
 				<div class="readout">
@@ -200,6 +234,10 @@
 		gap: 2px;
 		max-width: 10rem;
 	}
+	/* each group is a ballot box: ballots drop in from above its top edge */
+	.ballots:not(.ballots--mini) {
+		overflow: hidden;
+	}
 	.cell {
 		position: relative;
 		aspect-ratio: 1;
@@ -207,42 +245,74 @@
 		background: var(--paper-2);
 		box-shadow: inset 0 0 0 1px var(--rule-strong);
 	}
-	.cell::before,
-	.cell::after {
-		content: '';
+	.tile,
+	.under {
 		position: absolute;
 		inset: 0;
 		border-radius: 2px;
-		opacity: 0;
-		transition: opacity var(--dur-explain) var(--ease-out);
-		transition-delay: var(--d, 0ms);
 	}
-	.cell::before {
+	.d {
 		background: var(--c-dem);
 	}
-	.cell::after {
+	.r {
 		background: var(--c-rep);
 	}
-	.cell.d::before,
-	.cell.r::after {
-		opacity: 1;
+	.tile {
+		z-index: 1;
+		/* falls further from lower rows, so it takes a little longer */
+		animation: drop calc(340ms + var(--r) * 30ms) cubic-bezier(0.55, 0, 0.8, 0.3) var(--d) backwards;
+		transition: opacity var(--dur-state) var(--ease-out);
 	}
-	@media (prefers-reduced-motion: reduce) {
-		.cell::before,
-		.cell::after {
-			transition-delay: 0ms;
+	@keyframes drop {
+		from {
+			transform: translateY(calc((var(--r) + 1.3) * (-100% - 3px)));
+		}
+		88% {
+			transform: translateY(0);
+		}
+		94% {
+			transform: translateY(-2px);
+		}
+		to {
+			transform: none;
 		}
 	}
-	.ballots--mini .cell::before,
-	.ballots--mini .cell::after {
-		transition: none;
+	/* the old ballot, until the new one has landed on it */
+	.under {
+		animation: hold calc(var(--d) + 340ms + var(--r) * 30ms) step-end both;
+	}
+	@keyframes hold {
+		to {
+			opacity: 0;
+		}
+	}
+	.cell.dim .tile {
+		opacity: 0.32;
+	}
+	.instant .tile,
+	.ballots--mini .tile {
+		animation: none;
+	}
+	.instant .under {
+		display: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tile {
+			animation: appear var(--dur-explain) var(--ease-out) backwards;
+		}
+		.under {
+			display: none;
+		}
+	}
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
 	}
 	.g {
 		font-size: 0.74rem;
 		font-weight: 650;
 		margin: 0 0 0.3rem;
-		padding-left: 0.45rem;
-		border-left: 3px solid currentColor;
 		line-height: 1.1;
 	}
 	.g + .ballots + .g,
@@ -351,12 +421,11 @@
 		font-family: var(--f-serif);
 		font-size: 1.08rem;
 		line-height: 1.55;
-		padding: 1rem 1.1rem;
-		background: var(--paper);
+		padding: 1rem 1.15rem;
+		background: var(--card);
 		border: 1px solid var(--rule);
-		border-left: 4px solid var(--amber);
-		border-radius: 4px;
-		box-shadow: 0 8px 24px -18px rgba(22, 34, 43, 0.45);
+		border-radius: 3px;
+		box-shadow: 0 1px 2px rgba(22, 34, 43, 0.05);
 	}
 	@media (max-width: 899px) {
 		.step {

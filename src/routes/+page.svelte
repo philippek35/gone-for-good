@@ -7,6 +7,8 @@
 <script lang="ts">
 	import TopBar from '#lib/components/TopBar.svelte';
 	import ShareTags from '#lib/components/ShareTags.svelte';
+	import ShareButton from '#lib/components/ShareButton.svelte';
+	import Byline from '#lib/components/Byline.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import Figure from '#lib/components/Figure.svelte';
 	import SourceTag from '#lib/components/SourceTag.svelte';
@@ -26,7 +28,7 @@
 	import Listen from '#lib/components/Listen.svelte';
 	import Dock from '#lib/components/Dock.svelte';
 	import Transcript from '#lib/components/Transcript.svelte';
-	import { AUTHORS, COURSE, LINKS, PUBLISHED, TEAM_NAME, USE_TEAM_NAME } from '#lib/config.ts';
+	import { COURSE, LINKS, PUBLISHED } from '#lib/config.ts';
 	import { n, v, states } from '#lib/data.ts';
 	import { drawIn } from '#lib/drawin.ts';
 	import { resolve } from '$app/paths';
@@ -35,10 +37,6 @@
 
 	// the player lives on this page only: leaving for the notes page stops the audio
 	onDestroy(pause);
-
-	const byline = USE_TEAM_NAME
-		? TEAM_NAME
-		: AUTHORS.slice(0, -1).join(', ') + ' and ' + AUTHORS[AUTHORS.length - 1];
 
 	const top3 = [...states.years['2016'].states]
 		.filter((s) => Number.isFinite(s.layoffs_all))
@@ -105,8 +103,11 @@
 					<Listen />
 				</div>
 				<div class="mast__side">
-					<p class="mast__by">By {byline}</p>
+					<p class="mast__by">By <Byline /></p>
 					<p class="mast__meta">{COURSE}</p>
+					<p class="mast__share">
+						<ShareButton title="Factory layoffs and the white vote, re-examined" />
+					</p>
 					<p class="mast__ref">
 						Re-examining: Baccini, L. and Weymouth, S. (2021). Gone For Good: Deindustrialization,
 						White Voter Backlash, and US Presidential Voting. <i>
@@ -905,7 +906,7 @@
 
 			<h3>Credits</h3>
 			<p class="small">
-				{byline}. {COURSE}. Problem sets 3 and 4.
+				<Byline />. {COURSE}. Problem sets 3 and 4.
 			</p>
 			<p class="small">
 				<b>Use of AI.</b> The website code, the data checks and a first draft of the text were prepared
@@ -1031,6 +1032,9 @@
 		font-family: var(--f-sans);
 		font-size: 0.86rem;
 		color: var(--ink-3);
+	}
+	.mast__share {
+		margin-top: 0.75rem;
 	}
 	.mast__ref {
 		margin-top: 0.9rem;

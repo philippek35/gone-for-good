@@ -584,6 +584,29 @@ test('link preview: both pages carry share tags, and the card image is served', 
 	expect(img.headers()['content-type']).toContain('image/png');
 });
 
+test.describe('byline and share button', () => {
+	test.use({
+		viewport: { width: 1440, height: 900 },
+		permissions: ['clipboard-read', 'clipboard-write']
+	});
+
+	test('names link to their profiles; Share copies the published address', async ({ page }) => {
+		await open(page);
+		const names = page.locator('.mast__by a');
+		await expect(names).toHaveCount(4);
+		for (const href of await names.evaluateAll((a) => a.map((e) => e.getAttribute('href'))))
+			expect(href).toMatch(/^https:\/\/www\.linkedin\.com\/in\/[\w-]+\/$/);
+		// no stray spaces inside the links
+		for (const t of await names.allTextContents()) expect(t).toBe(t.trim());
+
+		const share = page.locator('.mast__share button');
+		await share.click();
+		await expect(share).toHaveText('Link copied');
+		const copied = await page.evaluate(() => navigator.clipboard.readText());
+		expect(copied).toBe(await page.locator('head meta[property="og:url"]').getAttribute('content'));
+	});
+});
+
 test.describe('reduced motion', () => {
 	test.use({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
 

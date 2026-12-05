@@ -674,17 +674,19 @@
 		height: 14px;
 		background: repeating-linear-gradient(135deg, #384650 0 3px, #87969a 4px, #384650 5px);
 	}
+	/* the readout: set like a figure caption, under a hairline rule */
 	.tm__caption {
 		margin-top: 0.9rem;
-		padding: 0.7rem 0.9rem;
-		border-left: 4px solid var(--amber);
-		background: var(--paper-2);
+		padding-top: 0.7rem;
+		border-top: 1px solid var(--rule);
+		color: var(--ink-2);
 		font-family: var(--f-sans);
 		font-size: 0.92rem;
 		line-height: 1.5;
 		max-width: 60ch;
 	}
 	.tm__caption strong {
+		color: var(--ink);
 		font-variant-numeric: tabular-nums;
 	}
 	.tm__side .label {

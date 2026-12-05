@@ -8,6 +8,7 @@
 	import { resolve } from '$app/paths';
 	import TopBar from '#lib/components/TopBar.svelte';
 	import ShareTags from '#lib/components/ShareTags.svelte';
+	import Byline from '#lib/components/Byline.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import Figure from '#lib/components/Figure.svelte';
 	import SourceTag from '#lib/components/SourceTag.svelte';
@@ -16,12 +17,8 @@
 	import CoefChart from '#lib/components/CoefChart.svelte';
 	import BallotStory from '#lib/components/BallotStory.svelte';
 	import ExtensionChart from '#lib/components/ExtensionChart.svelte';
-	import { AUTHORS, COURSE, LINKS, PUBLISHED, TEAM_NAME, USE_TEAM_NAME } from '#lib/config.ts';
+	import { COURSE, LINKS, PUBLISHED } from '#lib/config.ts';
 	import { n } from '#lib/data.ts';
-
-	const byline = USE_TEAM_NAME
-		? TEAM_NAME
-		: AUTHORS.slice(0, -1).join(', ') + ' and ' + AUTHORS[AUTHORS.length - 1];
 
 	const SECTIONS = [
 		{ id: 'assumptions', title: 'What the method needs', n: 'A' },
@@ -459,7 +456,7 @@
 
 			<h3>Credits</h3>
 			<p class="small">
-				{byline}. {COURSE}. Problem sets 3 and 4.
+				<Byline />. {COURSE}. Problem sets 3 and 4.
 			</p>
 			<p class="small">
 				<b>Use of AI.</b> The website code, the data checks and a first draft of the text were prepared
