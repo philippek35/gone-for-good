@@ -203,7 +203,7 @@ for (const width of WIDTHS) {
 			await expect(page.locator('.bs .panel.split')).toBeVisible();
 		});
 
-		test('lead graphic: slide, tap and keys move through the three checks', async ({ page }) => {
+		test('three-checks chart: slide, tap and keys move through the checks', async ({ page }) => {
 			await open(page);
 			const steps = page.locator('.vd .steps');
 			const p = page.locator('.vd .rd__p .visually-hidden');

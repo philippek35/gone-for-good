@@ -119,9 +119,6 @@
 				</div>
 			</div>
 		</div>
-		<div class="lead col-wide">
-			<Verdict />
-		</div>
 	</header>
 
 	<!-- 01 ------------------------------------------------------------------ -->
@@ -577,10 +574,10 @@
 				Estimates are identical in the paper and our replication. Stars on the estimates are the
 				paper’s; under each standard error, the stars it would give (red where they differ from the
 				paper’s): *** p &lt; 0.01, ** p &lt; 0.05, * p &lt; 0.1. The paper’s own legend prints “*p
-				&lt; 0.01” for one star, a typo. p-values here use the normal distribution; the opening
-				chart (steps 2 and 3) and Figure 6 use the t distribution with counties − 1 degrees of
-				freedom, which changes them only in the fourth decimal. *The paper prints 2,232 counties for
-				column 4; our replication has 2,233.
+				&lt; 0.01” for one star, a typo. p-values here use the normal distribution; Figure 6 and the
+				three checks at the end of section 09 (steps 2 and 3) use the t distribution with counties −
+				1 degrees of freedom, which changes them only in the fourth decimal. *The paper prints 2,232
+				counties for column 4; our replication has 2,233.
 			{/snippet}
 			{#snippet source()}
 				Baccini and Weymouth (2021), Table 3; clustered errors: group notebook (<a
@@ -660,6 +657,15 @@
 				</a>); re-estimated for this website with identical results.
 			{/snippet}
 		</Figure>
+		<div class="col prose">
+			<p>
+				Put together, the survey result goes through three checks: the paper’s printed standard
+				error, the clustered one, and the comparison within states.
+			</p>
+		</div>
+		<div class="recap col-wide">
+			<Verdict />
+		</div>
 	</Section>
 
 	<!-- 10 ------------------------------------------------------------------ -->
@@ -1245,9 +1251,9 @@
 		line-height: 1.5;
 		color: var(--ink-3);
 	}
-	/* the lead graphic gets a screen of its own, with room around it */
-	.lead {
-		margin-top: clamp(4.5rem, 11vw, 8rem);
+	/* the three checks close the extension section, set off by a rule */
+	.recap {
+		margin-top: clamp(2rem, 5vw, 3.2rem);
 		padding-top: 1.1rem;
 		border-top: 2px solid var(--ink);
 	}

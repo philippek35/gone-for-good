@@ -1,9 +1,10 @@
-<!-- Lead graphic: the paper's main survey estimate (Table 3, column 3) put through three checks,
+<!-- The three checks: the paper's main survey estimate (Table 3, column 3) put through three checks,
      drawn as our PS3 report draws it (its Figure 1): a dot for the estimate and a line for its 95%
      interval, one row per check. The reader slides between the checks (finger, cursor or arrow
      keys); the chosen row is lit and its p-value shown. Pointing at the axis tests whether a value
      lies inside the lit interval. Each check says where it comes from: the paper, our PS3
-     replication, or arithmetic added for this website. -->
+     replication, or arithmetic added for this website. It closes the extension section, as the
+     recap of the survey result (until 5 Dec 2026 it opened the page). -->
 <script lang="ts">
 	import { scaleLinear } from 'd3-scale';
 	import { Spring, prefersReducedMotion } from 'svelte/motion';
@@ -217,7 +218,7 @@
 <div class="vdw">
 	<figure class="vd" aria-labelledby="vd-label">
 		<div class="vd__head">
-			<h2 class="vd__title" id="vd-label">The survey result, put through three checks</h2>
+			<h3 class="vd__title" id="vd-label">The survey result, put through three checks</h3>
 			<p class="vd__hint">
 				<span class="fine">
 					Drag the handle or use the arrow keys. Point at the axis to test a value.
@@ -362,7 +363,8 @@
 			<p>
 				Axis: percentage points by which white respondents were less likely than non-white ones to
 				vote for Clinton, per extra factory layoff per 100 workers in their county. Paper’s Table 3,
-				column 3; more in <a href="#survey">section 08</a> and <a href="#extension">09</a>.
+				column 3. Steps 1 and 2 are discussed under <a href="#survey">survey results</a>, step 3 is
+				our extension above.
 			</p>
 			<details class="vd__how">
 				<summary>How to read the chart</summary>
