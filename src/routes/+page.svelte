@@ -924,14 +924,11 @@
 
 <footer class="foot">
 	<div class="col">
-		<p>Gone for Good · a replication · {PUBLISHED}</p>
-		<p>
-			<span class="foot__item"><a href={resolve('notes/')}>Replication notes</a>&nbsp;·</span>
-			<span class="foot__item">
-				<ShareButton title="Factory layoffs and the white vote, re-examined" />&nbsp;·
-			</span>
-			<a href="#top">Back to top</a>
-		</p>
+		<div>
+			<p>Gone for Good · a replication · {PUBLISHED}</p>
+			<p><a href={resolve('notes/')}>Replication notes</a>&nbsp;· <a href="#top">Back to top</a></p>
+		</div>
+		<ShareButton title="Factory layoffs and the white vote, re-examined" />
 	</div>
 </footer>
 
@@ -1319,11 +1316,14 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 0.4rem 1rem;
+		align-items: center;
+		gap: 1rem;
 	}
-	/* break between the links, never inside one or before its dot */
-	.foot a,
-	.foot__item {
+	.foot p + p {
+		margin-top: 0.4rem;
+	}
+	/* break between the links, never inside one */
+	.foot a {
 		white-space: nowrap;
 	}
 </style>

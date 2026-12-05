@@ -475,14 +475,11 @@
 
 <footer class="foot">
 	<div class="col">
-		<p>Gone for Good · replication notes · {PUBLISHED}</p>
-		<p>
-			<span class="foot__item"><a href={resolve('/')}>Back to the main page</a>&nbsp;·</span>
-			<span class="foot__item">
-				<ShareButton title="Replication notes · Gone for Good" path="notes/" />&nbsp;·
-			</span>
-			<a href="#top">Back to top</a>
-		</p>
+		<div>
+			<p>Gone for Good · replication notes · {PUBLISHED}</p>
+			<p><a href={resolve('/')}>Back to the main page</a>&nbsp;· <a href="#top">Back to top</a></p>
+		</div>
+		<ShareButton title="Replication notes · Gone for Good" path="notes/" />
 	</div>
 </footer>
 
@@ -648,11 +645,14 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 0.4rem 1rem;
+		align-items: center;
+		gap: 1rem;
 	}
-	/* break between the links, never inside one or before its dot */
-	.foot a,
-	.foot__item {
+	.foot p + p {
+		margin-top: 0.4rem;
+	}
+	/* break between the links, never inside one */
+	.foot a {
 		white-space: nowrap;
 	}
 </style>

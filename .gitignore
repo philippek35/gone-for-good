@@ -22,29 +22,20 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
-# Playwright
+
+# Tests (screenshots go to review/)
 test-results
+playwright-report/
+review/
 
 # Python
 .venv/
 __pycache__/
 *.pyc
+pipeline/_build/
 
 # Never commit: the authors' replication package or any raw data
 data_raw/
 *.dta
 *.rar
 *.zip
-
-# Working files that stay local (not part of the public repository)
-PLAN.md
-STATUS.md
-review/
-submission/
-playwright-report/
-pipeline/_build/
-# podcast working files: script, fact check, text for the voices, raw takes, build scripts
-/podcast/
-
-# Local editor and agent settings
-.claude/

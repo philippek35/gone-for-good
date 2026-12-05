@@ -32,7 +32,7 @@ Status: `open` = needs a decision · `resolved` = settled by a check, no decisio
 ## Not a discrepancy, but checked
 
 - Extension (State × White): group and local agree to 4 decimals on coefficient, SE, p, CI, N = 63,582, counties = 2,231, KP LM; reference state FIPS 6 (California), 47 state × White terms.
-- Earlier worry that the extension CI was rounded inconsistently: resolved. Notebook -0.6035 is itself rounded; full precision -0.603488 rounds to -0.603, as in the PS3 report. (PLAN.md's "-0.604" was this double-rounding error; the site takes its digits from the full-precision recheck.)
+- Earlier worry that the extension CI was rounded inconsistently: resolved. Notebook -0.6035 is itself rounded; full precision -0.603488 rounds to -0.603, as in the PS3 report. (An early draft's "-0.604" was this double-rounding error; the site takes its digits from the full-precision recheck.)
 - Tables 1, 6 and 7 (not in the local pipeline): group matches every published cell except D4's T7 col 3 last digit.
 - Site claim removed (2026-12-03): Table 1 used to say an appendix table (A1) shows the 2011 factory share is unrelated to other county traits. The paper PDF is not in this folder, so the claim could not be checked; the row now says only what such a check can and cannot show.
 - Provenance labels (2026-12-03): every figure and every registry number carries one of four labels (`src/lib/provenance.ts`): From the paper, Our replication (PS3), Added for this website, Illustration. An unknown source wording in `site.json` fails the build.
