@@ -20,10 +20,17 @@ html {
 body {
 	margin: 0;
 	background-color: var(--paper);
-	/* paper grain: one small noise tile that varies around the paper colour (its average stays
-	   --paper), drawn once and repeated; no script, no animation */
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.13 0 0 0 0.8997 0.13 0 0 0 0.8919 0.13 0 0 0 0.8723 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-	background-size: 220px 220px;
+	/* laid paper, faintly: chain lines about 2.5 cm apart and fine laid lines, over the paper
+	   grain (one small noise tile that varies around the paper colour, its average stays
+	   --paper); drawn once and repeated, no script, no animation */
+	background-image:
+		repeating-linear-gradient(90deg, rgba(22, 34, 43, 0.011) 0 1px, transparent 1px 96px),
+		repeating-linear-gradient(0deg, rgba(22, 34, 43, 0.008) 0 1px, transparent 1px 4px),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.13 0 0 0 0.8997 0.13 0 0 0 0.8919 0.13 0 0 0 0.8723 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-size:
+		auto,
+		auto,
+		220px 220px;
 	color: var(--ink);
 	font-family: var(--f-serif);
 	font-size: var(--fs-body);
@@ -57,6 +64,12 @@ h1,
 h2,
 h3 {
 	text-wrap: balance;
+}
+
+/* large type pressed into the paper: a faint light edge below each letter */
+h1,
+h2 {
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 p {

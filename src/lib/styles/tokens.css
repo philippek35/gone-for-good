@@ -26,7 +26,10 @@
 
 	/* cards (exam questions, summary) */
 	--card: #fdfcf9;
-	--shadow-card: 0 1px 2px rgba(22, 34, 43, 0.06), 0 10px 30px -18px rgba(22, 34, 43, 0.35);
+	/* raised from the paper: a lit top edge, then the shadow */
+	--shadow-card:
+		inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(22, 34, 43, 0.06),
+		0 10px 30px -18px rgba(22, 34, 43, 0.35);
 	--ok: #1d7a45;
 	--ok-soft: #dcefe2;
 	--bad: #b3361f;
