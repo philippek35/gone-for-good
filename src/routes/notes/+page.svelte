@@ -8,6 +8,7 @@
 	import { resolve } from '$app/paths';
 	import TopBar from '#lib/components/TopBar.svelte';
 	import ShareTags from '#lib/components/ShareTags.svelte';
+	import ShareButton from '#lib/components/ShareButton.svelte';
 	import Byline from '#lib/components/Byline.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import Figure from '#lib/components/Figure.svelte';
@@ -475,7 +476,13 @@
 <footer class="foot">
 	<div class="col">
 		<p>Gone for Good · replication notes · {PUBLISHED}</p>
-		<p><a href={resolve('/')}>Back to the main page</a> · <a href="#top">Back to top</a></p>
+		<p>
+			<span class="foot__item"><a href={resolve('/')}>Back to the main page</a>&nbsp;·</span>
+			<span class="foot__item">
+				<ShareButton title="Replication notes · Gone for Good" path="notes/" />&nbsp;·
+			</span>
+			<a href="#top">Back to top</a>
+		</p>
 	</div>
 </footer>
 
@@ -642,5 +649,10 @@
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: 0.4rem 1rem;
+	}
+	/* break between the links, never inside one or before its dot */
+	.foot a,
+	.foot__item {
+		white-space: nowrap;
 	}
 </style>

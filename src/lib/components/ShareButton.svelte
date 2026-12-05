@@ -1,5 +1,5 @@
-<!-- One "Share" button for the page. On a phone it opens the system's share sheet; elsewhere it
-     copies the published address and says so. The address is always the published one, so the
+<!-- "Share this page", set like a link in the page footer. On a phone it opens the system's share
+     sheet; elsewhere it copies the published address and says so. The address is always the published one, so the
      link preview (ShareTags.svelte) matches. -->
 <script lang="ts">
 	import { LINKS } from '#lib/config.ts';
@@ -32,47 +32,31 @@
 </script>
 
 <button type="button" class="share" onclick={share}>
-	<svg viewBox="0 0 16 16" aria-hidden="true">
-		<path d="M8 10.5V2M4.8 5 8 1.8 11.2 5" />
-		<path d="M5 7.5H3.5v6.5h9V7.5H11" />
-	</svg>
-	<span aria-live="polite">{copied ? 'Link copied' : 'Share'}</span>
+	<span aria-live="polite">{copied ? 'Link copied' : 'Share this page'}</span>
 </button>
 
 <style>
+	/* looks like the footer links next to it (base.css, a) */
 	.share {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		min-height: 2.25rem;
-		padding: 0.35rem 0.85rem 0.35rem 0.7rem;
-		border: 1px solid var(--rule-strong);
-		border-radius: 999px;
-		background: var(--card);
-		color: var(--ink);
-		font: 650 0.84rem/1 var(--f-sans);
+		all: unset;
 		cursor: pointer;
-		transition:
-			border-color var(--dur-ui) var(--ease-out),
-			transform var(--dur-ui) var(--ease-out);
+		color: inherit;
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--rule-strong);
+		text-underline-offset: 0.18em;
+		transition: text-decoration-color var(--dur-ui) var(--ease-out);
+		white-space: nowrap;
+		touch-action: manipulation;
 	}
-	.share:hover {
-		border-color: var(--ink);
-	}
-	.share:active {
-		transform: scale(0.97);
+	@media (hover: hover) {
+		.share:hover {
+			text-decoration-color: var(--ink);
+		}
 	}
 	.share:focus-visible {
-		outline: 2px solid var(--focus);
+		outline: 2.5px solid var(--focus);
 		outline-offset: 2px;
-	}
-	svg {
-		width: 0.95rem;
-		height: 0.95rem;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 1.6;
-		stroke-linecap: round;
-		stroke-linejoin: round;
+		border-radius: 2px;
 	}
 </style>

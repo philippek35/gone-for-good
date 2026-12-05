@@ -590,7 +590,9 @@ test.describe('byline and share button', () => {
 		permissions: ['clipboard-read', 'clipboard-write']
 	});
 
-	test('names link to their profiles; Share copies the published address', async ({ page }) => {
+	test('names open their profiles in a new tab; Share in the footer copies the published address', async ({
+		page
+	}) => {
 		await open(page);
 		const names = page.locator('.mast__by a');
 		await expect(names).toHaveCount(4);
@@ -599,7 +601,10 @@ test.describe('byline and share button', () => {
 		// no stray spaces inside the links
 		for (const t of await names.allTextContents()) expect(t).toBe(t.trim());
 
-		const share = page.locator('.mast__share button');
+		for (const t of await names.evaluateAll((a) => a.map((e) => e.getAttribute('target'))))
+			expect(t).toBe('_blank');
+
+		const share = page.locator('.foot button.share');
 		await share.click();
 		await expect(share).toHaveText('Link copied');
 		const copied = await page.evaluate(() => navigator.clipboard.readText());

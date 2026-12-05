@@ -105,9 +105,6 @@
 				<div class="mast__side">
 					<p class="mast__by">By <Byline /></p>
 					<p class="mast__meta">{COURSE}</p>
-					<p class="mast__share">
-						<ShareButton title="Factory layoffs and the white vote, re-examined" />
-					</p>
 					<p class="mast__ref">
 						Re-examining: Baccini, L. and Weymouth, S. (2021). Gone For Good: Deindustrialization,
 						White Voter Backlash, and US Presidential Voting. <i>
@@ -929,7 +926,11 @@
 	<div class="col">
 		<p>Gone for Good · a replication · {PUBLISHED}</p>
 		<p>
-			<a href={resolve('notes/')}>Replication notes</a> · <a href="#top">Back to top</a>
+			<span class="foot__item"><a href={resolve('notes/')}>Replication notes</a>&nbsp;·</span>
+			<span class="foot__item">
+				<ShareButton title="Factory layoffs and the white vote, re-examined" />&nbsp;·
+			</span>
+			<a href="#top">Back to top</a>
 		</p>
 	</div>
 </footer>
@@ -1032,9 +1033,6 @@
 		font-family: var(--f-sans);
 		font-size: 0.86rem;
 		color: var(--ink-3);
-	}
-	.mast__share {
-		margin-top: 0.75rem;
 	}
 	.mast__ref {
 		margin-top: 0.9rem;
@@ -1319,7 +1317,13 @@
 	}
 	.foot .col {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 1rem;
+		gap: 0.4rem 1rem;
+	}
+	/* break between the links, never inside one or before its dot */
+	.foot a,
+	.foot__item {
+		white-space: nowrap;
 	}
 </style>
