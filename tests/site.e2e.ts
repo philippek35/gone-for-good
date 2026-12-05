@@ -406,6 +406,13 @@ for (const width of WIDTHS) {
 				'limits',
 				'sources'
 			]);
+			// the other page is one step away: last in the contents menu, and in the bar on wide screens
+			await expect(page.locator('#toc .toc__other a')).toHaveText(/Main page/);
+			await expect(page.locator('.bar__other')).toBeVisible({ visible: width > 760 });
+			// the footer carries its own styles on this page
+			await expect(page.locator('.foot .col')).toHaveCSS('display', 'flex');
+			await press(page.locator('.foot a').first(), touch);
+			await expect(page).not.toHaveURL(/\/notes\//);
 			expect(errors).toEqual([]);
 		});
 

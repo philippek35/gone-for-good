@@ -4,7 +4,14 @@
 	import { DRAFT } from '#lib/config.ts';
 	import { sound, loadSound, setSound } from '#lib/sound.svelte.ts';
 
-	let { sections }: { sections: { id: string; title: string }[] } = $props();
+	let {
+		sections,
+		other
+	}: {
+		sections: { id: string; title: string; n?: string }[];
+		/** the site's other page: a link in the bar (wide screens) and at the end of the contents */
+		other?: { href: string; label: string };
+	} = $props();
 	let current = $state('');
 	let scrolled = $state(false);
 	let open = $state(false);
@@ -62,6 +69,7 @@
 		{#key current}<span class="bar__now-in">{current}</span>{/key}
 	</span>
 	{#if DRAFT}<span class="bar__draft">Draft</span>{/if}
+	{#if other}<a class="bar__other" href={other.href}>{other.label}</a>{/if}
 	<button
 		type="button"
 		class="bar__btn bar__snd"
@@ -92,10 +100,15 @@
 			{#each sections as s, i (s.id)}
 				<li>
 					<a href="#{s.id}" class:is-now={s.title === current} onclick={() => (open = false)}>
-						<span>{String(i + 1).padStart(2, '0')}</span>{s.title}
+						<span>{s.n ?? String(i + 1).padStart(2, '0')}</span>{s.title}
 					</a>
 				</li>
 			{/each}
+			{#if other}
+				<li class="toc__other">
+					<a href={other.href}><span aria-hidden="true">→</span>{other.label}</a>
+				</li>
+			{/if}
 		</ol>
 	</nav>
 	<span class="bar__prog" bind:this={progEl} aria-hidden="true"></span>
@@ -184,6 +197,23 @@
 	}
 	.bar__nav {
 		position: relative;
+	}
+	/* the other page: plain text link, wide screens only (phones reach it from Contents) */
+	.bar__other {
+		font-weight: 650;
+		white-space: nowrap;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+	@media (max-width: 760px) {
+		.bar__other {
+			display: none;
+		}
+	}
+	.toc__other {
+		margin-top: 0.35rem;
+		padding-top: 0.35rem;
+		border-top: 1px solid var(--rule);
 	}
 	.bar__snd {
 		padding: 0.3rem 0.8rem 0.3rem 0.6rem;

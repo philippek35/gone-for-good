@@ -88,7 +88,10 @@
 	</p>
 {/if}
 
-<TopBar sections={SECTIONS.map((s, i) => ({ id: s.id, title: s.title }))} />
+<TopBar
+	sections={SECTIONS.map((s) => ({ id: s.id, title: s.title }))}
+	other={{ href: resolve('notes/'), label: 'Replication notes' }}
+/>
 
 <main id="main">
 	<header class="mast" id="top">
@@ -122,8 +125,9 @@
 						115(2), 550–567. <a href={LINKS.paper}>doi:10.1017/S0003055421000022</a>
 					</p>
 					<p class="mast__notes">
-						<a href={resolve('notes/')}>Replication notes</a>: the technical detail and all sources,
-						on a second page.
+						Second page: <a href={resolve('notes/')}>Replication notes</a>, with the assumptions,
+						robustness checks, survey standard errors column by column, our extension in full and
+						the full list of sources.
 					</p>
 				</div>
 			</div>
@@ -368,10 +372,10 @@
 				county’s population moves it from <N k="t2c4_white_b" link /> to <N
 					k="t2c5_white_b"
 					link
-				/>, a drop of <N k="t2_drop_pct" />. It is <N k="t6c4_white_b" link /> in 2012 and <N
-					k="t6c3_white_b"
-					link
-				/> in 2008, when a Republican held the White House. More in the
+				/>, a drop of <N k="t2_drop_pct" /> (the paper’s text says roughly 25%). It is
+				<N k="t6c4_white_b" link /> in 2012 and <N k="t6c3_white_b" link /> in 2008, when a Republican
+				held the White House; the authors read this as voters punishing Democratic incumbents for layoffs.
+				More in the
 				<a href={notes('robustness')}>replication notes</a>.
 			</p>
 		</div>
@@ -1000,7 +1004,7 @@
 		font-family: var(--f-serif);
 		font-size: clamp(2.75rem, 1.1rem + 6.1vw, 7rem);
 		font-weight: 500;
-		line-height: 0.95;
+		line-height: 1.02;
 		letter-spacing: -0.032em;
 		font-variation-settings: 'opsz' 72;
 		max-width: 15ch;

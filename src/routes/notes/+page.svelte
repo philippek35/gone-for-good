@@ -23,14 +23,14 @@
 		: AUTHORS.slice(0, -1).join(', ') + ' and ' + AUTHORS[AUTHORS.length - 1];
 
 	const SECTIONS = [
-		{ id: 'assumptions', title: 'What the method needs' },
-		{ id: 'robustness', title: 'How stable the county result is' },
-		{ id: 'who', title: 'Who changed their vote?' },
-		{ id: 'standard-errors', title: 'Survey standard errors, column by column' },
-		{ id: 'related', title: 'Related survey results' },
-		{ id: 'extension-detail', title: 'Our extension in detail' },
-		{ id: 'limits', title: 'Four limits, and how to check them' },
-		{ id: 'sources', title: 'Sources, data and credits' }
+		{ id: 'assumptions', title: 'What the method needs', n: 'A' },
+		{ id: 'robustness', title: 'How stable the county result is', n: 'B' },
+		{ id: 'who', title: 'Who changed their vote?', n: 'C' },
+		{ id: 'standard-errors', title: 'Survey standard errors, column by column', n: 'D' },
+		{ id: 'related', title: 'Related survey results', n: 'E' },
+		{ id: 'extension-detail', title: 'Our extension in detail', n: 'F' },
+		{ id: 'limits', title: 'Four limits, and how to check them', n: 'G' },
+		{ id: 'sources', title: 'Sources, data and credits', n: 'H' }
 	];
 </script>
 
@@ -45,14 +45,14 @@
 
 <a class="skip" href="#main">Skip to the notes</a>
 
-<TopBar sections={SECTIONS} />
+<TopBar sections={SECTIONS} other={{ href: resolve('/'), label: 'Main page' }} />
 
 <main id="main">
 	<header class="mast" id="top">
 		<div class="col-wide">
 			<p class="mast__rail">
 				<span class="mast__kicker">Replication notes</span>
-				<span class="mast__topic">Gone for Good · the technical detail</span>
+				<span class="mast__topic">Gone for Good · second page</span>
 				<span class="mast__date">{PUBLISHED}</span>
 			</p>
 			<h1>Replication notes</h1>
@@ -521,7 +521,7 @@
 		font-family: var(--f-serif);
 		font-size: clamp(2.75rem, 1.1rem + 6.1vw, 7rem);
 		font-weight: 500;
-		line-height: 0.95;
+		line-height: 1.02;
 		letter-spacing: -0.032em;
 		font-variation-settings: 'opsz' 72;
 		max-width: 15ch;
@@ -623,5 +623,19 @@
 	}
 	.mast__dek a {
 		color: var(--ink);
+	}
+	.foot {
+		margin-top: var(--section-gap);
+		padding: 2rem 0 3rem;
+		border-top: 1px solid var(--rule-strong);
+		font-family: var(--f-sans);
+		font-size: 0.82rem;
+		color: var(--ink-3);
+	}
+	.foot .col {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.4rem 1rem;
 	}
 </style>
