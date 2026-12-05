@@ -111,6 +111,5 @@ folder. In the repository settings, set **Pages → Build and deployment → Sou
 
 ## Use of AI
 
-The website code, the data checks and a first draft of the text were prepared with an AI assistant (Claude, by
-Anthropic). The group reviewed, rewrote and checked the content and is responsible for it. The podcast voices were
-made with ElevenLabs.
+An AI assistant (Claude, by Anthropic) drafted the text and wrote the website code and the data checks. The group
+reviewed, edited and fact-checked the content and is responsible for it. The podcast voices were made with ElevenLabs.

@@ -906,9 +906,9 @@
 				<Byline />. {COURSE}. Problem sets 3 and 4.
 			</p>
 			<p class="small">
-				<b>Use of AI.</b> The website code, the data checks and a first draft of the text were prepared
-				with an AI assistant (Claude, by Anthropic). The group reviewed, rewrote and checked the content,
-				and is responsible for it. The podcast voices were made with ElevenLabs (elevenlabs.io).
+				<b>Use of AI.</b> An AI assistant (Claude, by Anthropic) drafted the text and wrote the website
+				code and the data checks. The group reviewed, edited and fact-checked the content and is responsible
+				for it. The podcast voices were made with ElevenLabs (elevenlabs.io).
 			</p>
 			<p class="small">
 				Built with SvelteKit and D3. Typefaces: Newsreader, Public Sans and Big Shoulders Display
